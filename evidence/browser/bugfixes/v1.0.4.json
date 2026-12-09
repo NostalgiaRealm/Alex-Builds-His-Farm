@@ -6,17 +6,7 @@
     "v1.0.3": [],
     "v1.0.4": [
       "env_intro-1"
-    ],
-    "fixed": {
-      "requests": 1,
-      "intermediateFrames": 0,
-      "intermediateAudioBuffers": 0,
-      "started": 5982.5,
-      "accepted": true,
-      "ended": 6640.79999999702,
-      "elapsedMs": 658,
-      "heldScans": []
-    }
+    ]
   },
   "publicFallbackWithKeyboardSkip": {
     "1.0.3": {
@@ -38,5 +28,22 @@
       "errors": []
     }
   },
-  "endingAndCreditsKeyboardSkipPassed": true
+  "endingAndCreditsKeyboardSkipPassed": true,
+  "familySceneAtLake": {
+    "requests": 1,
+    "intermediateFrames": 0,
+    "intermediateAudioBuffers": 0,
+    "started": 5982.5,
+    "accepted": true,
+    "ended": 6640.79999999702,
+    "elapsedMs": 658,
+    "heldScans": []
+  },
+  "downloadedGame": {
+    "firstIntroRequests": [
+      "env_intro-1"
+    ],
+    "familySceneAtLakeMs": 714,
+    "errors": []
+  }
 }

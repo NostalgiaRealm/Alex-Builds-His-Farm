@@ -56,4 +56,4 @@ Chrome reproduced the failed worker download, interrupted save, fullscreen choos
 
 ## v1.0.4 keyboard skip
 
-The physical keyboard check entered `alex` in the native notebook. In v1.0.3, the first click on Skip sent zero requests. With the fix, the same click sent one request and the native skip finished in 658 ms. No intermediate pictures or audio played. The public WebAssembly fallback also skipped the intro using E after the same name entry. [Recorded results](../evidence/browser/bugfixes/v1.0.4.json)
+The physical keyboard check entered `alex` in the native notebook. In v1.0.3, the first click on Skip sent zero requests. With the fix, the same click sent one request and the game reached the lake. Skipping the family scene at the lake then reached Oscar’s selection in 658 ms, with no intermediate pictures or audio. The public WebAssembly fallback also skipped the intro using E after the same name entry. [Recorded results](../evidence/browser/bugfixes/v1.0.4.json)
