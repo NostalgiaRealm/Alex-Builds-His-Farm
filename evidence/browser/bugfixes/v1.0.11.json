@@ -1,0 +1,196 @@
+{
+  "version": "v1.0.11",
+  "browser": "158.0.8127.107",
+  "simulatedController": {
+    "targets": [
+      "Live site",
+      "Local update using Asyncify"
+    ],
+    "language": "en",
+    "dpadDown": [
+      0,
+      1
+    ],
+    "nameWithAccentBeforeCorrection": "AbÈ",
+    "accepted": "Ab#1",
+    "settingsCancelled": true,
+    "localBookTrip": {
+      "destination": "labyrinth",
+      "distanceWalked": 1.8655
+    },
+    "keyboardPollButtons": [
+      1,
+      2,
+      3,
+      5,
+      7
+    ],
+    "errors": []
+  },
+  "touch": {
+    "device": "Chrome touch emulation",
+    "chooserCases": 36,
+    "languages": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "nl",
+      "pt-BR"
+    ],
+    "layoutFailures": [],
+    "liveQuickFlickLoadedSave": true,
+    "liveTaps": {
+      "sent": 8,
+      "nativePresses": 8,
+      "lastState": 0
+    },
+    "liveWalkDistance": 1.9533,
+    "liveContexts": {
+      "title": [
+        "stick",
+        "use"
+      ],
+      "browseSavedSlots": [
+        "escape",
+        "stick",
+        "use"
+      ],
+      "lake": [
+        "book",
+        "escape",
+        "shift",
+        "stick"
+      ],
+      "pause": [
+        "escape",
+        "stick",
+        "use"
+      ],
+      "resume": [
+        "book",
+        "escape",
+        "shift",
+        "stick"
+      ],
+      "bookTour": [],
+      "pondBook": [
+        "book",
+        "stick"
+      ],
+      "closeBook": [
+        "book",
+        "escape",
+        "shift",
+        "stick"
+      ]
+    },
+    "localFrenchContexts": {
+      "languageChooser": [],
+      "startupMovie": [
+        "skip"
+      ],
+      "title": [
+        "stick",
+        "use"
+      ],
+      "displaySettings": [],
+      "nameEntry": [
+        "escape",
+        "keyboard",
+        "use"
+      ],
+      "intro": [
+        "skip"
+      ],
+      "familyConversation": [
+        "skip"
+      ],
+      "chooseOscar": [
+        "select"
+      ],
+      "prompt143b8": [
+        "use"
+      ],
+      "prompt1561c": [
+        "select"
+      ],
+      "prompt15a74": [
+        "select"
+      ],
+      "prompt15f1c": [
+        "use"
+      ],
+      "guidedBook": [],
+      "learnToWalk": [
+        "stick"
+      ]
+    },
+    "localMazeDistance": 1.84,
+    "idleRaceControls": [],
+    "errors": [],
+    "observerFixture": "Touch observer fixtures passed for 15 input names, four button conditions, six tutorial prompts and menu contexts.",
+    "scope": "Activity bindings include simulated condition checks. The cow-gate branch and active race were not played through."
+  },
+  "display": {
+    "synthetic": {
+      "browser": "158.0.8127.107",
+      "sizes": [
+        [
+          400,
+          300
+        ],
+        [
+          560,
+          280
+        ],
+        [
+          280,
+          560
+        ],
+        [
+          679,
+          243
+        ]
+      ],
+      "cases": 80,
+      "errors": []
+    },
+    "liveSizeChecks": 23,
+    "liveScenes": [
+      "intro",
+      "lake",
+      "menu",
+      "notebook"
+    ],
+    "liveSizes": [
+      "1008x432",
+      "432x720",
+      "800x600",
+      "960x540"
+    ],
+    "liveLoadingPage": {
+      "size": "800x360",
+      "frames": 5,
+      "middleRowFirstFrame": [
+        {
+          "pixels": 160,
+          "bright": 160,
+          "mean": 115
+        },
+        {
+          "pixels": 480,
+          "bright": 474,
+          "mean": 138
+        },
+        {
+          "pixels": 160,
+          "bright": 155,
+          "mean": 68
+        }
+      ],
+      "note": "Left margin, fitted center and right margin. All sampled frames passed the 75 percent lit check in all three regions."
+    },
+    "errors": []
+  }
+}

@@ -67,6 +67,37 @@ export async function checkDirectX() {
       object.addr,
       ...args,
     ]);
+  // Check keyboard-only activity actions through the same GetDeviceState
+  // entry point used by the game. Keep real keyboard ownership independent.
+  const keyboard = [...m.objects.values()].find(device => device.kind === "keyboard");
+  const input = m.lowAlloc(256);
+  const poll = () => {
+    guestMethod(keyboard, 9, [256, input]);
+    return [1,28,29,57].map(code => m.u8[input+code]).join();
+  };
+  const oldMotor = m.u8[0x71c340];
+  h.lastFrame = {scene:"env_etable", state:9};
+  h.cutscenes = {speed:1};
+  m.u8[0x71c340] = 9;
+  h.gamepad = {buttons:[]};
+  for (const [button, result] of [[1,"128,0,0,0"],[3,"0,128,0,0"],[5,"0,128,0,0"],
+      [7,"0,0,128,0"],[2,"0,0,0,128"]]) {
+    h.gamepad.buttons[button] = true;
+    expect(poll() === result, "controller action " + button);
+    h.gamepad.buttons[button] = false;
+    expect(poll() === "0,0,0,0", "released controller action " + button);
+  }
+  h.gamepad.buttons[7] = true;
+  h.keys[57] = 128;
+  expect(poll() === "0,0,128,128", "independent controller and keyboard");
+  h.cinematic = "intro";
+  expect(poll() === "0,0,0,128", "no activity alias in a cinematic");
+  h.cinematic = null;
+  m.u8[0x71c340] = 41;
+  expect(poll() === "0,0,0,128", "no activity alias in the book");
+  h.keys[57] = 0;
+  m.u8[0x71c340] = oldMotor;
+  h.gamepad = h.lastFrame = h.cutscenes = null;
   guestMethod(dx, 22, [23, 7]);
   guestMethod(dx, 22, [22, 1]);
   guestMethod(dx, 22, [14, 1]);
@@ -143,6 +174,7 @@ export async function checkDirectX() {
     calls,
     cameraPoses,
     inputs: 2,
+    controllerActivityButtons: [1,2,3,5,7],
     displayModes: 6,
     halCount,
     textureFormats: formats,

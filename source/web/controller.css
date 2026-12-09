@@ -1,0 +1,34 @@
+#pad-keyboard{
+  position:absolute;
+  bottom:max(10px,env(safe-area-inset-bottom));
+  left:50%;
+  transform:translateX(-50%);
+  width:min(94vw,560px);
+  padding:clamp(7px,1.4vmin,14px);
+  border:1px solid #fff9;
+  border-radius:14px;
+  color:#fff;
+  background:rgb(18 38 32 / 96%);
+  font:600 clamp(13px,3.8vmin,19px)/1.2 system-ui,sans-serif;
+  text-align:center;
+  box-shadow:0 4px 24px #0004;
+  pointer-events:none;
+}
+#pad-keyboard.hint{width:max-content}
+#pad-keyboard.hint :is(output,.pad-keys){display:none}
+#pad-keyboard output{display:block;overflow-wrap:anywhere}
+#pad-keyboard .pad-keys{
+  display:grid;
+  grid-template-columns:repeat(10,1fr);
+  gap:clamp(2px,.7vmin,5px);
+  margin:clamp(5px,1.2vmin,10px) 0;
+}
+#pad-keyboard .pad-keys span{
+  display:grid;
+  place-items:center;
+  min-height:clamp(20px,7vmin,36px);
+  border-radius:6px;
+  background:#ffffff20;
+}
+#pad-keyboard .pad-keys .selected{background:#ffde81;color:#172e28}
+#pad-keyboard .pad-legend{font-size:clamp(11px,2.7vmin,15px)}

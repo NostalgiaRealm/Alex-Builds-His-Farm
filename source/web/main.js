@@ -1,3 +1,5 @@
+import {controllerAxes,ControllerKeyboard} from './controller.js';
+import {ControllerNavigation} from './controller-navigation.js';
 import {languages} from './locale.js';
 import {CutsceneSkipInput} from './skip-input.js';
 import {scanCodes} from '../host/window.js';
@@ -17,6 +19,7 @@ const base=new URL('./',document.baseURI);
 const params=new URLSearchParams(location.search);
 const debug=params.has('debug');
 const touchMedia=matchMedia('(any-pointer:coarse)');
+let touchEnabled=touchMedia.matches;
 const touchControls=Array.from(document.querySelectorAll('#stick,#touch button'));
 let menuLabels=false;
 const diagnostics={frames:0,intervals:[],requests:[],traces:[],errors:[],pcmFrames:0};
@@ -42,6 +45,7 @@ function localized(){
   document.documentElement.lang=lang;document.title=l.title+' • Playmobil';
   for(const [id,key] of Object.entries({title:'title',prompt:'choose','display-title':'settings','resolution-label':'resolution','scale-label':'scale',cancel:'cancel',apply:'apply',select:'select',use:'use'}))$(id).textContent=l[key];
   $('play').firstChild.textContent=l.play+' ';
+  $('activate').textContent=l.play+' ▶';
   for(const [id,key] of Object.entries({switch:'language',settings:'settings',fullscreen:'fullscreen',keyboard:'keyboard'})){$(id).title=l[key];$(id).setAttribute('aria-label',l[key]);}
   $('resolution').options[0].textContent=l.auto;$('skip').textContent=l.skip;
   $('stick').setAttribute('aria-label',l.movement);
@@ -51,6 +55,7 @@ function labelActions(){
   const l=languages[lang];
   $('use').textContent=menuLabels?'OK':l.use;
   $('book').textContent=l.book;
+  $('take').textContent=l.take;
   $('shift').textContent=l.run;
   for(const [id,label] of [['escape',menuLabels?l.back:l.menu],['shift',l.run]]){
     $(id).title=label;
@@ -88,6 +93,7 @@ function setGameKey(source,scan,letter,cancel=false){
   }
 }
 function release(){
+  padKeyboard.reset();
   gameKeySources.clear();
   releaseStick();
   stagePointer=null;
@@ -111,10 +117,18 @@ function showTouchActions(actions=[],menu=false){
   }
   if(menuLabels!==menu){menuLabels=menu;labelActions();}
 }
-touchMedia.addEventListener('change',()=>{
-  if(!touchMedia.matches)showTouchActions();
-  send('touchEnabled',{enabled:touchMedia.matches});
-});
+function enableTouch(enabled){
+  touchEnabled=enabled;
+  $('player').classList.toggle('touch-input',enabled);
+  if(!enabled)showTouchActions();
+  send('touchEnabled',{enabled});
+}
+enableTouch(touchEnabled);
+touchMedia.addEventListener('change',()=>enableTouch(touchMedia.matches));
+// A hybrid laptop may advertise only its mouse even while the screen is in use.
+document.addEventListener('pointerdown',e=>{
+  if(!touchEnabled && e.pointerType==='touch')enableTouch(true);
+},true);
 function showScene(token){
   scene=token||'';$('skip').hidden=!scene;$('player').classList.toggle('cinematic',Boolean(scene));
   if(scene){
@@ -228,14 +242,14 @@ function engine(id,requireWindow=false){
         return;
       }
       if(data.kind==='ready'){
-        target.postMessage({kind:'open',touchEnabled:touchMedia.matches,gamepadSupported:typeof navigator.getGamepads==='function' || navigator.maxTouchPoints>0,locale:lang,canvas:surface,base:base.href,debug,forceFallback:debug&&params.has('asyncify'),traceCalls:params.has('calls'),...size()},surface?[surface]:[]);
+        target.postMessage({kind:'open',touchEnabled,gamepadSupported:touchEnabled || typeof navigator.getGamepads==='function' || navigator.maxTouchPoints>0,locale:lang,canvas:surface,base:base.href,debug,forceFallback:debug&&params.has('asyncify'),traceCalls:params.has('calls'),...size()},surface?[surface]:[]);
         workerReady=true;
       }else got(data);
     };
     c.focus();
   }catch(error){report(error.message);}
 }
-async function start(){
+async function start(event){
   if(!$('player').hidden)return;
   skipInput.update('pad',Boolean(currentPad()?.buttons[2]?.pressed),null);
   Object.assign(diagnostics,{frames:0,intervals:[],requests:[],reads:[],traces:[],errors:[],pcmFrames:0,scene:null,graphics:null});
@@ -246,8 +260,15 @@ async function start(){
     output.onstatechange=()=>{
       if(context===output && output.state!=='running')stopSound();
     };
+    // On browsers requiring a trusted page gesture, a controller press alone
+    // can leave startup pending. Keep a real, localized Play button reachable.
+    if(event?.isTrusted===false){
+      $('activate').hidden=false;
+      $('activate').focus();
+    }
     await output.resume();
     if(id!==session)return;
+    $('activate').hidden=true;
     const video=$('logo');video.src=new URL('media/logo.mp4',base);video.hidden=false;showScene('logo');
     video.onended=()=>engine(id);video.onerror=()=>report(video.error?.message||'Video');
     await video.play();
@@ -267,6 +288,7 @@ async function chooser(){
     }
   }
   ++session;worker?.terminate();worker=null;workerReady=false;saveFailed=false;
+  $('activate').hidden=true;
   notebook({name:null});
   showTouchActions();
   showScene(null);$('panel').close();
@@ -274,7 +296,7 @@ async function chooser(){
   await context?.close();context=null;audioTap=null;recording=null;$('stage').replaceChildren();$('player').classList.remove('playing');$('player').hidden=true;$('chooser').hidden=false;status('');$('play').focus();
   $('switch').disabled=false;
 }
-$('switch').onclick=chooser;$('play').onclick=start;
+$('switch').onclick=chooser;$('play').onclick=start;$('activate').onclick=resumeSound;
 const fullscreenButton=$('fullscreen');
 const fullscreenRoot=document.documentElement;
 const requestFullscreen=fullscreenRoot.requestFullscreen || fullscreenRoot.webkitRequestFullscreen;
@@ -350,14 +372,14 @@ function moveStick(e){
   }
   send('stick',{axes:[nativeAxis(dx),nativeAxis(dy)]});
 }
-function releaseStick(){
+function releaseStick(cancel=true){
   if(stickPointer===null)return;
   const id=stickPointer;
   stickPointer=null;
   stick.style.removeProperty('--stick-x');
   stick.style.removeProperty('--stick-y');
   if(stick.hasPointerCapture(id))stick.releasePointerCapture(id);
-  send('stick',{axes:null});
+  send('stick',{axes:null,cancel});
 }
 stick.onpointerdown=e=>{
   if(e.button!==0 || stickPointer!==null || stick.hidden || scene || $('panel').open)return;
@@ -368,10 +390,10 @@ stick.onpointerdown=e=>{
 };
 stick.onpointermove=e=>{if(e.pointerId===stickPointer)moveStick(e);};
 for(const type of ['pointerup','pointercancel','lostpointercapture']){
-  stick.addEventListener(type,e=>{if(e.pointerId===stickPointer)releaseStick();});
+  stick.addEventListener(type,e=>{if(e.pointerId===stickPointer)releaseStick(type!=='pointerup');});
 }
 stick.oncontextmenu=e=>e.preventDefault();
-window.addEventListener('resize',releaseStick);
+window.addEventListener('resize',()=>releaseStick());
 for(const el of document.querySelectorAll('[data-scan]')){
   el.onpointerdown=e=>{
     if(e.button!==0 || el.hidden || scene || $('panel').open)return;
@@ -412,7 +434,9 @@ function mouse(e){
 for(const n of ['pointermove','pointerdown','pointerup','pointercancel','lostpointercapture'])stage.addEventListener(n,mouse);
 const typing=$('typing');
 let nativeName=null, nameEditId=0, pendingNameId=null, composing=false;
-function notebook({name,id}){
+const padKeyboard=new ControllerKeyboard($('player'),typing,setName);
+const padNavigation=new ControllerNavigation();
+function notebook({name,id,characters}){
   nativeName=name;
   $('keyboard').disabled=name===null;
   if(name===null){
@@ -421,6 +445,7 @@ function notebook({name,id}){
     pendingNameId=null;
     if(!composing && typing.value!==name)typing.value=name;
   }
+  padKeyboard.notebook(name,characters);
 }
 $('keyboard').onclick=()=>typing.focus({preventScroll:true});
 function setName(submit=false){
@@ -449,28 +474,42 @@ $('use').addEventListener('pointerdown',e=>{
   if(e.button!==0 || nativeName===null || (document.activeElement!==typing && pendingNameId===null))return;
   e.preventDefault();e.stopImmediatePropagation();submitName();
 },true);
-function blur(){release();skipInput.blur();}
+function blur(){release();padNavigation.reset();skipInput.blur();}
 window.addEventListener('blur',blur);document.addEventListener('visibilitychange',()=>{if(document.hidden)blur();});
 const currentPad=()=>Array.from(navigator.getGamepads?.()||[]).find(Boolean);
 const blockedPadButtons=new Set();
 function tick(){
-  if(!$('player').hidden){
-    const gamepad=currentPad();
-    const active=!document.hidden&&document.hasFocus()&&!$('panel').open;
-    const ownsPad=skipInput.update('pad',Boolean(gamepad?.buttons[2]?.pressed),active&&!rearmPad?scene:null);
-    if(active && gamepad){
-      const buttons=gamepad.buttons.map((b,i)=>{
-        if(!b.pressed)blockedPadButtons.delete(i);
-        else if(rearmPad)blockedPadButtons.add(i);
-        return Boolean(b.pressed && !blockedPadButtons.has(i) && !(i===2 && (scene||ownsPad)));
-      });
-      rearmPad=false;
-      const state=JSON.stringify([gamepad.axes,buttons]);
-      if(worker && state!==tick.lastPad){tick.lastPad=state;send('gamepad',{axes:Array.from(gamepad.axes),buttons});}
+  const gamepad=currentPad();
+  const active=!document.hidden && document.hasFocus();
+  const inPlayer=!$('player').hidden;
+  const navigating=padNavigation.toolbar || $('panel').open || padNavigation.waitForRelease;
+  const ownsPad=skipInput.update('pad',Boolean(gamepad?.buttons[2]?.pressed),
+    active && inPlayer && !navigating && !rearmPad ? scene : null);
+  if(active && gamepad){
+    const buttons=gamepad.buttons.map((b,i)=>{
+      if(!b.pressed)blockedPadButtons.delete(i);
+      else if(rearmPad)blockedPadButtons.add(i);
+      return Boolean(b.pressed && !blockedPadButtons.has(i) && !(i===2 && (scene||ownsPad)));
+    });
+    rearmPad=false;
+    const axes=controllerAxes(gamepad.axes,buttons,gamepad.mapping);
+    if(padNavigation.update(axes,buttons)){
+      axes.fill(0);
+      buttons.fill(false);
+    }else{
+      padKeyboard.update(axes,buttons,nativeName);
+      if(buttons[9] && !scene)buttons[1]=true;
     }
-    if(!gamepad){blockedPadButtons.clear();if(active)rearmPad=false;}
-    if(worker && (!active||!gamepad) && tick.lastPad!=null){tick.lastPad=null;send('gamepad',{axes:[],buttons:[]});}
+    const state=JSON.stringify([axes,buttons]);
+    if(worker && state!==tick.lastPad){tick.lastPad=state;send('gamepad',{axes,buttons});}
   }
+  if(!gamepad){
+    if(tick.connected){padNavigation.reset();padKeyboard.reset();}
+    blockedPadButtons.clear();
+    if(active)rearmPad=false;
+  }
+  tick.connected=Boolean(gamepad);
+  if(worker && (!active||!gamepad) && tick.lastPad!=null){tick.lastPad=null;send('gamepad',{axes:[],buttons:[]});}
   requestAnimationFrame(tick);
 }
 requestAnimationFrame(tick);

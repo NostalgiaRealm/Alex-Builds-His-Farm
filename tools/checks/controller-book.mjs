@@ -9,7 +9,7 @@ const out = process.env.ALEX_CHECK_OUT || 'evidence/browser/controller-book';
 await fs.mkdir(out, {recursive:true});
 const browser = await chromium.launch({
   executablePath:process.env.CHROME || '/usr/bin/google-chrome',
-  args:['--autoplay-policy=no-user-gesture-required', '--ignore-gpu-blocklist',
+  args:['--mute-audio','--autoplay-policy=no-user-gesture-required', '--ignore-gpu-blocklist',
     '--enable-gpu', '--use-angle=gl', '--ozone-platform=x11'],
 });
 try {
@@ -58,6 +58,7 @@ try {
       scene:h.lastFrame.scene, state, rule,
       free:state===9 && (rule===0x1780 || rule===0x1678) && Boolean(word(0x5b65d4)),
       ready:book && !word(0x5e17a8) && m.i32[0x5e17a0>>>2]===-1 && !word(0x5e1830),
+      canClose:book && Boolean(m.u8[word(0x71c2a8)+24]),
       enabled:book && Boolean(m.u8[word(0x71c2ac)+24]),
       destination:book && page ? m.cstr(page+0x94) : null,
       choice:prompt ? m.cstr(word(0x5e1794)+0x2c) : null,
@@ -93,7 +94,7 @@ try {
   await until('lake',s=>s.scene==='envir_maison_lac' && s.free,45000);
   await page.waitForTimeout(900);
   await press(book);
-  await until('firstBook',s=>s.ready,90000);
+  await until('firstBook',s=>s.ready && s.canClose,90000);
   assert.equal(report.firstBook.enabled,false);
   await press(select);
   assert.equal((await sample()).choice,null,'Early travel was unlocked by a controller press');

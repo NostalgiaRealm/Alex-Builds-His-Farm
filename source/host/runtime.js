@@ -49,7 +49,7 @@ export async function makeGame({meta,wasm,map,vfs,locale,canvas,width=640,height
   let cinematic=null;
   h.frameBoundary=()=>{
     const token=h.cutscenes.poll();
-    if(token!==cinematic){cinematic=token;events.cinematic?.(token);}
+    if(token!==cinematic){cinematic=h.cinematic=token;events.cinematic?.(token);}
     const actor=m.u32[0x71c328>>>2],transform=actor?m.u32[(actor+0x24)>>>2]:0;
     const frame={scene:m.cstr(0x71c341),state:m.u8[0x71c340],actor,position:transform?Array.from(m.f32.subarray((transform+4)>>>2,(transform+16)>>>2)):null};
     if(frame.state===0x29 && h.lastFrame?.state!==0x29)bindBookSelection(m);

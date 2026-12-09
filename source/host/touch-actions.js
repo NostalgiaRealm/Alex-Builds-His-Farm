@@ -1,13 +1,16 @@
-export const TouchAction = Object.freeze({stick:1, use:2, select:4, escape:8, book:16, shift:32, keyboard:64});
-const {stick, use, select, escape, book, shift} = TouchAction;
+export const TouchAction = Object.freeze({stick:1, use:2, select:4, escape:8, book:16, shift:32, keyboard:64, take:128});
+const {stick, use, select, escape, book, shift, take} = TouchAction;
 
 // Fix.sna's EntryAction records move between editions (for example the
 // Dutch inventory entry is 28 bytes earlier). Their original names agree.
 const bindings = new Map([
   ['Button_Escape', escape], ['Button_Prendre', use], ['Button_Paf', select],
+  // The cow gate checks Button_Take (Ctrl), separate from Prendre (Enter).
+  ['Button_Take', take],
   ['Button_Left', stick], ['Button_Right', stick], ['Button_Up', stick], ['Button_Down', stick],
   ['Button_Walk', stick], ['Button_Run', stick | shift], ['KeyboardMoveOrder', stick],
-  ['Button_SpeedUp', shift], ['TestInventoryMode', book], ['CST_SelectionButton', select],
+  ['Button_SpeedUp', shift], ['TestInventoryMode', book],
+  ['CST_SelectionButton', select], ['CST_ValidationButton', use],
 ]);
 // IMaison_Ext's resume cursor after each call to the input verification actor.
 const tutorial = new Map([[0x13f28, select], [0x143b8, use], [0x1561c, select],
@@ -59,9 +62,9 @@ function guardAllows(m, actor, node) {
 function watchButtons(m) {
   const word = p => m.u32[p >>> 2];
   const reader = {level:0, actor:0, bindings:new Map(), seen:new Map()};
-  // AI dispatch for Cond_PressedBut and Cond_JustPressedBut. Activity actors,
-  // dialogue choices and minigame menus each run their own input scripts.
-  for (const slot of [0x5cec2c, 0x5cec64]) {
+  // Pressed, just pressed, released and just released. In the horse race,
+  // braking and stopping can keep testing releases after steering stops.
+  for (const slot of [0x5cec2c, 0x5cec64, 0x5cec9c, 0x5cecd4]) {
     const original = word(slot);
     const hook = m.makeThunk('Observe touch actions', 0, esp => {
       const actor = word(esp + 4), node = word(esp + 8), button = word(node);

@@ -10,7 +10,7 @@ await fs.mkdir(out, { recursive: true });
 
 const browser = await chromium.launch({
   executablePath: process.env.CHROME || '/usr/bin/google-chrome',
-  args: ['--autoplay-policy=no-user-gesture-required', '--ignore-gpu-blocklist',
+  args: ['--mute-audio', '--autoplay-policy=no-user-gesture-required', '--ignore-gpu-blocklist',
     '--enable-gpu', '--use-angle=gl', '--ozone-platform=x11'],
 });
 try {
@@ -149,9 +149,14 @@ try {
   }
   // Select the existing notebook slot using the stick and load it with Use.
   await page.waitForTimeout(700);
-  await contact('touchStart',0,0.9);
-  await page.waitForTimeout(200);
+  await worker.evaluate(()=>{alex.h.frameInterval=120;});
+  const down=await stickPoint(0,0.9);
+  await waitForPolls(2);
+  // A down flick that ends before the next poll must still change slots.
+  await touch('touchStart',down);
   await touch('touchEnd');
+  await waitForPolls(2);
+  await worker.evaluate(()=>{alex.h.frameInterval=previousInterval;});
   await page.waitForTimeout(160);
   await page.locator('#use').tap();
   await page.waitForFunction(() => alexDiagnostics.traces.at(-1)?.scene==='envir_maison_lac' &&
@@ -169,6 +174,7 @@ try {
     throw Error('Alex did not regain player locomotion after loading the saved game');
   });
 
+  report.quickFlickLoadedSave=true;
   const lakeControls = ['stick','shift','escape','book'];
   await context('lake', lakeControls);
   const waitForMotor = state => page.waitForFunction(value =>
@@ -256,7 +262,7 @@ try {
     'Touch blocked the physical controller’s buttons or right stick');
   await touch('touchEnd');
   report.physicalAfterRelease = await sample();
-  verifyVector(report.physicalAfterRelease.axes,[-0.6,0.2],'Physical stick after release');
+  verifyVector(report.physicalAfterRelease.axes,[-1,0.2],'Held D-pad and physical stick after release');
   verifyVector(report.physicalAfterRelease.knob,[0,0],'Knob after release');
   await page.evaluate(()=>connectStickTestPad(false));
   await page.keyboard.down('ShiftLeft');

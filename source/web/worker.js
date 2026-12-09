@@ -13,7 +13,7 @@ let touchEnabled=false, touchMask=0, menuLabels=false, cinematic=null;
 const actionForScan=new Map([
   [scanCodes.Escape,TouchAction.escape], [scanCodes.Tab,TouchAction.book],
   [scanCodes.Enter,TouchAction.use], [scanCodes.ShiftLeft,TouchAction.shift],
-  [scanCodes.Space,TouchAction.select],
+  [scanCodes.Space,TouchAction.select], [scanCodes.ControlLeft,TouchAction.take],
 ]);
 const inWorker=typeof document==='undefined';
 let transport=self, pageCanvas;
@@ -94,7 +94,10 @@ function updateTouchActions(frame){
   for(const [scan,bit] of actionForScan){
     if((touchMask & bit) && !(mask & bit))game.h.touchKeyEdges.delete(scan);
   }
-  if(stickAxes && !(mask & TouchAction.stick)){stickAxes=null;updatePad();}
+  if(!(mask & TouchAction.stick)){
+    game.h.pendingStick=null;
+    if(stickAxes){stickAxes=null;updatePad();}
+  }
   touchMask=mask;
   menuLabels=menu;
   send('touchActions',{actions:Object.keys(TouchAction).filter(id=>mask & TouchAction[id]),menu});
@@ -130,7 +133,7 @@ function updateNotebook(frame){
     }
   }
   if(name!==reportedName || requestedName){
-    send('notebook',{name,id:requestedName?.id});
+    send('notebook',{name,id:requestedName?.id,characters:name===null ? undefined : [...nameCharacters].join('')});
     reportedName=name;
   }
   requestedName=null;
@@ -169,6 +172,9 @@ async function receive(e){
     }
     if(d.kind==='stick'&&!stopped){
       stickAxes=(touchMask & TouchAction.stick) ? d.axes : null;
+      // Preserve a short flick until the next joystick poll. A cancelled
+      // gesture or a control that disappeared must never move the next scene.
+      if(game && (d.axes || d.cancel))game.h.pendingStick=stickAxes;
       updatePad();
       return;
     }
@@ -194,7 +200,7 @@ async function receive(e){
         requestedName={value,id:d.id,submit:d.submit};
         break;
       }
-      case 'release':h.touchKeyEdges.clear();for(let i=0;i<256;i++)if(h.keys[i])h.key(i,false);h.mouse.buttons=0;break;
+      case 'release':h.pendingStick=null;h.touchKeyEdges.clear();for(let i=0;i<256;i++)if(h.keys[i])h.key(i,false);h.mouse.buttons=0;break;
       case 'mouse': {
         const p=h.graphics.toGame(d.x,d.y,d.viewportWidth,d.viewportHeight);
         h.mouse.dx+=p.x-(h.mouse.x??p.x);h.mouse.dy+=p.y-(h.mouse.y??p.y);

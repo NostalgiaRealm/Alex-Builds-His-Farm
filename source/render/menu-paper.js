@@ -69,4 +69,5 @@ export function paintMenuGrass(renderer, bytes, rect, sourceRect, box) {
   gl.viewport(box.x, height - box.y - box.height, box.width, box.height);
   gl.scissor(box.x, height - box.y - box.height, box.width, box.height);
   gl.uniform2f(mode, artworkWidth, artworkHeight);
+  return true;
 }

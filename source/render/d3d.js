@@ -1,3 +1,4 @@
+import { paintPageMargins } from "./page-margins.js";
 import { drawMenuSky } from "./menu-sky.js";
 import { paintMenuGrass } from "./menu-paper.js";
 
@@ -78,11 +79,11 @@ function color(value) {
   ];
 }
 
-function compileProgram(gl) {
+function compileProgram(gl, vertex = vertexSource, fragment = fragmentSource) {
   const program = gl.createProgram();
   for (const [type, source] of [
-    [gl.VERTEX_SHADER, vertexSource],
-    [gl.FRAGMENT_SHADER, fragmentSource],
+    [gl.VERTEX_SHADER, vertex],
+    [gl.FRAGMENT_SHADER, fragment],
   ]) {
     const shader = gl.createShader(type);
     gl.shaderSource(shader, source);
@@ -292,6 +293,7 @@ export class D3DRenderer {
     this.supportedSamples = [0, 2, 4, 8].filter(
       (n) => !n || (cs.includes(n) && ds.includes(n)),
     );
+    this.pageMargins = null;
     this.program = compileProgram(gl);
     this.locations = {};
     for (const name of [
@@ -371,10 +373,13 @@ export class D3DRenderer {
     // The title scene's ground mesh ends beyond a 32:9 view.
     return menu ? Math.min(width, Math.round(height * 32 / 9)) : width;
   }
+  storyActive() {
+    return this.intro && (!this.currentMotor || this.currentMotor() === 9);
+  }
   frameBox(w = this.width, h = this.height, world = false) {
     // The story camera paints a 640 × 360 picture centered in the 640 × 480
     // DirectDraw surface. Fit the picture while keeping the guest's coordinates.
-    const pictureHeight = this.intro ? this.modeH * 3 / 4 : this.modeH;
+    const pictureHeight = this.storyActive() ? this.modeH * 3 / 4 : this.modeH;
     const ratio = world
       ? Math.max(this.worldWidth(w, h, this.menu) / this.modeW, h / this.modeH)
       : Math.min(w / this.modeW, h / pictureHeight);
@@ -754,42 +759,41 @@ export class D3DRenderer {
     this.stateDirty = false;
   }
   sceneFade(vertices) {
-    // The full-screen fade uses the engine's uniform white 8x8 material
-    // and two XYZRHW triangles at z=.25, w=1. GLI sends it through the
-    // same HUD routine as ordinary sprites. Cover all additional world area.
-    if (
-      !this.world ||
-      this.worldScale <= 1 ||
-      vertices.byteLength !== 96 ||
-      vertices.byteOffset & 3 ||
-      this.surface?.width !== 8 ||
-      this.surface.height !== 8 ||
-      !this.states[27]
-    )
-      return vertices;
-    const source = new Float32Array(vertices.buffer, vertices.byteOffset, 24);
-    const cx = this.modeW / 2,
-      cy = this.modeH / 2;
-    const halfW = cx / this.worldScale,
-      halfH = cy / this.worldScale;
-    for (let i = 0; i < 24; i += 8) {
-      if (
-        source[i + 2] !== 0.25 ||
-        source[i + 3] !== 1 ||
-        Math.abs(Math.abs(source[i] - cx) - halfW) > 0.05 ||
-        Math.abs(Math.abs(source[i + 1] - cy) - halfH) > 0.05
-      )
-        return vertices;
+    // GLI submits fades and wipes as flat HUD triangles. A wipe spans one
+    // complete axis, but the other endpoints move through the picture.
+    // Undo the HUD shrink only for these effects. Keep the 16:9 story mattes,
+    // small icons, lettering and all perspective geometry in their own layout.
+    const size = this.surface?.width;
+    if ((size !== 8 && size !== 4) || this.surface.height !== size ||
+        this.storyActive() || vertices.byteLength < 96 || vertices.byteOffset & 3 ||
+        (this.width * this.modeH === this.height * this.modeW)) return vertices;
+    const source = new Float32Array(vertices.buffer, vertices.byteOffset, vertices.byteLength / 4);
+    const scale = this.world ? this.worldScale || 1 : 1;
+    const cx = this.modeW / 2, cy = this.modeH / 2;
+    let left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity;
+    for (let i = 0; i < source.length; i += 8) {
+      if (source[i+2] !== .25 || source[i+3] !== 1) return vertices;
+      const x = (source[i] - cx) * scale + cx, y = (source[i+1] - cy) * scale + cy;
+      left = Math.min(left,x); right = Math.max(right,x);
+      top = Math.min(top,y); bottom = Math.max(bottom,y);
     }
-    const output = (this.fadeVertices ??= new Float32Array(24));
+    const spans = (min,max,extent) => Math.abs(min) <= 1.1 && Math.abs(max-extent) <= 1.1;
+    if (!spans(left,right,this.modeW) && !spans(top,bottom,this.modeH)) return vertices;
+    if (this.fadeBytes?.length !== vertices.length) {
+      this.fadeBytes = new Uint8Array(vertices.length);
+      this.fadeVertices = new Float32Array(this.fadeBytes.buffer);
+    }
     // Preserve packed DWORD color bits, including NaNs such as 0xffffffff.
-    const dest = (this.fadeBytes ??= new Uint8Array(output.buffer));
-    dest.set(vertices);
-    for (let i = 0; i < 24; i += 8) {
-      output[i] = source[i] < cx ? 0 : this.modeW;
-      output[i + 1] = source[i + 1] < cy ? 0 : this.modeH;
+    this.fadeBytes.set(vertices);
+    const endpoint = (v,center) => {
+      const px = (v-center)*scale + center;
+      return (px <= 1.1 ? 0 : px >= 2*center-1.1 ? 2*center : px) - .5;
+    };
+    for (let i = 0; i < source.length; i += 8) {
+      this.fadeVertices[i] = endpoint(source[i],cx);
+      this.fadeVertices[i+1] = endpoint(source[i+1],cy);
     }
-    return dest;
+    return this.fadeBytes;
   }
   acceleratedFramePending() {
     return this.host.cutscenes?.speed > 1;
@@ -808,11 +812,13 @@ export class D3DRenderer {
     const vertices = bytes.subarray(ptr, ptr + count * 32);
     if (this.menu && this.worldScale > 1 && primitive === 4)
       drawMenuSky(this, bytes, vertices);
-    gl.bufferData(
-      gl.ARRAY_BUFFER,
-      this.sceneFade(vertices),
-      gl.STREAM_DRAW,
-    );
+    const data = this.sceneFade(vertices);
+    if (data !== vertices) {
+      gl.viewport(0, 0, this.width, this.height);
+      gl.scissor(0, 0, this.width, this.height);
+      this.layoutDirty = this.stateDirty = true;
+    }
+    gl.bufferData(gl.ARRAY_BUFFER, data, gl.STREAM_DRAW);
     gl.drawArrays(
       [
         0,
@@ -864,7 +870,11 @@ export class D3DRenderer {
     gl.enable(gl.SCISSOR_TEST);
     const sx = box.width / this.modeW,
       sy = box.height / this.modeH;
-    gl.scissor(
+    // A native full color/depth clear also owns the expanded viewport.
+    // Partial clears still belong to their original page or world coordinates.
+    if (x <= 0 && y <= 0 && r >= this.modeW-1 && b >= this.modeH-1)
+      gl.scissor(0, 0, this.width, this.height);
+    else gl.scissor(
       box.x + Math.round(x * sx),
       this.height - box.y - Math.round(b * sy),
       Math.round((r - x) * sx),
@@ -1033,8 +1043,11 @@ export class D3DRenderer {
     this.viewport = null;
     this.configure(bytes);
     gl.bindBuffer(gl.ARRAY_BUFFER, this.stream);
-    if (this.menuScene && this.motor === 20 && !alpha)
-      paintMenuGrass(this, bytes, rect, sourceRect, this.frameBox());
+    if (!alpha && x === 0 && y === 0 && r === this.modeW && b === this.modeH) {
+      const box = this.frameBox();
+      if (!paintMenuGrass(this, bytes, rect, sourceRect, box))
+        paintPageMargins(this, box, sourceRect, compileProgram);
+    }
     gl.bufferData(gl.ARRAY_BUFFER, data, gl.STREAM_DRAW);
     gl.drawArrays(gl.TRIANGLES, 0, 6);
     this.states = state;

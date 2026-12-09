@@ -994,6 +994,8 @@ export function installDirectX(m, h) {
     "jardin",
     "labyrinth",
   ]);
+  // Loading pages can arrive entirely through DirectDraw, before BeginScene.
+  renderer.currentMotor = () => m.u8[0x71c340];
   const updateProjection = () => {
     const scene = m.cstr(0x71c341).toLowerCase();
     // The farm notebook and other native modal screens use the same level
@@ -1207,6 +1209,19 @@ export function installDirectX(m, h) {
         u8[p + scan] = edges.shift();
         if (!edges.length) h.touchKeyEdges.delete(scan);
       }
+      // Some activity scripts poll only the keyboard half of their action.
+      // Merge into this poll, never into h.keys, so releasing a controller
+      // cannot release a physical key or leave a stale key in the next menu.
+      const frame = h.lastFrame;
+      if (frame?.state === 9 && playableMaps.has(frame.scene) &&
+          u8[0x71c340] === 9 && !h.cinematic && h.cutscenes?.speed === 1) {
+        const buttons = gamepad()?.buttons;
+        const held = i => buttons?.[i] === true || buttons?.[i]?.pressed;
+        if (n > 1 && held(1)) u8[p + 1] = 128; // Button_Escape
+        if (n > 28 && (held(3) || held(5))) u8[p + 28] = 128; // CST_ValidationButton
+        if (n > 29 && held(7)) u8[p + 29] = 128; // Button_Take
+        if (n > 57 && held(2)) u8[p + 57] = 128; // CST_SelectionButton
+      }
     } else if (s.kind === "mouse") {
       const mouse = h.mouse || {};
       if (n >= 12) {
@@ -1220,9 +1235,11 @@ export function installDirectX(m, h) {
     } else {
       const pad = gamepad();
       if (!pad) return OK;
+      const stick = h.pendingStick;
+      h.pendingStick = null;
       for (let j = 0; j < Math.min(8, n >>> 2); j++) {
         const [low, high] = s.range?.[j * 4] || [0, 65535],
-          v = pad.axes?.[j] || 0;
+          v = stick?.[j] ?? pad.axes?.[j] ?? 0;
         put(p + j * 4, Math.round(low + ((v + 1) * (high - low)) / 2));
       }
       for (let j = 0; j < 4 && 32 + j * 4 < n; j++)
