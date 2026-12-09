@@ -16,6 +16,9 @@ const skipInput=new CutsceneSkipInput(token=>{
 const base=new URL('./',document.baseURI);
 const params=new URLSearchParams(location.search);
 const debug=params.has('debug');
+const touchMedia=matchMedia('(any-pointer:coarse)');
+const touchControls=Array.from(document.querySelectorAll('#stick,#touch button'));
+let menuLabels=false;
 const diagnostics={frames:0,intervals:[],requests:[],traces:[],errors:[],pcmFrames:0};
 diagnostics.reads=[];
 let recording=null, audioTap=null, recorded=[];
@@ -40,8 +43,20 @@ function localized(){
   for(const [id,key] of Object.entries({title:'title',prompt:'choose','display-title':'settings','resolution-label':'resolution','scale-label':'scale',cancel:'cancel',apply:'apply',select:'select',use:'use'}))$(id).textContent=l[key];
   $('play').firstChild.textContent=l.play+' ';
   for(const [id,key] of Object.entries({switch:'language',settings:'settings',fullscreen:'fullscreen',keyboard:'keyboard'})){$(id).title=l[key];$(id).setAttribute('aria-label',l[key]);}
-  $('resolution').options[0].textContent=l.auto;$('skip').textContent=l.skip+' · E';
+  $('resolution').options[0].textContent=l.auto;$('skip').textContent=l.skip;
   $('stick').setAttribute('aria-label',l.movement);
+  labelActions();
+}
+function labelActions(){
+  const l=languages[lang];
+  $('use').textContent=menuLabels?'OK':l.use;
+  $('book').textContent=l.book;
+  $('shift').textContent=l.run;
+  for(const [id,label] of [['escape',menuLabels?l.back:l.menu],['shift',l.run]]){
+    $(id).title=label;
+    $(id).setAttribute('aria-label',label);
+  }
+  $('escape').textContent=menuLabels?'↩':'☰';
 }
 for(const [k,l] of Object.entries(languages)){
   const label=document.createElement('label'),input=document.createElement('input'),span=document.createElement('span');
@@ -80,6 +95,26 @@ function release(){
   if(tick.lastPad!=null){send('gamepad',{axes:[],buttons:[]});tick.lastPad=null;}
   rearmPad=true;
 }
+function showTouchActions(actions=[],menu=false){
+  for(const el of touchControls){
+    const hide=!actions.includes(el.id);
+    if(hide && !el.hidden){
+      if(el===stick)releaseStick();
+      for(const [id,scan] of gameKeySources){
+        if(typeof id==='number' && scan===Number(el.dataset.scan)){
+          setGameKey(id,undefined,undefined,true);
+          if(el.hasPointerCapture(id))el.releasePointerCapture(id);
+        }
+      }
+    }
+    el.hidden=hide;
+  }
+  if(menuLabels!==menu){menuLabels=menu;labelActions();}
+}
+touchMedia.addEventListener('change',()=>{
+  if(!touchMedia.matches)showTouchActions();
+  send('touchEnabled',{enabled:touchMedia.matches});
+});
 function showScene(token){
   scene=token||'';$('skip').hidden=!scene;$('player').classList.toggle('cinematic',Boolean(scene));
   if(scene){
@@ -145,6 +180,7 @@ function got(d){
     case 'present':diagnostics.frames=d.frames;diagnostics.intervals.push(...d.intervals);if(diagnostics.intervals.length>18000)diagnostics.intervals.splice(0,9000);if(!saveFailed)status('');break;
     case 'scene':releaseStick();diagnostics.scene=d.scene;break;
     case 'notebook':notebook(d);break;
+    case 'touchActions':showTouchActions(d.actions,d.menu);break;
     case 'cinematic':showScene(d.token);break;
     case 'graphics':
       diagnostics.graphics=d.dimensions;
@@ -192,7 +228,7 @@ function engine(id,requireWindow=false){
         return;
       }
       if(data.kind==='ready'){
-        target.postMessage({kind:'open',gamepadSupported:typeof navigator.getGamepads==='function' || navigator.maxTouchPoints>0,locale:lang,canvas:surface,base:base.href,debug,forceFallback:debug&&params.has('asyncify'),traceCalls:params.has('calls'),...size()},surface?[surface]:[]);
+        target.postMessage({kind:'open',touchEnabled:touchMedia.matches,gamepadSupported:typeof navigator.getGamepads==='function' || navigator.maxTouchPoints>0,locale:lang,canvas:surface,base:base.href,debug,forceFallback:debug&&params.has('asyncify'),traceCalls:params.has('calls'),...size()},surface?[surface]:[]);
         workerReady=true;
       }else got(data);
     };
@@ -232,6 +268,7 @@ async function chooser(){
   }
   ++session;worker?.terminate();worker=null;workerReady=false;saveFailed=false;
   notebook({name:null});
+  showTouchActions();
   showScene(null);$('panel').close();
   const video=$('logo');video.onended=null;video.onerror=null;video.pause();video.removeAttribute('src');video.load();
   await context?.close();context=null;audioTap=null;recording=null;$('stage').replaceChildren();$('player').classList.remove('playing');$('player').hidden=true;$('chooser').hidden=false;status('');$('play').focus();
@@ -323,7 +360,7 @@ function releaseStick(){
   send('stick',{axes:null});
 }
 stick.onpointerdown=e=>{
-  if(e.button!==0 || stickPointer!==null || scene || $('panel').open)return;
+  if(e.button!==0 || stickPointer!==null || stick.hidden || scene || $('panel').open)return;
   e.preventDefault();
   stickPointer=e.pointerId;
   stick.setPointerCapture(stickPointer);
@@ -337,7 +374,7 @@ stick.oncontextmenu=e=>e.preventDefault();
 window.addEventListener('resize',releaseStick);
 for(const el of document.querySelectorAll('[data-scan]')){
   el.onpointerdown=e=>{
-    if(e.button!==0)return;
+    if(e.button!==0 || el.hidden || scene || $('panel').open)return;
     e.preventDefault();el.setPointerCapture(e.pointerId);
     setGameKey(e.pointerId,+el.dataset.scan);
   };

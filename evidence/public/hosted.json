@@ -1,11 +1,11 @@
 {
   "url": "https://games.nostalgiarealm.com/playmobil_alex/",
-  "files_matched_on_server": 139,
-  "total_bytes": 927313820,
+  "files_matched_on_server": 141,
+  "total_bytes": 927327232,
   "public_files": {
     "index.html": {
-      "sha256": "24ac9964209afd3b617e2ad193a4a35a0f24c5fef06e65532bbe08005167c53c",
-      "bytes": 3886,
+      "sha256": "f91c5d32e8482cb8c034d1d2935cf97aaaad92fbaf21ac0bf21c4c498c0d6edd",
+      "bytes": 4155,
       "mime": "text/html"
     },
     "game/alex.wasm": {
@@ -53,14 +53,39 @@
       "bytes": 3507,
       "mime": "application/javascript"
     },
+    "src/host/menu-touch-actions.js": {
+      "sha256": "6ae5bda81f9bffc520f65867d4810e6642a318db870a4a695e5f44c3e9b260d4",
+      "bytes": 2181,
+      "mime": "application/javascript"
+    },
+    "src/host/touch-actions.js": {
+      "sha256": "b655595c9847b6defa7b41c2d246d51cd2930b9b73ae73c50e1ae649e371ad25",
+      "bytes": 5892,
+      "mime": "application/javascript"
+    },
+    "src/host/threads.js": {
+      "sha256": "5b8035d998587521ae228b0caf3dae366c2605e89148cf8d28a336d8b519cc40",
+      "bytes": 9624,
+      "mime": "application/javascript"
+    },
+    "src/web/game.css": {
+      "sha256": "ed147ff2f0d586116fc2deca55ba166b47bf04c9c4d49a4a8954ada724eb6d52",
+      "bytes": 8602,
+      "mime": "text/css"
+    },
+    "src/web/locale.js": {
+      "sha256": "39d9609e4e31d0d756841baf7ea477f82bdf48e1cc8e67f51fb41f5e79573b49",
+      "bytes": 2906,
+      "mime": "application/javascript"
+    },
     "src/web/main.js": {
-      "sha256": "5fc88b4d600fdfba70351b3015ace097ad70022ef73ce833b08c4ce42543709c",
-      "bytes": 20837,
+      "sha256": "ef5ab55a898f5798b602905875e6d36d664f916fc9ae55d220ce0d86228f4048",
+      "bytes": 22223,
       "mime": "application/javascript"
     },
     "src/web/worker.js": {
-      "sha256": "423097d457914d0288ca89c9cf21bf14511d57b826588ea7e48f2750157230fc",
-      "bytes": 7600,
+      "sha256": "6e80d7d342ad251b8e944a1f8cae82b04a3cf4925ce38b811c699626e48be198",
+      "bytes": 8896,
       "mime": "application/javascript"
     },
     "media/logo.mp4": {
@@ -89,5 +114,5 @@
       "sha256": "0b3f72779937b257e7161f2dc7399a945a22480796cff099b7248e1aff2f84a6"
     }
   ],
-  "index_on_disk_sha256": "8214d96506078fc9f96165a7d533da0b8b3f0a90378a9cc07ea91028256ac591"
+  "index_on_disk_sha256": "fb42a6789d3c6dd30d73f822c3f2922715e091d9c3e437bc65263c38f83a8d29"
 }

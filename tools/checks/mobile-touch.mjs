@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import { chromium } from 'playwright';
+import { expectTouchContext } from './touch-context.mjs';
 
 const url = new URL(process.env.ALEX_URL || 'http://127.0.0.1:4197/playmobil_alex/');
 url.searchParams.set('debug', '');
@@ -17,7 +18,10 @@ try {
     hasTouch: true, isMobile: true, deviceScaleFactor: 2, viewport: { width: 800, height: 360 },
   });
   const session = await page.context().newCDPSession(page);
-  const report = { browser: await browser.version(), errors: [] };
+  const report = { browser: await browser.version(), contexts: {}, errors: [] };
+  async function context(name, expected) {
+    report.contexts[name] = await expectTouchContext(page, name, expected);
+  }
   page.on('pageerror', err => report.errors.push(String(err)));
 
   async function point(selector, id = 1) {
@@ -98,20 +102,7 @@ try {
     }, count);
   }
 
-  const shift = await point('[data-scan="42"]');
-  for (let n = 0; n < 8; n++) {
-    await waitForPolls(2);
-    await touch('touchStart', shift);
-    await page.waitForTimeout(24);
-    await touch('touchEnd');
-  }
-  await waitForPolls(2);
-  report.taps = await worker.evaluate(() => ({
-    sent: 8,
-    nativePresses: keyboardPolls.filter((sample, i) => sample.shift && !keyboardPolls[i - 1]?.shift).length,
-    lastState: keyboardPolls.at(-1).shift,
-  }));
-
+  await context('title', ['stick','use']);
   const use = await point('#use');
   await waitForPolls(1);
   await touch('touchStart', use);
@@ -122,6 +113,7 @@ try {
   await worker.evaluate(() => { alex.h.frameInterval = previousInterval; });
   await page.waitForFunction(() => alexDiagnostics.traces.at(-1)?.state===20, undefined, {timeout:9000});
   report.notebookOpened = true;
+  await context('browseSavedSlots', ['stick','use','escape']);
 
   // Match RedCat's stationary base and radial knob. Geometry is measured
   // from the visible controls so this also exercises browser pointer capture.
@@ -176,6 +168,36 @@ try {
     }
     throw Error('Alex did not regain player locomotion after loading the saved game');
   });
+
+  const lakeControls = ['stick','shift','escape','book'];
+  await context('lake', lakeControls);
+  const waitForMotor = state => page.waitForFunction(value =>
+    alexDiagnostics.traces.at(-1)?.state === value, state, {timeout:15000});
+  await page.locator('#escape').tap();
+  await waitForMotor(16);
+  await context('pause', ['stick','use','escape']);
+  await page.locator('#escape').tap();
+  await waitForMotor(9);
+  await context('resume', lakeControls);
+
+  // A short tap can occur entirely between two native keyboard snapshots.
+  // Shift runs in free play and is absent on the title screen.
+  await worker.evaluate(() => { alex.h.frameInterval = 100; keyboardPolls.length = 0; });
+  const shift = await point('[data-scan="42"]');
+  for (let n = 0; n < 8; n++) {
+    await waitForPolls(2);
+    await touch('touchStart', shift);
+    await page.waitForTimeout(24);
+    await touch('touchEnd');
+  }
+  await waitForPolls(2);
+  report.taps = await worker.evaluate(() => ({
+    sent: 8,
+    nativePresses: keyboardPolls.filter((sample, i) => sample.shift && !keyboardPolls[i - 1]?.shift).length,
+    lastState: keyboardPolls.at(-1).shift,
+  }));
+
+  await worker.evaluate(() => { alex.h.frameInterval = previousInterval; });
 
   report.center = await contact('touchStart',0,0);
   report.deadZone = await contact('touchMove',0.07,0);
@@ -279,6 +301,19 @@ try {
   report.stageDrag.freshPress = await stageButtons();
   await touch('touchEnd');
   report.stageDrag.released = await stageButtons();
+  // The pond's first visit includes a guided page tour. Page links exist
+  // before the original interpreter enables turning pages or exiting.
+  await page.locator('#book').tap();
+  await waitForMotor(41);
+  await context('bookTour', []);
+  await page.locator('#book').waitFor({timeout:90000});
+  await context('pondBook', ['stick','book']);
+  await page.screenshot({path:out+'/pond-book.png'});
+  await page.locator('#book').tap();
+  await waitForMotor(9);
+  await page.locator('#stick').waitFor({timeout:15000});
+  await context('closeBook', lakeControls);
+
   report.errors.push(...await page.evaluate(() => alexDiagnostics.errors));
   await fs.writeFile(out + '/checks.json', JSON.stringify(report, null, 2) + '\n');
 

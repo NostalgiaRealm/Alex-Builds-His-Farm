@@ -44,3 +44,13 @@ The browser normally runs the engine in a dedicated worker. On browsers that pro
 The fixed base sits in the lower left. Dragging its knob past the central 12% of the radius drives the original DirectInput joystick. Alex's engine tests each X and Y axis against half its range. The touch input crosses those thresholds for gentle pushes in the same directions that a full push would select. Walking, backing up, turning and navigating the notebook use the game's own controls. Holding the stick near the rim or dragging beyond it keeps the knob within the base.
 
 A single finger owns the stick until it lifts or loses capture. A second finger can press an action, and physical controller buttons remain available. Releasing the stick restores any physical controller input. A scene change, rotation, opening settings or losing focus also centers it. [In-game screenshot](../evidence/browser/bugfixes/v1.0.8-stick.webp) · [Touch measurements](../evidence/browser/bugfixes/v1.0.8.json)
+
+## Contextual mobile buttons in v1.0.9
+
+The title screen offers the stick and OK. The notebook adds Back, shows the keyboard during name entry and hides the stick while naming the first profile. The pause menu restores navigation and OK. The toolbar remains reachable independently. During a skippable scene, Skip is the only game action.
+
+The browser reads the current native menu state and observes the original script interpreter's button tests. Input names identify the same actions across editions even when the record offsets differ. The six guided Oscar prompts each show one control. The farm book checks its page links, its running script and the enabled inputs before revealing controls. A touch that loses its action releases its held key or stick, and queued taps for that action expire.
+
+The book closes by repeatedly checking completion of the exit sound at `0x40dab0`. The destination confirmation also polls inside the input handler. Both loops bypass the regular frame wait. The scheduler now yields before the frame thread acquires the status mutex so the other native threads and browser input can run.
+
+Run the checks against a served build with `node tools/checks/mobile-layout.mjs`, `node tools/checks/mobile-input.mjs` and `node tools/checks/mobile-touch.mjs`. The commands `node tools/checks/mobile-activity.mjs Labyrinth` and `node tools/checks/mobile-activity.mjs Course` use isolated starting maps to check movement in the maze and the inactive race start. [Results](../evidence/browser/bugfixes/v1.0.9.json)

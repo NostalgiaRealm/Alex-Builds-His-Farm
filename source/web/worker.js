@@ -3,10 +3,18 @@ import {scanCodes} from '../host/window.js';
 import {createVFS} from '../host/vfs.js';
 import {GameExit} from '../host/machine.js';
 import {openD3DContext} from '../render/d3d.js';
+import {TouchAction} from '../host/touch-actions.js';
+import {touchActionsForFrame} from '../host/menu-touch-actions.js';
 let game,frames=0,lastScene='',lastReport=0,stopped=false,intervals=[],lastFrame=0;
 let pendingPad=null, stickAxes=null;
 let reportedName=null, requestedName=null, nameKeyDown=0, nameCharacters;
 let pendingSize=null;
+let touchEnabled=false, touchMask=0, menuLabels=false, cinematic=null;
+const actionForScan=new Map([
+  [scanCodes.Escape,TouchAction.escape], [scanCodes.Tab,TouchAction.book],
+  [scanCodes.Enter,TouchAction.use], [scanCodes.ShiftLeft,TouchAction.shift],
+  [scanCodes.Space,TouchAction.select],
+]);
 const inWorker=typeof document==='undefined';
 let transport=self, pageCanvas;
 const send=(kind,data={},transfer=[])=>transport.postMessage({kind,...data},transfer);
@@ -27,6 +35,7 @@ async function open(data){
   }
   if(!inWorker)data.canvas=pageCanvas;
   pendingSize=data;
+  touchEnabled=data.touchEnabled;
   const base=new URL(data.base);
   const fetchOK=async path=>{const r=await fetch(new URL(path,base));if(!r.ok)throw Error(path+' '+r.status);return r;};
   const [meta,wasm,map,vfs]=await Promise.all([
@@ -47,7 +56,7 @@ async function open(data){
     };
   }
   const events={
-    error,cinematic:token=>send('cinematic',{token}),log:message=>{if(data.debug)send('log',{message});},
+    error,cinematic:token=>{cinematic=token;send('cinematic',{token});},log:message=>{if(data.debug)send('log',{message});},
     fileOpen:path=>{lastFile=path;if(data.debug)send('file',{path});},
     clearAudio:()=>send('clearAudio'),
     audio:(bytes,rate,channels,bits)=>{if(!stopped)send('audio',{bytes,rate,channels,bits},[bytes.buffer]);},
@@ -57,6 +66,7 @@ async function open(data){
     },
     frame:f=>{
       updateNotebook(f);
+      updateTouchActions(f);
       if(f.scene!==lastScene){lastScene=f.scene;send('scene',{...f});}
       if(data.debug && (game.h.frameNumber||0)%30===0)send('trace',{...f,frames,lastFile,native:game.h.trace});
       game.h.frameNumber=(game.h.frameNumber||0)+1;
@@ -76,6 +86,18 @@ async function open(data){
   resize(pendingSize);
   pendingSize=null;
   game.start();
+}
+function updateTouchActions(frame){
+  const mask=touchEnabled && !cinematic && game.h.cutscenes.speed===1 ? touchActionsForFrame(game.m,frame) : 0;
+  const menu=Boolean(mask && (frame.state!==9 || frame.scene==='bkgd'));
+  if(mask===touchMask && menu===menuLabels)return;
+  for(const [scan,bit] of actionForScan){
+    if((touchMask & bit) && !(mask & bit))game.h.touchKeyEdges.delete(scan);
+  }
+  if(stickAxes && !(mask & TouchAction.stick)){stickAxes=null;updatePad();}
+  touchMask=mask;
+  menuLabels=menu;
+  send('touchActions',{actions:Object.keys(TouchAction).filter(id=>mask & TouchAction[id]),menu});
 }
 // The notebook accepts one keyboard edge per native update. Keep the latest
 // edit and let its original insert, Backspace and Enter routines handle it.
@@ -146,16 +168,18 @@ async function receive(e){
       return;
     }
     if(d.kind==='stick'&&!stopped){
-      stickAxes=d.axes;
+      stickAxes=(touchMask & TouchAction.stick) ? d.axes : null;
       updatePad();
       return;
     }
+    if(d.kind==='touchEnabled'){touchEnabled=d.enabled;return;}
     if(d.kind==='resize'&&!stopped){resize(d);return;}
     if(!game||stopped)return;
     const {h}=game;
     switch(d.kind){
       case 'key': {
         const edges=h.touchKeyEdges;
+        if(d.touch && d.down && !(touchMask & actionForScan.get(d.scan)))break;
         if(d.cancel)edges.delete(d.scan);
         else if((d.touch||edges.has(d.scan)) && Boolean(h.keys[d.scan])!==d.down){
           if(!edges.has(d.scan))edges.set(d.scan,[]);

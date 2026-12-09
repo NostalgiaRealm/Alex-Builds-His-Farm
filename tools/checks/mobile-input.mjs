@@ -1,5 +1,6 @@
 import fs from "node:fs/promises";
 import { chromium } from "playwright";
+import { expectTouchContext } from "./touch-context.mjs";
 const out = process.env.ALEX_CHECK_OUT || "evidence/browser/mobile-input";
 const base = new URL(process.env.ALEX_URL || "http://127.0.0.1:4197/playmobil_alex/");
 if (!base.pathname.endsWith("/")) base.pathname += "/";
@@ -85,8 +86,12 @@ try {
     touch: "Chromium CDP touch input on a mobile-emulated viewport",
     keyboard: "CDP Input.insertText through the focused mobile text input",
     controller: "Page-scoped navigator.getGamepads standard-mapping fixture",
+    contexts: {},
     errors: [],
   };
+  async function context(name, expected) {
+    result.contexts[name] = await expectTouchContext(page, name, expected);
+  }
   const expect = (cond, message) => {
     if (!cond) throw Error(message);
   };
@@ -135,9 +140,11 @@ try {
     result.chooser.selected === "fr" && result.chooser.coarse,
     "Touch choice did not select French",
   );
+  await context("languageChooser", []);
   await snap("chooser");
   await page.locator("#play").tap();
   await page.locator("#skip").waitFor({state:"visible"});
+  await context("startupMovie", ["skip"]);
   result.logoSecondsBeforeSkip=await page.locator("video").evaluate(video=>video.currentTime);
   result.label = await page.locator("#skip").textContent();
   expect(result.label.includes("Passer"), "Localized instant Skip");
@@ -148,6 +155,7 @@ try {
       (f) => f.scene === "bkgd" && f.state === 9 && f.native?.[4846080] > 30,
     ),
   );
+  await context("title", ["stick","use"]);
   result.menu = await state();
   await snap("menu");
   const w = page.workers()[0];
@@ -229,6 +237,7 @@ try {
     navigator.getGamepads()[0].axes[0] = 0;
   });
   await page.locator("#settings").tap();
+  await context("displaySettings", []);
   await page.evaluate(()=>{testPad(7,true);navigator.getGamepads()[0].axes[0]=1/32;});
   await page.waitForTimeout(300);
   result.controllerWithSettings = await w.evaluate(()=>padReads.at(-1));
@@ -251,6 +260,7 @@ try {
   await page.locator("#cancel").tap();
   await touchUse();
   await wait(() => alexDiagnostics.traces.at(-1)?.editing === true, 12000);
+  await context("nameEntry", ["keyboard","use","escape"]);
   await page.keyboard.down("ArrowLeft");
   await page.locator("#keyboard").tap();
   await page.keyboard.up("ArrowLeft");
@@ -295,6 +305,7 @@ try {
   expect(await page.locator("#typing").evaluate(el=>el!==document.activeElement),
     "Leaving the notebook kept the software keyboard open");
   await wait(() => !document.querySelector("#skip").hidden);
+  await context("intro", ["skip"]);
   const pressedAt = await page.evaluate(() => {
     testPad(2, true);
     return performance.now();
@@ -319,6 +330,7 @@ try {
   // Keep the same physical press through the transition. When the family
   // conversation becomes skippable it must still be waiting for another press.
   await wait(() => !document.querySelector("#skip").hidden);
+  await context("familyConversation", ["skip"]);
   await page.waitForTimeout(220);
   expect(await page.evaluate(()=>window.skipRequests.length===1), "Gamepad skipped two scenes with one press");
   await page.evaluate(() => testPad(2, false));
@@ -328,19 +340,47 @@ try {
   await page.evaluate(() => testPad(2, false));
   // The family sequence ends at the original Oscar selection. A short
   // touch on Select must reach that input wait and start his next line.
-  await w.evaluate(async () => {
-    const word = p => alex.m.u32[p >>> 2];
-    const base = word(word(0x7f8560 + 17 * 4) + 16), director = base + 0x17da0;
-    const until = performance.now() + 15000;
-    while (word(director + 4) !== base + 0x13f28 || !alex.m.u8[director + 0x21]) {
-      if (performance.now() > until) throw Error("The native game did not reach Oscar's prompt");
-      await new Promise(resolve => setTimeout(resolve, 16));
-    }
-  });
+  async function waitForPrompt(pc) {
+    await w.evaluate(async pc => {
+      const word = p => alex.m.u32[p >>> 2];
+      const base = word(word(0x7f8560 + 17 * 4) + 16), director = base + 0x17da0;
+      const until = performance.now() + 20000;
+      while (word(director + 4) !== base + pc || !alex.m.u8[director + 0x21]) {
+        if (performance.now() > until) throw Error("The native lake tutorial missed prompt " + pc.toString(16));
+        await new Promise(resolve => setTimeout(resolve, 16));
+      }
+    }, pc);
+  }
+  await waitForPrompt(0x13f28);
+  await context("chooseOscar", ["select"]);
   await page.locator("#select").tap();
   await wait(() => alexDiagnostics.reads.some(read => read.path.toLowerCase().includes("alxxxx07.mpu")), 10000);
   result.oscarSelection = await page.evaluate(() =>
     alexDiagnostics.reads.find(read => read.path.toLowerCase().includes("alxxxx07.mpu")).path);
+  // The retail tutorial alternates between selecting a partner or trick and
+  // using it. Each fresh Skip advances only to the next original input wait.
+  for (const [pc, button] of [[0x143b8,"use"],[0x1561c,"select"],[0x15a74,"select"],[0x15f1c,"use"]]) {
+    await page.locator("#skip").tap({timeout:15000});
+    await waitForPrompt(pc);
+    await context("prompt" + pc.toString(16), [button]);
+    if (pc === 0x143b8) {
+      // The action becomes unavailable while this finger is still on it.
+      await press("#use");
+      try {
+        await page.locator("#use").waitFor({state:"hidden",timeout:4000});
+        expect(await w.evaluate(() => alex.h.keys[28]) === 0,
+          "The hidden Use button kept the native key pressed");
+      } finally { await release(); }
+    } else await page.locator("#" + button).tap();
+  }
+  // The original book runs a guided tour during the lesson, then closes
+  // automatically. The remaining dialogue ends at the movement prompt.
+  await page.locator("#skip").tap({timeout:15000});
+  await wait(() => alexDiagnostics.traces.at(-1)?.state === 41, 25000);
+  await context("guidedBook", []);
+  await page.locator("#skip").tap({timeout:100000});
+  await waitForPrompt(0x17b38);
+  await context("learnToWalk", ["stick"]);
   result.skipRequests = await page.evaluate(() => window.skipRequests);
   result.events = await page.evaluate(() => window.inputEvents);
   expect(

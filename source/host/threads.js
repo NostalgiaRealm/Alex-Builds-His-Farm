@@ -96,7 +96,7 @@ export function installThreads(m,h) {
   for(const [fn,set] of [['SetEvent',true],['ResetEvent',false],['PulseEvent',true]]) api(fn,1,id=>{const o=get(id);if(o?.type!=='event')return bad();o.set=set;signal();if(fn==='PulseEvent')o.set=false;return 1;});
   function can(o,tid){switch(o.type){case 'thread':return o.dead;case 'mutex':return !o.owner||o.owner===tid;case 'sem':return o.count>0;case 'event':return o.set;default:return false;}}
   function consume(o,tid){if(o.type==='mutex'){o.owner=tid;o.depth++;}if(o.type==='event'&&!o.manual)o.set=false;if(o.type==='sem')o.count--;}
-  let storyFrames;
+  let storyFrames, frameThread;
   const pendingFrames = [];
   function scheduleFrame(callback, delay) {
     if (!h.cutscenes?.steppingStory) {setTimeout(callback, delay);return;}
@@ -116,8 +116,15 @@ export function installThreads(m,h) {
       if(all){if(!os.every(o=>can(o,tid)))return null;os.forEach(o=>consume(o,tid));return 0;}
       const i=os.findIndex(o=>can(o,tid));if(i<0)return null;consume(os[i],tid);return i;
     };
-    // The original EXEFRAMEEVT is a manual-reset event. Yield one display tick at its native frame-wait site.
-    if(os[0]?.name==='EXEFRAMEEVT' && ids.length===2 && timeout===0xffffffff){
+    const frameWait=os[0]?.name==='EXEFRAMEEVT' && ids.length===2 && timeout===0xffffffff;
+    if(frameWait)frameThread=active;
+    // The book's destination prompt and close handler (0x40e590, 0x40dab0)
+    // poll input and sound status without returning to EXEFRAMEEVT. Yield at
+    // the frame thread's status lock, before acquisition, so other threads and
+    // pointer releases can run. The native code still decides when to exit.
+    const bookPoll=active===frameThread && u32[m.esp>>>2]===0x4e6f7d &&
+      (u8[0x71c340]===0x2a || (u8[0x71c340]===0x29 && u8[0x5e17f0]));
+    if(frameWait || bookPoll){
       h.frameBoundary?.();
       const elapsed=performance.now()-(h.frameTime||0), delay=Math.max(1,h.frameInterval-elapsed);
       const thread=park();

@@ -18,8 +18,21 @@
   <nav id="toolbar"><button id="switch" aria-label="Languages">文 / A</button><button id="settings" aria-label="Display settings">⚙</button><button id="fullscreen" aria-label="Fullscreen">⛶</button></nav>
   <button id="skip" type="button" aria-keyshortcuts="E" hidden></button>
   <div id="touch">
-    <div id="stick" role="group" aria-label="Movement stick"><span class="stick-knob" aria-hidden="true"></span></div>
-    <div class="actions"><button data-scan="1">Esc</button><button data-scan="57" id="select"></button><button data-scan="28" id="use"></button><button id="keyboard" aria-label="Keyboard" disabled>⌨</button><button data-scan="15">Tab</button><button data-scan="42">⇧</button></div>
+    <div id="stick" role="group" aria-label="Movement stick" hidden><span class="stick-knob" aria-hidden="true"></span></div>
+    <div class="touch-tools">
+      <button id="escape" data-scan="1" hidden>Esc</button>
+      <button id="book" data-scan="15" hidden>Tab</button>
+    </div>
+    <div class="actions">
+      <div class="aux-actions">
+        <button id="keyboard" aria-label="Keyboard" disabled hidden>⌨</button>
+        <button id="shift" data-scan="42" hidden>⇧</button>
+      </div>
+      <div class="main-actions">
+        <button id="select" data-scan="57" hidden></button>
+        <button id="use" data-scan="28" hidden></button>
+      </div>
+    </div>
   </div>
   <input id="typing" enterkeyhint="done" tabindex="-1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Name">
   <dialog id="panel"><form method="dialog">

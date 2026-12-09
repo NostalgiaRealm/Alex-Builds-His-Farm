@@ -1,0 +1,246 @@
+{
+  "version": "1.0.9",
+  "public": {
+    "url": "https://games.nostalgiarealm.com/playmobil_alex/",
+    "method": "Chromium CDP touch input on a mobile-emulated viewport",
+    "browser": "158.0.8127.107",
+    "layouts": {
+      "total": 36,
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "nl",
+        "pt-BR"
+      ],
+      "sizes": [
+        "280x653",
+        "320x568",
+        "390x844",
+        "568x320",
+        "640x280",
+        "844x390"
+      ],
+      "failures": []
+    },
+    "frenchTutorial": {
+      "contexts": {
+        "languageChooser": [],
+        "startupMovie": [
+          "skip"
+        ],
+        "title": [
+          "stick",
+          "use"
+        ],
+        "displaySettings": [],
+        "nameEntry": [
+          "escape",
+          "keyboard",
+          "use"
+        ],
+        "intro": [
+          "skip"
+        ],
+        "familyConversation": [
+          "skip"
+        ],
+        "chooseOscar": [
+          "select"
+        ],
+        "prompt143b8": [
+          "use"
+        ],
+        "prompt1561c": [
+          "select"
+        ],
+        "prompt15a74": [
+          "select"
+        ],
+        "prompt15f1c": [
+          "use"
+        ],
+        "guidedBook": [],
+        "learnToWalk": [
+          "stick"
+        ]
+      },
+      "inputDuringTransition": {
+        "faceButton": false,
+        "enter": 0,
+        "space": 0,
+        "scene": "envir_maison_lac"
+      },
+      "errors": []
+    },
+    "englishSave": {
+      "contexts": {
+        "title": [
+          "stick",
+          "use"
+        ],
+        "browseSavedSlots": [
+          "escape",
+          "stick",
+          "use"
+        ],
+        "lake": [
+          "book",
+          "escape",
+          "shift",
+          "stick"
+        ],
+        "pause": [
+          "escape",
+          "stick",
+          "use"
+        ],
+        "resume": [
+          "book",
+          "escape",
+          "shift",
+          "stick"
+        ],
+        "bookTour": [],
+        "pondBook": [
+          "book",
+          "stick"
+        ],
+        "closeBook": [
+          "book",
+          "escape",
+          "shift",
+          "stick"
+        ]
+      },
+      "taps": {
+        "sent": 8,
+        "nativePresses": 8,
+        "lastState": 0
+      },
+      "driftAfterStop": 0,
+      "walkDistance": 1.901792836168478,
+      "errors": []
+    },
+    "labyrinth": {
+      "fixture": "New English profile starting on Labyrinth",
+      "controls": [
+        "book",
+        "escape",
+        "shift",
+        "stick"
+      ],
+      "distance": 1.8710400653784813,
+      "errors": []
+    },
+    "courseWaiting": {
+      "fixture": "New English profile starting on Course",
+      "controls": [],
+      "errors": []
+    }
+  },
+  "local": {
+    "updatedInstallation": {
+      "base": "1.0.8",
+      "overlayFiles": 8,
+      "matchedBuildFiles": 141,
+      "asyncifyContextsMatchPublic": true,
+      "errors": []
+    },
+    "android": {
+      "os": "Android 16, API 36.1 emulator",
+      "browser": "134.0.6998.135",
+      "device": {
+        "ua": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Mobile Safari/537.36",
+        "dpr": 2.625,
+        "cssSize": [
+          914,
+          331
+        ],
+        "maxTouchPoints": 5
+      },
+      "title": [
+        "stick",
+        "use"
+      ],
+      "savedNotebook": [
+        "stick",
+        "use",
+        "escape"
+      ],
+      "pause": [
+        "escape",
+        "stick",
+        "use"
+      ],
+      "book": [
+        "book",
+        "stick"
+      ],
+      "returned": [
+        "book",
+        "escape",
+        "shift",
+        "stick"
+      ],
+      "errors": [],
+      "passed": true
+    },
+    "webkitGTK": {
+      "method": "Xvfb with emulated coarse pointer query and a separate default desktop run",
+      "version": [
+        2,
+        54,
+        3
+      ],
+      "viewport": [
+        393,
+        852
+      ],
+      "desktopMenu": [],
+      "touchMenu": [
+        {
+          "radius": "50%",
+          "id": "stick",
+          "label": "",
+          "w": 133.609375,
+          "hit": true,
+          "h": 133.609375
+        },
+        {
+          "id": "use",
+          "radius": "50%",
+          "label": "OK",
+          "w": 78.59375,
+          "hit": true,
+          "h": 78.59375
+        }
+      ],
+      "touchMovie": [
+        {
+          "id": "skip",
+          "w": 78.59375,
+          "radius": "50%",
+          "h": 78.59375,
+          "label": "Skip",
+          "hit": true
+        }
+      ],
+      "errors": []
+    },
+    "bookDestination": {
+      "fixture": "Enabled the native InventorySelect entry in a test session because this save has travel locked.",
+      "page": [
+        "book",
+        "select",
+        "stick"
+      ],
+      "confirmation": [
+        "stick",
+        "use"
+      ],
+      "returnedToPage": true
+    }
+  }
+}
