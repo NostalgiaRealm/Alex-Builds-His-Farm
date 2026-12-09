@@ -1,0 +1,185 @@
+{
+  "version": "1.0.12",
+  "browser": "158.0.8127.107",
+  "setup": "Fresh English profiles with a first-map override. Only the cow run also sets the barn-complete prerequisite. Browser gamepad simulation and touch events. No physical devices or continuous story playthrough.",
+  "construction": {
+    "controller": {
+      "env_etable": {
+        "pauseAndResume": true,
+        "cancelAndReopenDifficulty": true,
+        "placement": [
+          10.47,
+          -41.11,
+          -1.463
+        ],
+        "recoveredFromWrongPlacement": true,
+        "exitToFarm": true
+      },
+      "env_ecurie": {
+        "pauseAndResume": true,
+        "cancelAndReopenDifficulty": true,
+        "placement": [
+          -32.605,
+          -2.308,
+          -16.443
+        ],
+        "recoveredFromWrongPlacement": false,
+        "exitToFarm": true
+      },
+      "env_poulailler": {
+        "pauseAndResume": true,
+        "cancelAndReopenDifficulty": true,
+        "placement": [
+          -1.974,
+          -13.357,
+          1.992
+        ],
+        "recoveredFromWrongPlacement": false,
+        "exitToFarm": true,
+        "partsPlaced": 5,
+        "awardBook": true
+      }
+    },
+    "touch": {
+      "env_etable": {
+        "pauseAndResume": true,
+        "cancelAndReopenDifficulty": true,
+        "placement": [
+          10.47,
+          -41.11,
+          -1.463
+        ],
+        "recoveredFromWrongPlacement": true,
+        "exitToFarm": true
+      },
+      "env_ecurie": {
+        "pauseAndResume": true,
+        "cancelAndReopenDifficulty": true,
+        "placement": [
+          -32.605,
+          -2.308,
+          -16.443
+        ],
+        "recoveredFromWrongPlacement": false,
+        "exitToFarm": true
+      },
+      "env_poulailler": {
+        "pauseAndResume": true,
+        "cancelAndReopenDifficulty": true,
+        "placement": [
+          -1.974,
+          -13.357,
+          1.992
+        ],
+        "recoveredFromWrongPlacement": false,
+        "exitToFarm": true,
+        "partsPlaced": 5,
+        "awardBook": true
+      }
+    }
+  },
+  "horseRace640x360": {
+    "controller": {
+      "controlRunDifficulty": 2,
+      "selectorScale": 1.3333333333333333,
+      "steeringRadians": [
+        0.012,
+        0.425,
+        0.018
+      ],
+      "throttleBeforeDuringAfterBraking": [
+        6,
+        1,
+        4
+      ],
+      "cancelledToReplay": true,
+      "fullRunDifficulty": 1,
+      "lapScores": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "returnedToStablesAfterBothRuns": true
+    },
+    "touch": {
+      "controlRunDifficulty": 2,
+      "selectorScale": 1.3333333333333333,
+      "steeringRadians": [
+        0.02,
+        0.37,
+        -0.074
+      ],
+      "throttleBeforeDuringAfterBraking": [
+        6,
+        1,
+        4
+      ],
+      "cancelledToReplay": true,
+      "fullRunDifficulty": 1,
+      "lapScores": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "returnedToStablesAfterBothRuns": true
+    }
+  },
+  "cowFeeding": {
+    "controller": {
+      "automaticGate": true,
+      "crate": 5,
+      "foodOffered": 5,
+      "reactionRule": "0x9e2c",
+      "resumedPlay": true,
+      "exitedReplayToFarm": true
+    },
+    "touch": {
+      "automaticGate": true,
+      "crate": 5,
+      "foodOffered": 5,
+      "reactionRule": "0x9e2c",
+      "resumedPlay": true,
+      "exitedReplayToFarm": true
+    }
+  },
+  "mobileLayouts": {
+    "chooserAndControlCombinations": 36,
+    "activitiesPerCombination": [
+      "construction",
+      "race",
+      "cows"
+    ],
+    "failures": []
+  },
+  "viewportCases": 80,
+  "hosted": {
+    "matchedFiles": 145,
+    "publicDigests": 23,
+    "byteRanges": 3,
+    "touchStablePlacementAndExit": true,
+    "controllerRaceControlsAndExit": true
+  },
+  "interfaceUpdate": {
+    "sha256": "4b57cca3deda065bcb3c5d2e5cddfe93153629b0204372349c8814149ea39563",
+    "verifiedBaseVersions": [
+      "1.0.8",
+      "1.0.9",
+      "1.0.10",
+      "1.0.11"
+    ]
+  }
+}

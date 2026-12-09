@@ -15,7 +15,7 @@ const layouts=[
   {width:390,height:844,insets:{top:47,bottom:34}},
 ];
 const browser=await chromium.launch({executablePath:process.env.CHROME || '/usr/bin/google-chrome',
-  args:['--autoplay-policy=no-user-gesture-required','--ignore-gpu-blocklist','--enable-gpu','--use-angle=gl','--ozone-platform=x11']});
+  args:['--mute-audio','--autoplay-policy=no-user-gesture-required','--ignore-gpu-blocklist','--enable-gpu','--use-angle=gl','--ozone-platform=x11']});
 const report={browser:await browser.version(),chooser:[],actionLayouts:[],gameplay:[],errors:[],failures:[]};
 await fs.mkdir(out,{recursive:true});
 try {
@@ -84,8 +84,18 @@ try {
       });
       try{
         const playing=await checkTargets(controlSelector,layout);
+        for(const activity of ['construction','race','cows']){
+          await page.evaluate(activity=>{
+            const sample=document.querySelector('[data-layout-sample]');
+            sample.dataset.activity=activity;
+            const buttons=activity==='race'?['escape']:['escape','shift','select'];
+            for(const el of sample.querySelectorAll('#touch button'))el.hidden=!buttons.includes(el.id);
+          },activity);
+          await checkTargets(controlSelector,layout);
+        }
         await page.evaluate(()=>{
           const sample=document.querySelector('[data-layout-sample]');
+          delete sample.dataset.activity;
           for(const el of sample.querySelectorAll('#stick,#touch button'))el.hidden=!['keyboard','escape','use'].includes(el.id);
           sample.querySelector('#keyboard').disabled=false;
         });

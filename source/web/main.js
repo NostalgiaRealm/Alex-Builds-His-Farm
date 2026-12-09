@@ -193,6 +193,7 @@ function got(d){
     case 'clearAudio':stopSound();break;
     case 'present':diagnostics.frames=d.frames;diagnostics.intervals.push(...d.intervals);if(diagnostics.intervals.length>18000)diagnostics.intervals.splice(0,9000);if(!saveFailed)status('');break;
     case 'scene':releaseStick();diagnostics.scene=d.scene;break;
+    case 'activity':$('player').dataset.activity=d.activity;break;
     case 'notebook':notebook(d);break;
     case 'touchActions':showTouchActions(d.actions,d.menu);break;
     case 'cinematic':showScene(d.token);break;
@@ -290,6 +291,7 @@ async function chooser(){
   ++session;worker?.terminate();worker=null;workerReady=false;saveFailed=false;
   $('activate').hidden=true;
   notebook({name:null});
+  delete $('player').dataset.activity;
   showTouchActions();
   showScene(null);$('panel').close();
   const video=$('logo');video.onended=null;video.onerror=null;video.pause();video.removeAttribute('src');video.load();

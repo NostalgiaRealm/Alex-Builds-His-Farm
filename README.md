@@ -4,7 +4,7 @@ Play the original Playmobil farm adventure in a desktop or mobile browser. Choos
 
 ## Update a local installation
 
-For an existing v1.0.8, v1.0.9 or v1.0.10 browser installation, extract `Alex-Builds-His-Farm-v1.0.11-interface-update.zip` beside `serve.mjs` and merge its `playmobil_alex` directory, replacing the included interface files. Run `node serve.mjs` and open the [local game](http://127.0.0.1:4197/playmobil_alex). You can also build from your own discs using the instructions below. [GitHub update](https://github.com/NostalgiaRealm/Alex-Builds-His-Farm/releases/tag/v1.0.11) · [GitLab update](https://gitlab.com/Nostalgia_Realm/Alex-Builds-His-Farm/-/releases/v1.0.11)
+To update a browser installation from v1.0.8 through v1.0.11, extract `Alex-Builds-His-Farm-v1.0.12-interface-update.zip` beside `serve.mjs` and merge its `playmobil_alex` directory, replacing the included interface files. Run `node serve.mjs` and open the [local game](http://127.0.0.1:4197/playmobil_alex). You can also build from your own discs using the instructions below. [GitHub update](https://github.com/NostalgiaRealm/Alex-Builds-His-Farm/releases/tag/v1.0.12) · [GitLab update](https://gitlab.com/Nostalgia_Realm/Alex-Builds-His-Farm/-/releases/v1.0.12)
 
 ## Controls
 
@@ -20,6 +20,8 @@ Use the left stick or D-pad to move and navigate. On the language chooser, press
 | Run | LB | L1 |
 | Back or pause | B or Start | Circle or Options |
 | Open or close book | A | Cross |
+
+At a building site, press Select to pick up a part and again to place it. In the horse race, steer left or right and pull back to brake. Back leaves the difficulty or replay screen. [Late-game controls and checks](docs/display-and-input.md#late-game-controls-in-v1012)
 
 In the notebook's name field, press A/Cross to open the on-screen keyboard. Move to a letter and press A/Cross to type it. X/Square deletes, LB/L1 changes case and RT/R2 cycles through available characters. Confirm to finish or press B/Circle to close the keyboard.
 

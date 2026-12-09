@@ -998,14 +998,14 @@ export function installDirectX(m, h) {
   renderer.currentMotor = () => m.u8[0x71c340];
   const updateProjection = () => {
     const scene = m.cstr(0x71c341).toLowerCase();
-    // The farm notebook and other native modal screens use the same level
-    // name as the world beneath them. Motor state 9 draws the 3D scene.
+    // The difficulty selector continues drawing the live 3D scene. The
+    // notebook uses the same scene name but only draws a fixed-size page.
     const motor = m.u8[0x71c340];
     const activeScene = motor === 9;
     const menuScene = scene === "bkgd";
     const menu = activeScene && menuScene;
     const intro = activeScene && scene === "env_intro";
-    const world = menu || (activeScene && playableMaps.has(scene));
+    const world = menu || ((activeScene || motor === 0x10 || motor === 0x11) && playableMaps.has(scene));
     const width = renderer.width || mode.width, height = renderer.height || mode.height;
     const worldWidth = renderer.worldWidth(width, height, menu);
     const aspect = worldWidth / height;
@@ -1196,8 +1196,16 @@ export function installDirectX(m, h) {
     return p;
   }
   const gamepad = () => h.gamepad || globalThis.navigator?.getGamepads?.()?.[0];
+  // A difficulty cancellation can return to free movement while B is still
+  // down. Consume that press here so it cannot also open the pause menu.
+  let difficultyBack = false;
   function state(s, n, p) {
     u8.fill(0, p, p + n);
+    const pad = gamepad();
+    const held = i => pad?.buttons?.[i] === true || pad?.buttons?.[i]?.pressed;
+    const motor = u8[0x71c340];
+    if (!held(1)) difficultyBack = false;
+    else if (motor === 0x11 && playableMaps.has(h.lastFrame?.scene)) difficultyBack = true;
     if (s.kind === "keyboard") {
       const keys = h.keys || [];
       for (let j = 0; j < Math.min(n, keys.length); j++)
@@ -1213,11 +1221,12 @@ export function installDirectX(m, h) {
       // Merge into this poll, never into h.keys, so releasing a controller
       // cannot release a physical key or leave a stale key in the next menu.
       const frame = h.lastFrame;
-      if (frame?.state === 9 && playableMaps.has(frame.scene) &&
-          u8[0x71c340] === 9 && !h.cinematic && h.cutscenes?.speed === 1) {
-        const buttons = gamepad()?.buttons;
-        const held = i => buttons?.[i] === true || buttons?.[i]?.pressed;
-        if (n > 1 && held(1)) u8[p + 1] = 128; // Button_Escape
+      if ((motor === 9 || motor === 0x11) && frame?.state === motor &&
+          playableMaps.has(frame.scene) && !h.cinematic && h.cutscenes?.speed === 1) {
+        if (n > 1 && held(1) && (!difficultyBack || motor === 0x11)) u8[p + 1] = 128; // Button_Escape
+        // The difficulty selector already accepts joystick confirmation.
+        // Only Back needs the keyboard binding here.
+        if (motor === 0x11) return OK;
         if (n > 28 && (held(3) || held(5))) u8[p + 28] = 128; // CST_ValidationButton
         if (n > 29 && held(7)) u8[p + 29] = 128; // Button_Take
         if (n > 57 && held(2)) u8[p + 57] = 128; // CST_SelectionButton
@@ -1233,7 +1242,6 @@ export function installDirectX(m, h) {
       for (let j = 0; j < Math.min(4, n - 12); j++)
         u8[p + 12 + j] = mouse.buttons & (1 << j) ? 128 : 0;
     } else {
-      const pad = gamepad();
       if (!pad) return OK;
       const stick = h.pendingStick;
       h.pendingStick = null;
@@ -1245,8 +1253,7 @@ export function installDirectX(m, h) {
       for (let j = 0; j < 4 && 32 + j * 4 < n; j++)
         put(p + 32 + j * 4, 0xffffffff);
       for (let j = 0; j < Math.min(32, n - 48); j++)
-        u8[p + 48 + j] =
-          pad.buttons?.[j]?.pressed || pad.buttons?.[j] === true ? 128 : 0;
+        u8[p + 48 + j] = held(j) && !(j === 1 && difficultyBack) ? 128 : 0;
     }
     return OK;
   }

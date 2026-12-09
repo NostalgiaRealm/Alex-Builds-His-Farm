@@ -121,8 +121,12 @@ export function levelTouchActions(m, frame) {
   if (rule === 0x16b4) return 0; // Opening or closing the farm book.
   // The horse race deactivates Alex but keeps his riding rule. Only show
   // Run for a live movement script, including while standing still.
+  // When a turn ends, Alex briefly stops polling his movement buttons while
+  // the level still accepts the stick. Keep Run through that handoff so the
+  // touch layer does not cancel the player's other thumb.
+  const movementGrace = rule === 0x1780 && (observed & stick) ? 10 : 1;
   const canMove = (rule === 0x1678 || rule === 0x1780) && reader.playerTick !== undefined &&
-    (tick - reader.playerTick >>> 0) <= 1;
+    (tick - reader.playerTick >>> 0) <= movementGrace;
   // Motor input (0x403c30) opens the pause menu on MenuPrevious. A
   // minigame can independently consume its own Button_Escape above.
   const canPause = !m.u8[0x5e3280] && Boolean(word(0x5b65d4)) !== Boolean(word(0x5e13d0));

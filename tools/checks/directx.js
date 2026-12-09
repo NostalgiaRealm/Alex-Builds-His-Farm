@@ -96,6 +96,16 @@ export async function checkDirectX() {
   m.u8[0x71c340] = 41;
   expect(poll() === "0,0,0,128", "no activity alias in the book");
   h.keys[57] = 0;
+  h.lastFrame.state = m.u8[0x71c340] = 0x11;
+  h.gamepad.buttons[1] = h.gamepad.buttons[2] = h.gamepad.buttons[3] = true;
+  expect(poll() === "128,0,0,0", "only Back supplements difficulty controls");
+  h.gamepad.buttons[2] = h.gamepad.buttons[3] = h.gamepad.buttons[7] = false;
+  h.lastFrame.state = m.u8[0x71c340] = 9;
+  expect(poll() === "0,0,0,0", "holding Back through cancellation cannot pause the farm");
+  h.gamepad.buttons[1] = false;
+  expect(poll() === "0,0,0,0", "difficulty Back released");
+  h.gamepad.buttons[1] = true;
+  expect(poll() === "128,0,0,0", "a fresh Back press works on the farm");
   m.u8[0x71c340] = oldMotor;
   h.gamepad = h.lastFrame = h.cutscenes = null;
   guestMethod(dx, 22, [23, 7]);

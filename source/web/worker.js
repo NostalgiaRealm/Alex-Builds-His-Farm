@@ -10,6 +10,23 @@ let pendingPad=null, stickAxes=null;
 let reportedName=null, requestedName=null, nameKeyDown=0, nameCharacters;
 let pendingSize=null;
 let touchEnabled=false, touchMask=0, menuLabels=false, cinematic=null;
+let activity='';
+const buildSites=new Set(['env_etable','env_ecurie','env_poulailler']);
+// Keep the browser controls clear of the native score displays, including
+// when using a controller without the touch overlay.
+function activityForFrame({scene,state}){
+  if(state!==9)return '';
+  if(scene==='course')return 'race';
+  if(!buildSites.has(scene))return '';
+  const word=p=>game.m.u32[p>>>2];
+  if(word(0x6e3f38))return 'construction';
+  if(scene==='env_etable'){
+    const table=word(0x7f8560+17*4), level=table && word(table+16);
+    // INombreVache's visible rule draws the two rows of cow indicators.
+    if(level && word(level+0x1ca4c+8)===level+0x1b4c0)return 'cows';
+  }
+  return '';
+}
 const actionForScan=new Map([
   [scanCodes.Escape,TouchAction.escape], [scanCodes.Tab,TouchAction.book],
   [scanCodes.Enter,TouchAction.use], [scanCodes.ShiftLeft,TouchAction.shift],
@@ -67,6 +84,8 @@ async function open(data){
     frame:f=>{
       updateNotebook(f);
       updateTouchActions(f);
+      const current=activityForFrame(f);
+      if(current!==activity){activity=current;send('activity',{activity});}
       if(f.scene!==lastScene){lastScene=f.scene;send('scene',{...f});}
       if(data.debug && (game.h.frameNumber||0)%30===0)send('trace',{...f,frames,lastFile,native:game.h.trace});
       game.h.frameNumber=(game.h.frameNumber||0)+1;

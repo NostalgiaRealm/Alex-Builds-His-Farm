@@ -1,7 +1,7 @@
 {
   "url": "https://games.nostalgiarealm.com/playmobil_alex/",
   "files_matched_on_server": 145,
-  "total_bytes": 927346466,
+  "total_bytes": 927349164,
   "public_files": {
     "index.html": {
       "sha256": "be3ace3a0e2ac39c8e7aa043084e80265b65a58c5e57a8f93435fd924d0e074c",
@@ -34,8 +34,8 @@
       "mime": "application/javascript"
     },
     "src/host/directx.js": {
-      "sha256": "ec8db9c83f8cd39961ac3d54a88eb1c293a945604471897b8007e77648c3349f",
-      "bytes": 39223,
+      "sha256": "87d4cba08fc6c4fda5516ae8dc230aceac45b4b6637110ca55fb36884c91b7a5",
+      "bytes": 39764,
       "mime": "application/javascript"
     },
     "src/render/d3d.js": {
@@ -69,8 +69,8 @@
       "mime": "application/javascript"
     },
     "src/host/touch-actions.js": {
-      "sha256": "d85c133b241041cd49bed0458e83fcef6fe4d798f09a4794a3fe3758c4d63667",
-      "bytes": 6057,
+      "sha256": "0d5b6cf75482c3a960513b667a01a4cf988aa44aaf02ff3190c269c32376359b",
+      "bytes": 6354,
       "mime": "application/javascript"
     },
     "src/host/threads.js": {
@@ -79,8 +79,8 @@
       "mime": "application/javascript"
     },
     "src/web/game.css": {
-      "sha256": "fa995afe5c1d06882fafba26e1930c5a86312d5db5129c043754075785fc0be0",
-      "bytes": 8959,
+      "sha256": "35aa539f327cc9cc4f64b2e0dfcf4c73fbba8a8b7ab8850270d06fb08428205e",
+      "bytes": 9899,
       "mime": "text/css"
     },
     "src/web/controller.css": {
@@ -104,13 +104,13 @@
       "mime": "application/javascript"
     },
     "src/web/main.js": {
-      "sha256": "b5debdc9673972f661da81f8f6f21b89b97515880de89e19c4559323163b37c6",
-      "bytes": 23867,
+      "sha256": "4af9bb394eedbb28db200729553a8c94f461803f34850e8c23a8fcac36cf616f",
+      "bytes": 23973,
       "mime": "application/javascript"
     },
     "src/web/worker.js": {
-      "sha256": "76b3db29de9a58cc14586015e530d57e8736474d82cb85cefc6adb5594df566f",
-      "bytes": 9286,
+      "sha256": "ff6f4ea76f4744d779286497f5eae571619daf309d041f121cda250ad81370df",
+      "bytes": 10100,
       "mime": "application/javascript"
     },
     "media/logo.mp4": {

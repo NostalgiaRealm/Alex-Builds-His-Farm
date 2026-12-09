@@ -72,3 +72,25 @@ Several activities use keyboard-only checks. In a playable area the DirectInput 
 Screen-wide fades and wipes use the current framebuffer dimensions even when the game submits them in several triangles. Ordinary HUD geometry retains its scale. A full DirectDraw page uses the original artwork at a uniform scale, with a softened continuation of its edges in the margins. The save notebook keeps its grass surround. DirectDraw loading pages no longer inherit the story camera's crop. Save previews and pointer coordinates still use the original page layout.
 
 [Measured results](../evidence/browser/bugfixes/v1.0.11.json) · [Controller and loading-page check](../tools/checks/controller-name.mjs) · [Activity input checks](../tools/checks/touch-action-coverage.mjs) · [Viewport checks](../tools/checks/viewport-effects.mjs)
+
+## Late-game controls in v1.0.12
+
+At a construction sign, use Select to open the difficulty choice, then confirm. Press Select near a part to pick it up and again near the matching wall or roof to place it. On a controller these actions use X/Square and confirmation uses Y/Triangle or RB/R1. In the horse race, steer left or right and pull back to brake. Release to accelerate. B/Circle or touch Back leaves the attempt and returns to the difficulty choice. Press Back again to leave the activity.
+
+The native difficulty selector reads Escape separately from its joystick confirmation. The browser supplies that key from B/Circle and consumes the press through release so returning to movement cannot also open Pause. Both the pause and difficulty screens still render the live world behind the menu. The browser keeps the expanded camera there and fits the original menu graphics separately.
+
+### Repeating the checks
+
+Run the local server and set `ALEX_URL` if it uses a different address from `http://127.0.0.1:4197/playmobil_alex/`. Each run uses a fresh English profile in Chromium. The [shared setup](../tools/checks/late-gameplay.mjs) changes the initial map in that browser's private storage. The cow check also marks the barn built at entry. Neither setup alters the player's saves. The tests read the running game's positions, selections and results and drive the controls through the browser's Gamepad API or touch events.
+
+| Check | Command |
+| --- | --- |
+| Barn, stable and chicken coop with both inputs | `node tools/checks/late-construction.mjs` |
+| Build the whole chicken coop | `node tools/checks/late-construction.mjs env_poulailler controller --finish` |
+| Race controls, braking, replay and exit | `node tools/checks/late-race.mjs controller` |
+| Race to a result and return to the stables | `node tools/checks/late-race.mjs controller --finish` |
+| Feed a cow and return to the farm | `node tools/checks/late-other.mjs controller` |
+
+Replace `controller` with `touch` for the corresponding touchscreen check. The first command runs both. Screenshots stay in the local `work/` directory. [Measured results](../evidence/browser/bugfixes/v1.0.12.json)
+
+The full construction run covered all five chicken-coop parts through the award book. The other sites covered pickup, transport, placement and exit, with a rejected part and retry at the barn. The cow gate opened automatically on the built-barn route. That route never asked for the separate Take action. The checks did not cover a full story playthrough, every difficulty, or physical phones and gamepads.

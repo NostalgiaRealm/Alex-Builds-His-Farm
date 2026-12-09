@@ -10,6 +10,27 @@
 #options{display:grid;grid-template-columns:1fr 1fr;gap:8px}.language{display:block;position:relative}.language input{position:absolute;opacity:0;width:1px;height:1px}.language span{display:flex;align-items:center;min-height:45px;padding:9px 11px;border:1px solid #d5d6c6;background:#fffef9;border-radius:7px;cursor:pointer;font-size:clamp(.84rem,1.3vw,1.04rem)}.language input:checked+span{background:#e5efdc;border:2px solid #477044;padding:8px 10px;color:#19452a}.primary{background:#235638;color:white;border:1px solid #235638;border-radius:8px;font-weight:bold}.primary:hover{background:#16492b}#play{width:100%;margin-top:22px;display:flex;align-items:center;justify-content:space-between;padding:13px 18px;font-size:1.05rem}
 #player{background:#0b100d;position:fixed;inset:0;touch-action:none;overflow:hidden}#stage,#stage canvas,#logo{position:absolute;inset:0;width:100%;height:100%;display:block}#logo{background:#050605;object-fit:contain}#toolbar{position:absolute;right:max(10px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));display:flex;gap:5px}#toolbar button,#touch button,#skip{background:#20352cce;color:white;border:1px solid #fff8;border-radius:9px;min-width:40px;min-height:40px;touch-action:none}#toolbar button{font-weight:bold;font-size:17px}#status{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fffcef;color:#223a31;padding:14px 20px;border-radius:9px;max-width:90vw;white-space:pre-wrap}#skip{position:absolute;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));padding:8px 16px;overflow:hidden}#typing{position:absolute;top:40%;left:50%;transform:translateX(-50%);width:min(16em,80%);height:1.5em;font:inherit;opacity:0;pointer-events:none}#panel{background:#fffdf4;color:#203e34;border:1px solid #c9c4ac;border-radius:14px;padding:clamp(16px,3vw,30px);width:min(360px,92vw);max-height:90dvh}#panel::backdrop{background:#08160cca}#panel h2{margin:0 0 18px}#panel label{display:flex;justify-content:space-between;align-items:center;margin:10px 0;gap:10px}#panel select{background:#fff;border:1px solid #bac4b7;padding:8px;border-radius:5px}#effective{display:block;font-size:.86rem}#panel .footer{display:flex;justify-content:end;gap:8px;margin-top:18px}#panel button{padding:9px 13px;border-radius:6px;border:1px solid #bbc1ae}#panel button:not(.primary){background:white}
 #skip::after{content:" · E"}
+/* Keep the construction lamps and race ribbons clear at the right edge
+   of the game's centered HUD, even on a 4:3 tablet. */
+@media(min-aspect-ratio:4/5){
+  #player:is([data-activity="construction"],[data-activity="race"],[data-activity="cows"]) #toolbar{
+    left:50%;
+    right:auto;
+    transform:translateX(-50%);
+  }
+}
+/* Cow counters fill both upper corners of the 640 x 480 HUD. */
+#player[data-activity="cows"] #toolbar{
+  top:max(2px,env(safe-area-inset-top));
+}
+@media(min-aspect-ratio:1/1){
+  #player[data-activity="cows"] .touch-tools{
+    top:max(env(safe-area-inset-top),calc(50vh - min(35vh,26.25vw)));
+  }
+}
+@media(max-height:340px) and (orientation:landscape){
+  #player[data-activity="cows"] #switch{font-size:13px;padding:0 3px}
+}
 #touch{
   --action-size:clamp(76px,20vmin,104px);
   --tool-size:clamp(56px,13vmin,68px);
@@ -126,6 +147,12 @@
   .main-actions{flex-direction:column}
   #select:has(~ #use:not([hidden])){margin-bottom:0}
   .aux-actions{bottom:calc(100% + var(--action-gap))}
+}
+@media(min-aspect-ratio:4/5) and (max-aspect-ratio:5/3){
+  #player[data-activity="construction"] .aux-actions{
+    right:calc(var(--action-size) + var(--action-gap));
+    bottom:0;
+  }
 }
 @media(any-pointer:coarse) and (max-width:320px){
   .touch-tools{flex-direction:column}
