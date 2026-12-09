@@ -62,9 +62,24 @@ try {
   await page.waitForFunction(()=>window.alexDiagnostics?.traces.some(t=>t.scene==='bkgd' && t.state===9),null,{timeout:90000});
   for(const layout of layouts){
     await rotate(layout);
-    const targets=await checkTargets('#toolbar button:not([hidden]),#touch button',layout);
+    const targets=await checkTargets('#toolbar button:not([hidden]),#touch button,#stick',layout);
     assert.ok(targets.some(t=>t.id==='select'));
-    report.gameplay.push({width:layout.width,height:layout.height,targets});
+    const stick=await page.locator('#stick').evaluate(el=>{
+      const base=el.getBoundingClientRect(), knob=el.querySelector('.stick-knob').getBoundingClientRect();
+      const cx=base.x+base.width/2, cy=base.y+base.height/2;
+      const targets=[[0,0],[-.44,0],[.44,0],[0,-.44],[0,.44]];
+      return {
+        diameter:base.width, height:base.height, knobDiameter:knob.width,
+        centerOffset:Math.hypot(knob.x+knob.width/2-cx,knob.y+knob.height/2-cy),
+        radius:getComputedStyle(el).borderRadius,
+        allDirectionsHit:targets.every(([x,y])=>el.contains(document.elementFromPoint(cx+x*base.width,cy+y*base.height))),
+        actionClearance:document.querySelector('.actions').getBoundingClientRect().left-base.right,
+      };
+    });
+    assert.ok(stick.diameter>=120 && stick.diameter<=190 && Math.abs(stick.height-stick.diameter)<1);
+    assert.equal(stick.radius,'50%');
+    assert.ok(stick.centerOffset<1 && stick.knobDiameter>=44 && stick.allDirectionsHit && stick.actionClearance>=4);
+    report.gameplay.push({width:layout.width,height:layout.height,targets,stick});
   }
 
   // At this height the dialog must scroll to reveal its footer. Use a finger
@@ -104,7 +119,7 @@ try {
   assert.deepEqual(report.failures,[],'A mobile touch target was clipped, obscured, unsupported or too small');
   assert.deepEqual(report.errors,[]);
   report.passed=true;
-  console.log('Verified six languages and six phone layouts, the display dialog and fullscreen availability.');
+  console.log('Verified six languages and six phone layouts, the circular stick, the display dialog and fullscreen availability.');
 } finally {
   await fs.writeFile(path.join(out,'result.json'),JSON.stringify(report,null,2)+'\n');
   await browser.close();

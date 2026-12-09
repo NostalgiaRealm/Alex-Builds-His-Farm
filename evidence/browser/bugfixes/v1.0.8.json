@@ -1,0 +1,209 @@
+{
+  "release": "v1.0.8",
+  "website": "https://games.nostalgiarealm.com/playmobil_alex/",
+  "retailJoystick": {
+    "center": 32767,
+    "thresholdFromCenter": 16383,
+    "directionPollingAddresses": [
+      "0x49b8c2",
+      "0x49b8df"
+    ],
+    "nativeRegistersDirectionAtOrBelow": 16383,
+    "nativeRegistersDirectionAtOrAbove": 49151
+  },
+  "publicMobileTouch": {
+    "browser": "158.0.8127.107",
+    "gentleDiagonalThrow": 0.2,
+    "rawJoystickAxes": [
+      49798,
+      15737
+    ],
+    "gentleDiagonalTravelUnits": 1.9387964846620338,
+    "forwardTravelUnits": 1.9358204031914545,
+    "driftAfterNativeStop": 0,
+    "centeredAxes": [
+      0,
+      0
+    ],
+    "outsideRimKnobOffsetInRadii": [
+      0.5998723723948359,
+      -0.00012766500702157538
+    ],
+    "physicalAxesRestoredAfterRelease": [
+      -0.6,
+      0.2
+    ],
+    "afterRotation": [
+      0,
+      0
+    ],
+    "simultaneousActionScan": 128,
+    "notebook": true,
+    "errors": []
+  },
+  "androidChrome": {
+    "browser": "134.0.6998.135",
+    "os": "Android 16, API 36.1 emulator",
+    "url": "https://games.nostalgiarealm.com/playmobil_alex/?debug",
+    "distance": 1.917589237891488,
+    "drift": 0,
+    "errors": [],
+    "passed": true,
+    "viewport": [
+      914,
+      331
+    ],
+    "dpr": 2.625,
+    "touchPoints": 5,
+    "originalJoystickAxes": [
+      0.5225784721001876,
+      -0.5225784149274243
+    ],
+    "shiftWhileSteering": 128,
+    "systemInput": {
+      "input": "Android input touchscreen swipe (sustained press)",
+      "before": {
+        "axes": [],
+        "position": [
+          55.133846282958984,
+          18.22869300842285,
+          -7.548142433166504
+        ],
+        "frames": 2494
+      },
+      "held": {
+        "axes": [
+          0.6354590648311508,
+          -0.7046247445769407
+        ],
+        "position": [
+          56.694576263427734,
+          18.35569953918457,
+          -7.885725498199463
+        ],
+        "frames": 2543
+      },
+      "end": {
+        "axes": [],
+        "position": [
+          57.258338928222656,
+          16.12962532043457,
+          -7.597728729248047
+        ],
+        "frames": 2625
+      },
+      "moved": 1.6018648683915755,
+      "passed": true
+    }
+  },
+  "layout": {
+    "testedChooserStates": 36,
+    "locales": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "nl",
+      "pt-BR"
+    ],
+    "phoneSizes": [
+      {
+        "width": 320,
+        "height": 568,
+        "stick": {
+          "diameter": 120,
+          "height": 120,
+          "knobDiameter": 48.71875,
+          "centerOffset": 0,
+          "radius": "50%",
+          "allDirectionsHit": true,
+          "actionClearance": 32.890625
+        }
+      },
+      {
+        "width": 280,
+        "height": 653,
+        "stick": {
+          "diameter": 120,
+          "height": 120,
+          "knobDiameter": 48.71875,
+          "centerOffset": 0,
+          "radius": "50%",
+          "allDirectionsHit": true,
+          "actionClearance": 41.796875
+        }
+      },
+      {
+        "width": 568,
+        "height": 320,
+        "stick": {
+          "diameter": 120,
+          "height": 120,
+          "knobDiameter": 48.71875,
+          "centerOffset": 0,
+          "radius": "50%",
+          "allDirectionsHit": true,
+          "actionClearance": 241.59375
+        }
+      },
+      {
+        "width": 640,
+        "height": 280,
+        "stick": {
+          "diameter": 120,
+          "height": 120,
+          "knobDiameter": 48.71875,
+          "centerOffset": 0,
+          "radius": "50%",
+          "allDirectionsHit": true,
+          "actionClearance": 313.59375
+        }
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "stick": {
+          "diameter": 132.59375,
+          "height": 132.59375,
+          "knobDiameter": 54,
+          "centerOffset": 0,
+          "radius": "50%",
+          "allDirectionsHit": true,
+          "actionClearance": 439
+        }
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "stick": {
+          "diameter": 132.59375,
+          "height": 132.59375,
+          "knobDiameter": 54,
+          "centerOffset": 0,
+          "radius": "50%",
+          "allDirectionsHit": true,
+          "actionClearance": 51
+        }
+      }
+    ],
+    "passed": true
+  },
+  "extractedRelease": {
+    "hash": "c07083515885c2a31ebe9fafa3484e4fc3494730577dd8b6dd1a2e03b7cf83fa",
+    "gentleWalkDistance": 1.9545814450638148,
+    "walkDistance": 1.91866107384854,
+    "driftAfterStop": 0,
+    "errors": []
+  },
+  "withoutGamepadAPI": {
+    "notebookOpened": true,
+    "gentleWalkDistance": 1.9707266766001015,
+    "walkDistance": 1.9377069046563178,
+    "errors": []
+  },
+  "frenchInteraction": {
+    "acceptedName": "nathalie#1",
+    "oscarSelection": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\french\\alxxxx07.mpu",
+    "errors": []
+  }
+}

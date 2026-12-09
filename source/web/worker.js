@@ -4,7 +4,7 @@ import {createVFS} from '../host/vfs.js';
 import {GameExit} from '../host/machine.js';
 import {openD3DContext} from '../render/d3d.js';
 let game,frames=0,lastScene='',lastReport=0,stopped=false,intervals=[],lastFrame=0;
-let pendingPad=null;
+let pendingPad=null, stickAxes=null;
 let reportedName=null, requestedName=null, nameKeyDown=0, nameCharacters;
 let pendingSize=null;
 const inWorker=typeof document==='undefined';
@@ -68,7 +68,10 @@ async function open(data){
   game.h.touchKeyEdges=new Map();
   // The retail executable enumerates DirectInput devices once. Expose a
   // centered virtual pad immediately, including when a physical pad connects later.
-  if(data.gamepadSupported)game.h.gamepad=pendingPad||{axes:[],buttons:[]};
+  if(data.gamepadSupported){
+    pendingPad ??= {axes:[],buttons:[]};
+    updatePad();
+  }
   if(data.debug)self.alex=game;
   resize(pendingSize);
   pendingSize=null;
@@ -116,6 +119,15 @@ function resize(d){
   h.graphics.resize(d.width,d.height,d.msaa||0);
   send('graphics',{dimensions:h.graphics.dimensions(),samples:h.graphics.supportedSamples});
 }
+function updatePad(){
+  if(!game)return;
+  // A held touchscreen stick owns X/Y. Physical buttons and further axes
+  // stay live, and releasing the thumb restores the current physical X/Y.
+  game.h.gamepad=stickAxes ? {
+    axes:[...stickAxes,...(pendingPad?.axes.slice(2) || [])],
+    buttons:pendingPad?.buttons || [],
+  } : pendingPad;
+}
 async function receive(e){
   const d=e.data;
   try{
@@ -130,7 +142,12 @@ async function receive(e){
     }
     if(d.kind==='gamepad'&&!stopped){
       pendingPad={axes:d.axes,buttons:d.buttons};
-      if(game)game.h.gamepad=pendingPad;
+      updatePad();
+      return;
+    }
+    if(d.kind==='stick'&&!stopped){
+      stickAxes=d.axes;
+      updatePad();
       return;
     }
     if(d.kind==='resize'&&!stopped){resize(d);return;}

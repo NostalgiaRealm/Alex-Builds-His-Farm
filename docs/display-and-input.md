@@ -38,3 +38,9 @@ The touch pad follows each finger as it moves between directions. Fingers and ph
 The browser normally runs the engine in a dedicated worker. On browsers that provide WebGL 2 only on the page, the game opens a fresh same-origin frame and draws to the visible canvas there. Both paths use the same compiled engine, renderer, edition packs and IndexedDB saves. Closing the language session discards its worker or frame.
 
 [Mobile regression results](../evidence/browser/bugfixes/v1.0.7.json) · [Touch check](../tools/checks/mobile-touch.mjs) · [Phone layout check](../tools/checks/mobile-layout.mjs) · [Audio interruption check](../tools/checks/mobile-audio.mjs) · [Page rendering check](../tools/checks/window-graphics.mjs)
+
+## Round mobile stick in v1.0.8
+
+The fixed base sits in the lower left. Dragging its knob past the central 12% of the radius drives the original DirectInput joystick. Alex's engine tests each X and Y axis against half its range. The touch input crosses those thresholds for gentle pushes in the same directions that a full push would select. Walking, backing up, turning and navigating the notebook use the game's own controls. Holding the stick near the rim or dragging beyond it keeps the knob within the base.
+
+A single finger owns the stick until it lifts or loses capture. A second finger can press an action, and physical controller buttons remain available. Releasing the stick restores any physical controller input. A scene change, rotation, opening settings or losing focus also centers it. [In-game screenshot](../evidence/browser/bugfixes/v1.0.8-stick.webp) · [Touch measurements](../evidence/browser/bugfixes/v1.0.8.json)

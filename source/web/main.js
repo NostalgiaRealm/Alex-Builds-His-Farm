@@ -41,7 +41,7 @@ function localized(){
   $('play').firstChild.textContent=l.play+' ';
   for(const [id,key] of Object.entries({switch:'language',settings:'settings',fullscreen:'fullscreen',keyboard:'keyboard'})){$(id).title=l[key];$(id).setAttribute('aria-label',l[key]);}
   $('resolution').options[0].textContent=l.auto;$('skip').textContent=l.skip+' · E';
-  for (const [id,label] of [['up','↑'],['left','←'],['down','↓'],['right','→']])document.querySelector('.'+id).setAttribute('aria-label',label);
+  $('stick').setAttribute('aria-label',l.movement);
 }
 for(const [k,l] of Object.entries(languages)){
   const label=document.createElement('label'),input=document.createElement('input'),span=document.createElement('span');
@@ -54,7 +54,8 @@ function status(msg){$('status').textContent=msg;$('status').hidden=!msg;}
 function send(kind,data={}){worker?.postMessage({kind,...data});}
 let rearmPad=false;
 const gameKeySources=new Map();
-const steeringPointers=new Set();
+const stick=$('stick');
+let stickPointer=null;
 let stagePointer=null;
 function setGameKey(source,scan,letter,cancel=false){
   const previous=gameKeySources.get(source);
@@ -73,7 +74,7 @@ function setGameKey(source,scan,letter,cancel=false){
 }
 function release(){
   gameKeySources.clear();
-  steeringPointers.clear();
+  releaseStick();
   stagePointer=null;
   send('release');
   if(tick.lastPad!=null){send('gamepad',{axes:[],buttons:[]});tick.lastPad=null;}
@@ -82,7 +83,7 @@ function release(){
 function showScene(token){
   scene=token||'';$('skip').hidden=!scene;$('player').classList.toggle('cinematic',Boolean(scene));
   if(scene){
-    steeringPointers.clear();
+    releaseStick();
     for(const source of gameKeySources.keys())
       if(typeof source==='number')setGameKey(source,undefined,undefined,true);
   }
@@ -142,7 +143,7 @@ function got(d){
     case 'audio':audio(d);break;
     case 'clearAudio':stopSound();break;
     case 'present':diagnostics.frames=d.frames;diagnostics.intervals.push(...d.intervals);if(diagnostics.intervals.length>18000)diagnostics.intervals.splice(0,9000);if(!saveFailed)status('');break;
-    case 'scene':diagnostics.scene=d.scene;break;
+    case 'scene':releaseStick();diagnostics.scene=d.scene;break;
     case 'notebook':notebook(d);break;
     case 'cinematic':showScene(d.token);break;
     case 'graphics':
@@ -191,7 +192,7 @@ function engine(id,requireWindow=false){
         return;
       }
       if(data.kind==='ready'){
-        target.postMessage({kind:'open',gamepadSupported:typeof navigator.getGamepads==='function',locale:lang,canvas:surface,base:base.href,debug,forceFallback:debug&&params.has('asyncify'),traceCalls:params.has('calls'),...size()},surface?[surface]:[]);
+        target.postMessage({kind:'open',gamepadSupported:typeof navigator.getGamepads==='function' || navigator.maxTouchPoints>0,locale:lang,canvas:surface,base:base.href,debug,forceFallback:debug&&params.has('asyncify'),traceCalls:params.has('calls'),...size()},surface?[surface]:[]);
         workerReady=true;
       }else got(data);
     };
@@ -289,20 +290,58 @@ function key(e,down){
   e.preventDefault();
   if(!e.repeat)setGameKey(e.code,scanCodes[e.code],e.key.length===1?e.key:undefined);
 }
+function moveStick(e){
+  const box=stick.getBoundingClientRect();
+  const radius=box.width/2;
+  if(!radius)return;
+  const dx=e.clientX-(box.left+radius), dy=e.clientY-(box.top+box.height/2);
+  const distance=Math.hypot(dx,dy);
+  const travel=distance ? Math.min(distance,radius)/distance*0.6 : 0;
+  stick.style.setProperty('--stick-x',dx*travel+'px');
+  stick.style.setProperty('--stick-y',dy*travel+'px');
+  // RedCat's stick has a 12% radial dead zone and clamps at the rim.
+  const strength=Math.max(0,(Math.min(distance/radius,1)-0.12)/0.88);
+  // Alex tests each joystick axis against half its native range. Give a
+  // gentle push the same directions as a full push at this angle, including
+  // both directions on diagonals. The game's own code controls walking speed.
+  function nativeAxis(delta){
+    if(!strength)return 0;
+    const component=Math.abs(delta)/distance;
+    const minimum=component>0.5 ? 0.501 : 0;
+    const maximum=minimum ? Math.max(component,minimum) : Math.min(component,0.499);
+    return Math.sign(delta)*(minimum+(maximum-minimum)*strength);
+  }
+  send('stick',{axes:[nativeAxis(dx),nativeAxis(dy)]});
+}
+function releaseStick(){
+  if(stickPointer===null)return;
+  const id=stickPointer;
+  stickPointer=null;
+  stick.style.removeProperty('--stick-x');
+  stick.style.removeProperty('--stick-y');
+  if(stick.hasPointerCapture(id))stick.releasePointerCapture(id);
+  send('stick',{axes:null});
+}
+stick.onpointerdown=e=>{
+  if(e.button!==0 || stickPointer!==null || scene || $('panel').open)return;
+  e.preventDefault();
+  stickPointer=e.pointerId;
+  stick.setPointerCapture(stickPointer);
+  moveStick(e);
+};
+stick.onpointermove=e=>{if(e.pointerId===stickPointer)moveStick(e);};
+for(const type of ['pointerup','pointercancel','lostpointercapture']){
+  stick.addEventListener(type,e=>{if(e.pointerId===stickPointer)releaseStick();});
+}
+stick.oncontextmenu=e=>e.preventDefault();
+window.addEventListener('resize',releaseStick);
 for(const el of document.querySelectorAll('[data-scan]')){
   el.onpointerdown=e=>{
     if(e.button!==0)return;
     e.preventDefault();el.setPointerCapture(e.pointerId);
-    if(el.closest('.dpad'))steeringPointers.add(e.pointerId);
     setGameKey(e.pointerId,+el.dataset.scan);
   };
-  el.onpointermove=e=>{
-    if(!steeringPointers.has(e.pointerId))return;
-    const direction=document.elementFromPoint(e.clientX,e.clientY)?.closest('.dpad [data-scan]');
-    setGameKey(e.pointerId,direction?+direction.dataset.scan:undefined);
-  };
   for(const type of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(type,e=>{
-    steeringPointers.delete(e.pointerId);
     setGameKey(e.pointerId,undefined,undefined,type!=='pointerup');
   });
 }
