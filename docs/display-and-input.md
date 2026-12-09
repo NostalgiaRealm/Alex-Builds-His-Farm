@@ -54,3 +54,11 @@ The browser reads the current native menu state and observes the original script
 The book closes by repeatedly checking completion of the exit sound at `0x40dab0`. The destination confirmation also polls inside the input handler. Both loops bypass the regular frame wait. The scheduler now yields before the frame thread acquires the status mutex so the other native threads and browser input can run.
 
 Run the checks against a served build with `node tools/checks/mobile-layout.mjs`, `node tools/checks/mobile-input.mjs` and `node tools/checks/mobile-touch.mjs`. The commands `node tools/checks/mobile-activity.mjs Labyrinth` and `node tools/checks/mobile-activity.mjs Course` use isolated starting maps to check movement in the maze and the inactive race start. [Results](../evidence/browser/bugfixes/v1.0.9.json)
+
+## Farm book controller input in v1.0.10
+
+The book checked Close before Select, and both actions used A/Cross. On entering the book, the host checks the live `InventorySelect` binding and changes its controller button to X/Square, the same button used for Space during play. A/Cross still opens and closes the book. The keyboard bindings and the game's travel restrictions stay in place.
+
+At the early lake checkpoint, the first book tutorial allows browsing. Close the book, wait for movement to resume and open it again. Once the second explanation finishes, turn to a destination with the left stick and press X/Square. Move left to choose Yes and press Y/Triangle or RB/R1 to travel.
+
+Run `node tools/checks/controller-book.mjs` against a served build. Use `ALEX_LOCALE=nl` to repeat the English check in Dutch. The check loads the lake save in an isolated browser profile, then uses a simulated standard controller to test both tutorials, cancel a trip, travel to the Labyrinth and walk after arrival. [Controller results](../evidence/browser/bugfixes/v1.0.10.json)

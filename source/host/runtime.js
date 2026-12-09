@@ -8,6 +8,20 @@ import {installCRT} from './crt.js';
 import {installCutscenes} from './cutscenes.js';
 import {installDirectX} from './directx.js';
 
+// InventoryExit and InventorySelect both use A/Cross in the retail input
+// table. Exit is checked first. Give selection the same X/Square button
+// as Take_Pad (Space) in the live table, keeping the native input gates.
+function bindBookSelection(m) {
+  const action=m.u32[0x71c2ac >>> 2];
+  if(!action || m.u32[action >>> 2]!==9)return;
+  const list=m.u32[(action+4) >>> 2];
+  // The final three 8-byte entries encode joystick button, device and code.
+  const button=(list+6*8) >>> 2;
+  if(list && m.u32[button]===0xf01a && m.u32[button+2]===0 && m.u32[button+4]===0x0a){
+    m.u32[button+4]=0x0c;
+  }
+}
+
 export async function makeGame({meta,wasm,map,vfs,locale,canvas,width=640,height=480,events={},debug=false,traceCalls=false}) {
   const m=new Machine(meta);
   await m.instantiate(wasm,map);
@@ -38,6 +52,7 @@ export async function makeGame({meta,wasm,map,vfs,locale,canvas,width=640,height
     if(token!==cinematic){cinematic=token;events.cinematic?.(token);}
     const actor=m.u32[0x71c328>>>2],transform=actor?m.u32[(actor+0x24)>>>2]:0;
     const frame={scene:m.cstr(0x71c341),state:m.u8[0x71c340],actor,position:transform?Array.from(m.f32.subarray((transform+4)>>>2,(transform+16)>>>2)):null};
+    if(frame.state===0x29 && h.lastFrame?.state!==0x29)bindBookSelection(m);
     if(frame.state===20){
       frame.editing=Boolean(m.u32[0x5e32ac>>>2]);frame.name=m.cstr(0x5e1c48);
     }

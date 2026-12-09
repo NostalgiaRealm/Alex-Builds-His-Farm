@@ -1,0 +1,79 @@
+{
+  "version": "v1.0.10",
+  "test": "tools/checks/controller-book.mjs",
+  "input": "Simulated standard Gamepad API controller after loading the early lake save with the keyboard",
+  "bindingsCompared": [
+    "en-fr-de",
+    "nl",
+    "es",
+    "pt"
+  ],
+  "buttons": {
+    "book": "A/Cross",
+    "select": "X/Square",
+    "cancelDefaultNo": "RB/R1",
+    "chooseYes": "Left stick left",
+    "confirm": "Y/Triangle"
+  },
+  "runs": [
+    {
+      "target": "Live site",
+      "language": "en",
+      "browser": "158.0.8127.107",
+      "start": "envir_maison_lac",
+      "travelEnabledOnEachOpening": [
+        false,
+        true
+      ],
+      "destination": "labyrinth",
+      "keyboardSpaceAtPrompt": 0,
+      "pageAfterCancel": "labyrinth",
+      "arrival": "labyrinth",
+      "distanceWalkedAfterArrival": 1.8237,
+      "errors": []
+    },
+    {
+      "target": "Local installation with the controls update",
+      "language": "en",
+      "browser": "158.0.8127.107",
+      "start": "envir_maison_lac",
+      "travelEnabledOnEachOpening": [
+        false,
+        true
+      ],
+      "destination": "labyrinth",
+      "keyboardSpaceAtPrompt": 0,
+      "pageAfterCancel": "labyrinth",
+      "arrival": "labyrinth",
+      "distanceWalkedAfterArrival": 1.8686,
+      "errors": []
+    },
+    {
+      "target": "Live site",
+      "language": "nl",
+      "browser": "158.0.8127.107",
+      "start": "envir_maison_lac",
+      "travelEnabledOnEachOpening": [
+        false,
+        true
+      ],
+      "destination": "labyrinth",
+      "keyboardSpaceAtPrompt": 0,
+      "pageAfterCancel": "labyrinth",
+      "arrival": "labyrinth",
+      "distanceWalkedAfterArrival": 1.8189,
+      "errors": []
+    }
+  ],
+  "mobileInput": {
+    "test": "tools/checks/mobile-input.mjs",
+    "language": "fr",
+    "inputDuringTransition": {
+      "faceButton": false,
+      "enter": 0,
+      "space": 0,
+      "scene": "envir_maison_lac"
+    },
+    "errors": []
+  }
+}
