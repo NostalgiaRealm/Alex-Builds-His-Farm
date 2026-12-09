@@ -1,7 +1,7 @@
 {
   "url": "https://games.nostalgiarealm.com/playmobil_alex/",
   "files_matched_on_server": 136,
-  "total_bytes": 927288658,
+  "total_bytes": 927288790,
   "public_files": {
     "index.html": {
       "sha256": "bc52680cf4f66757ba6b6f59a8720a24a123e42c3b3e50b4e55abdfaf376fdf8",
@@ -31,6 +31,11 @@
     "src/host/cutscenes.js": {
       "sha256": "d8aeba2172f3aee9ac5f33d10f21b71bee2f34a69608cd1b75579b26e7717cb6",
       "bytes": 12372,
+      "mime": "application/javascript"
+    },
+    "src/web/main.js": {
+      "sha256": "94cedc13d7432f9c3c6cef7ff5b0a85d03226c97de47fa29bfa7fbef4d212dc5",
+      "bytes": 12374,
       "mime": "application/javascript"
     },
     "src/web/worker.js": {

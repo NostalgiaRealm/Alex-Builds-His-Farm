@@ -19,6 +19,12 @@ The Dutch, multilingual and Spanish discs also carry `Bnk_200.bnm`, whose extern
 
 The four discs contain the same 320×240 Indeo startup logo. All 721 presentation times were retained, including 18 two-byte held pictures. The picture hashes before H.264 conversion agree with all 703 source pictures and all 18 holds. A recording taken from the browser's playing audio track matches both selected sections of the original PCM soundtrack. Natural completion entered `bkgd`. [Movie audio and frame evidence](../evidence/browser/movie/audio-match.json) · [FFmpeg's Indeo 5 frame types](https://ffmpeg.org/doxygen/trunk/indeo5_8c_source.html)
 
+## Menu audio after a language switch
+
+Run `node tools/checks/language-audio.mjs` to play the Dutch edition to the lake, return to the chooser, and hear the English and French menus in the same browser session. The check records the audio sent to the speakers and checks the localized menu greeting and music bank before a new game starts in either destination language.
+
+In v1.0.1, the native English mixer submitted 259,600 PCM frames after the Dutch game, but the browser scheduled its first buffer 19.328 seconds ahead on the new audio clock. The entire English menu recording was silent. In v1.0.2, the first buffer was scheduled 12 ms ahead in each session. Recordings of the five other language menus matched their disc's greeting and both spoken navigation prompts, along with stream 2 of `Bnk_22.bnm`. The public French game also played Oscar's original French line after starting a new game. [Recorded results](../evidence/browser/language-audio/v1.0.2.json)
+
 ## Gameplay and skip
 
 The representative activity is `envir_maison_lac`. A new player reaches the lakeside without completing any previous activity. `jardin` is included in the edition inventories and is loaded through original progression. Both the original and the browser allowed choosing Oscar, seeing him on the board, combining him with the ball and throwing it. The original keyboard tutorial also teaches opening the farm book and using the arrow keys to walk. The live browser action reaches the recompiled native input poll at `0x49f200`, then the original interpreter and original audio DLLs. Timed input, actor positions, the localized PCM match and the on-screen board provide independent observations of the resulting state. [Original screenshots and recordings](../evidence/original) · [Browser action and native counters](../evidence/browser/en/actions.json) · [Full map inventory](../evidence/analysis/scene-inventory.json)

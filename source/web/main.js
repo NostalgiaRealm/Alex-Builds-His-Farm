@@ -65,7 +65,10 @@ document.addEventListener('fullscreenchange',resize);visualViewport?.addEventLis
 function watchDpr(){matchMedia('(resolution: '+devicePixelRatio+'dppx)').addEventListener('change',()=>{resize();watchDpr();},{once:true});}watchDpr();
 function stopSound(){
   for(const source of sources){try{source.stop();}catch{}}
-  sources.clear();nextAudio=context?.currentTime||0;
+  sources.clear();
+  // An empty queue has no scheduled end. The next buffer takes its start
+  // time from the AudioContext that will play it, including after a switch.
+  nextAudio=0;
 }
 function audio({bytes,rate,channels,bits}){
   if(!context||context.state==='closed')return;

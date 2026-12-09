@@ -4,7 +4,7 @@ Play the original Playmobil farm adventure in a desktop or mobile browser. Choos
 
 ## Download and play locally
 
-Download `Alex-Builds-His-Farm-v1.0.1-browser.zip` from either release page and extract it. With Node.js installed, run `node serve.mjs` from the extracted directory and open the [local game](http://127.0.0.1:4197/playmobil_alex). The archive includes the game content for all six languages. [GitHub release](https://github.com/NostalgiaRealm/Alex-Builds-His-Farm/releases/tag/v1.0.1) · [GitLab release](https://gitlab.com/Nostalgia_Realm/Alex-Builds-His-Farm/-/releases/v1.0.1)
+Download `Alex-Builds-His-Farm-v1.0.2-browser.zip` from either release page and extract it. With Node.js installed, run `node serve.mjs` from the extracted directory and open the [local game](http://127.0.0.1:4197/playmobil_alex). The archive includes the game content for all six languages. [GitHub release](https://github.com/NostalgiaRealm/Alex-Builds-His-Farm/releases/tag/v1.0.2) · [GitLab release](https://gitlab.com/Nostalgia_Realm/Alex-Builds-His-Farm/-/releases/v1.0.2)
 
 ## Controls
 

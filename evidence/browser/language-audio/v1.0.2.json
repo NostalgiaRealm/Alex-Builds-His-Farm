@@ -1,0 +1,387 @@
+{
+  "release": "v1.0.2",
+  "previousRelease": {
+    "browser": "158.0.8127.107",
+    "pageErrors": [],
+    "sessions": [
+      {
+        "language": "nl",
+        "sceneAtSwitch": "envir_maison_lac",
+        "firstBufferLeadMs": 12,
+        "nativePCMFramesAtMenu": 335280,
+        "audibleSamplesAtMenu": 279,
+        "meterSamplesAtMenu": 299,
+        "meterIntervalMs": 50,
+        "menuAssets": [
+          "c:/ubisoft/alex/gamedata/world/sound/dutch/almmtt05.apm",
+          "c:/ubisoft/alex/gamedata/world/sound/bnk_22.bnm"
+        ]
+      },
+      {
+        "language": "en",
+        "sceneAtSwitch": "bkgd",
+        "firstBufferLeadMs": 19328,
+        "nativePCMFramesAtMenu": 259600,
+        "audibleSamplesAtMenu": 0,
+        "meterSamplesAtMenu": 230,
+        "meterIntervalMs": 50,
+        "menuAssets": [
+          "c:/ubisoft/alex/gamedata/world/sound/english/almmtt05.apm",
+          "c:/ubisoft/alex/gamedata/world/sound/bnk_22.bnm"
+        ]
+      }
+    ]
+  },
+  "local": {
+    "browser": "158.0.8127.107",
+    "pageErrors": [],
+    "sessions": [
+      {
+        "language": "nl",
+        "sceneAtSwitch": "envir_maison_lac",
+        "firstBufferLeadMs": 12,
+        "nativePCMFramesAtMenu": 335280,
+        "audibleSamplesAtMenu": 279,
+        "meterSamplesAtMenu": 299,
+        "meterIntervalMs": 50,
+        "menuAssets": [
+          "c:/ubisoft/alex/gamedata/world/sound/dutch/almmtt05.apm",
+          "c:/ubisoft/alex/gamedata/world/sound/bnk_22.bnm"
+        ]
+      },
+      {
+        "language": "en",
+        "sceneAtSwitch": "bkgd",
+        "firstBufferLeadMs": 12,
+        "nativePCMFramesAtMenu": 260260,
+        "audibleSamplesAtMenu": 211,
+        "meterSamplesAtMenu": 231,
+        "meterIntervalMs": 50,
+        "menuAssets": [
+          "c:/ubisoft/alex/gamedata/world/sound/english/almmtt05.apm",
+          "c:/ubisoft/alex/gamedata/world/sound/bnk_22.bnm"
+        ]
+      },
+      {
+        "language": "fr",
+        "sceneAtSwitch": "bkgd",
+        "firstBufferLeadMs": 12,
+        "nativePCMFramesAtMenu": 260260,
+        "audibleSamplesAtMenu": 211,
+        "meterSamplesAtMenu": 231,
+        "meterIntervalMs": 50,
+        "menuAssets": [
+          "c:/ubisoft/alex/gamedata/world/sound/french/almmtt05.apm",
+          "c:/ubisoft/alex/gamedata/world/sound/bnk_22.bnm"
+        ]
+      }
+    ]
+  },
+  "public": {
+    "browser": "158.0.8127.107",
+    "pageErrors": [],
+    "sessions": [
+      {
+        "language": "nl",
+        "sceneAtSwitch": "envir_maison_lac",
+        "firstBufferLeadMs": 12,
+        "nativePCMFramesAtMenu": 335940,
+        "audibleSamplesAtMenu": 275,
+        "meterSamplesAtMenu": 302,
+        "meterIntervalMs": 50,
+        "menuAssets": [
+          "c:/ubisoft/alex/gamedata/world/sound/dutch/almmtt05.apm",
+          "c:/ubisoft/alex/gamedata/world/sound/bnk_22.bnm"
+        ]
+      },
+      {
+        "language": "fr",
+        "sceneAtSwitch": "bkgd",
+        "firstBufferLeadMs": 12,
+        "nativePCMFramesAtMenu": 260040,
+        "audibleSamplesAtMenu": 210,
+        "meterSamplesAtMenu": 231,
+        "meterIntervalMs": 50,
+        "menuAssets": [
+          "c:/ubisoft/alex/gamedata/world/sound/french/almmtt05.apm",
+          "c:/ubisoft/alex/gamedata/world/sound/bnk_22.bnm"
+        ]
+      },
+      {
+        "language": "en",
+        "sceneAtSwitch": "bkgd",
+        "firstBufferLeadMs": 12,
+        "nativePCMFramesAtMenu": 260040,
+        "audibleSamplesAtMenu": 211,
+        "meterSamplesAtMenu": 231,
+        "meterIntervalMs": 50,
+        "menuAssets": [
+          "c:/ubisoft/alex/gamedata/world/sound/english/almmtt05.apm",
+          "c:/ubisoft/alex/gamedata/world/sound/bnk_22.bnm"
+        ]
+      }
+    ]
+  },
+  "download": {
+    "browser": "158.0.8127.107",
+    "pageErrors": [],
+    "sessions": [
+      {
+        "language": "nl",
+        "sceneAtSwitch": "envir_maison_lac",
+        "firstBufferLeadMs": 12,
+        "nativePCMFramesAtMenu": 335060,
+        "audibleSamplesAtMenu": 279,
+        "meterSamplesAtMenu": 299,
+        "meterIntervalMs": 50,
+        "menuAssets": [
+          "c:/ubisoft/alex/gamedata/world/sound/dutch/almmtt05.apm",
+          "c:/ubisoft/alex/gamedata/world/sound/bnk_22.bnm"
+        ]
+      },
+      {
+        "language": "en",
+        "sceneAtSwitch": "bkgd",
+        "firstBufferLeadMs": 12,
+        "nativePCMFramesAtMenu": 259820,
+        "audibleSamplesAtMenu": 210,
+        "meterSamplesAtMenu": 230,
+        "meterIntervalMs": 50,
+        "menuAssets": [
+          "c:/ubisoft/alex/gamedata/world/sound/english/almmtt05.apm",
+          "c:/ubisoft/alex/gamedata/world/sound/bnk_22.bnm"
+        ]
+      }
+    ]
+  },
+  "menuWaveforms": {
+    "method": "Compared mono 6 kHz recorded post-mix output to original-disc decoded APM voice clips and Bnk_22 music using normalized waveform windows (800 samples).",
+    "locales": {
+      "en": {
+        "theme": {
+          "name": "Bnk_22.bnm",
+          "bankStream": 2,
+          "sha256": "a08431b3c41eac7f2b7e816954a034b260620fc56a297daef0b22e92c7694539",
+          "peakCorrelation": 0.7954,
+          "matchingWindows": 18,
+          "offsetSeconds": 1.0372
+        },
+        "openingVoice": {
+          "name": "ALMMTT05.apm",
+          "bankStream": null,
+          "sha256": "0bfb4eb0fcad1ce393072d6d03eb0f0693e4317421aa0a9f4f67e1b39afe312b",
+          "peakCorrelation": 0.9929,
+          "matchingWindows": 6,
+          "offsetSeconds": 1.116
+        },
+        "downVoice": {
+          "name": "ALMMTT06.apm",
+          "bankStream": null,
+          "sha256": "a79c4e5077b39ea5059d2f05844a84303ed366b5a89021394a717a28db8cb233",
+          "peakCorrelation": 0.991,
+          "matchingWindows": 11,
+          "offsetSeconds": 6.2543
+        },
+        "upVoice": {
+          "name": "ALMMTT08.apm",
+          "bankStream": null,
+          "sha256": "762cb646e397888663489a71b7377626ffee7328c9b62bfd169ac20adba5eea4",
+          "peakCorrelation": 0.9068,
+          "matchingWindows": 9,
+          "offsetSeconds": 8.2698
+        }
+      },
+      "fr": {
+        "theme": {
+          "name": "Bnk_22.bnm",
+          "bankStream": 2,
+          "sha256": "a08431b3c41eac7f2b7e816954a034b260620fc56a297daef0b22e92c7694539",
+          "peakCorrelation": 0.8024,
+          "matchingWindows": 17,
+          "offsetSeconds": 1.0372
+        },
+        "openingVoice": {
+          "name": "ALMMTT05.apm",
+          "bankStream": null,
+          "sha256": "9d50253be607e96f7f7bd9f81650d630c602b0b540a4eae13a18c6959681024d",
+          "peakCorrelation": 0.9941,
+          "matchingWindows": 8,
+          "offsetSeconds": 1.116
+        },
+        "downVoice": {
+          "name": "ALMMTT06.apm",
+          "bankStream": null,
+          "sha256": "ee7d0cb66fa7ae573111905b42b3c178f7379dc13a890e649475b4bf6ababb8d",
+          "peakCorrelation": 0.9728,
+          "matchingWindows": 12,
+          "offsetSeconds": 6.2643
+        },
+        "upVoice": {
+          "name": "ALMMTT08.apm",
+          "bankStream": null,
+          "sha256": "b2fa09522538de74258212bf684a99daecac50422ef102de3e46701d2479f928",
+          "peakCorrelation": 0.8538,
+          "matchingWindows": 8,
+          "offsetSeconds": 8.2598
+        }
+      },
+      "de": {
+        "theme": {
+          "name": "Bnk_22.bnm",
+          "bankStream": 2,
+          "sha256": "a08431b3c41eac7f2b7e816954a034b260620fc56a297daef0b22e92c7694539",
+          "peakCorrelation": 0.8257,
+          "matchingWindows": 19,
+          "offsetSeconds": 1.0372
+        },
+        "openingVoice": {
+          "name": "ALMMTT05.apm",
+          "bankStream": null,
+          "sha256": "6f90dade1126f49b4233429cb5893f0910c9d5b0bb2a56b5ad8def4ed6313482",
+          "peakCorrelation": 0.97,
+          "matchingWindows": 9,
+          "offsetSeconds": 1.1758
+        },
+        "downVoice": {
+          "name": "ALMMTT06.apm",
+          "bankStream": null,
+          "sha256": "054658582b4563d347786e0e71db6eedaf3c655279defa13447c2a5962f803b2",
+          "peakCorrelation": 0.9854,
+          "matchingWindows": 8,
+          "offsetSeconds": 6.2543
+        },
+        "upVoice": {
+          "name": "ALMMTT08.apm",
+          "bankStream": null,
+          "sha256": "f9a8f2ce93ccd737a15c7a7bdc9521d95f8e815638c326c0150c7e33b9d47578",
+          "peakCorrelation": 0.9559,
+          "matchingWindows": 10,
+          "offsetSeconds": 8.2598
+        }
+      },
+      "es": {
+        "theme": {
+          "name": "Bnk_22.bnm",
+          "bankStream": 2,
+          "sha256": "a08431b3c41eac7f2b7e816954a034b260620fc56a297daef0b22e92c7694539",
+          "peakCorrelation": 0.8282,
+          "matchingWindows": 17,
+          "offsetSeconds": 1.0372
+        },
+        "openingVoice": {
+          "name": "ALMMTT05.apm",
+          "bankStream": null,
+          "sha256": "12c1b9a6b12e6f1e45f01df501da1da533ce801db9b873789aa715f8f3e81dcf",
+          "peakCorrelation": 0.9513,
+          "matchingWindows": 7,
+          "offsetSeconds": 1.1858
+        },
+        "downVoice": {
+          "name": "ALMMTT06.apm",
+          "bankStream": null,
+          "sha256": "990c50899aa5901c13ce2448ab13e358abf960d1dfd0ece16a96adecfb127ebb",
+          "peakCorrelation": 0.9874,
+          "matchingWindows": 15,
+          "offsetSeconds": 6.2543
+        },
+        "upVoice": {
+          "name": "ALMMTT08.apm",
+          "bankStream": null,
+          "sha256": "77d33aa7214dd5ba816a5d2ee185d217d62e0a8fec2500d0d457ae2357ddb87b",
+          "peakCorrelation": 0.9672,
+          "matchingWindows": 9,
+          "offsetSeconds": 8.2598
+        }
+      },
+      "pt-BR": {
+        "theme": {
+          "name": "Bnk_22.bnm",
+          "bankStream": 2,
+          "sha256": "a08431b3c41eac7f2b7e816954a034b260620fc56a297daef0b22e92c7694539",
+          "peakCorrelation": 0.8341,
+          "matchingWindows": 17,
+          "offsetSeconds": 1.0372
+        },
+        "openingVoice": {
+          "name": "ALMMTT05.apm",
+          "bankStream": null,
+          "sha256": "9a32e864e7288020022caade500844ff33bb71d2882998fd7fd277ff26168fe1",
+          "peakCorrelation": 0.9961,
+          "matchingWindows": 10,
+          "offsetSeconds": 1.2058
+        },
+        "downVoice": {
+          "name": "ALMMTT06.apm",
+          "bankStream": null,
+          "sha256": "55e3bc15838b914281b79ce1592ecc9910e9c3413170ec1796f6bdf1d985251c",
+          "peakCorrelation": 0.9854,
+          "matchingWindows": 13,
+          "offsetSeconds": 6.2543
+        },
+        "upVoice": {
+          "name": "ALMMTT08.apm",
+          "bankStream": null,
+          "sha256": "c3fb4991b7846cf6e212bd8546bfcde1890371af523e31d47a5b280b77e6819b",
+          "peakCorrelation": 0.977,
+          "matchingWindows": 11,
+          "offsetSeconds": 8.2598
+        }
+      }
+    }
+  },
+  "publicFrenchGameAfterSwitch": {
+    "asset": "working-media/discs/en-fr-de/gamedata/world/Sound/French/Alxxxx07.MPU",
+    "sha256": "1eb7765c7e1e5021ed7a81f2d69c623a8627b8c9faf17195c1d3aae827e5df01",
+    "duration_seconds": 13.9349,
+    "windows": [
+      {
+        "window_seconds": 3.8799,
+        "estimated_onset_seconds": 2.42,
+        "score": 0.9523
+      },
+      {
+        "window_seconds": 6.9858,
+        "estimated_onset_seconds": 2.4207,
+        "score": 0.9344
+      }
+    ]
+  },
+  "publicFrenchMenuWaveforms": [
+    {
+      "locale": "fr",
+      "name": "Bnk_22.bnm",
+      "bankStream": 2,
+      "sha256": "a08431b3c41eac7f2b7e816954a034b260620fc56a297daef0b22e92c7694539",
+      "matchingWindows": 18,
+      "peakCorrelation": 0.9684,
+      "offsetSeconds": 1.067
+    },
+    {
+      "locale": "fr",
+      "name": "ALMMTT06.apm",
+      "bankStream": null,
+      "sha256": "ee7d0cb66fa7ae573111905b42b3c178f7379dc13a890e649475b4bf6ababb8d",
+      "matchingWindows": 12,
+      "peakCorrelation": 0.9406,
+      "offsetSeconds": 6.424
+    },
+    {
+      "locale": "fr",
+      "name": "ALMMTT05.apm",
+      "bankStream": null,
+      "sha256": "9d50253be607e96f7f7bd9f81650d630c602b0b540a4eae13a18c6959681024d",
+      "matchingWindows": 8,
+      "peakCorrelation": 0.9932,
+      "offsetSeconds": 1.3455
+    },
+    {
+      "locale": "fr",
+      "name": "ALMMTT08.apm",
+      "bankStream": null,
+      "sha256": "b2fa09522538de74258212bf684a99daecac50422ef102de3e46701d2479f928",
+      "matchingWindows": 8,
+      "peakCorrelation": 0.9292,
+      "offsetSeconds": 8.4693
+    }
+  ]
+}
