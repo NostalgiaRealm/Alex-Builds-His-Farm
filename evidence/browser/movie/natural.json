@@ -1,0 +1,9 @@
+{
+  "start": 0.100783,
+  "duration": 30.063356,
+  "nextScene": "bkgd",
+  "movieRequests": [
+    "http://127.0.0.1:4197/playmobil_alex/media/logo.mp4"
+  ],
+  "browser": "158.0.8127.107"
+}

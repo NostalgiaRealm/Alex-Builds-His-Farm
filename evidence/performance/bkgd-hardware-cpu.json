@@ -1,0 +1,272 @@
+{
+  "browser": "158.0.8127.107",
+  "renderer": "ANGLE (AMD, AMD Radeon RX 6700 XT (radeonsi navi22 ACO), OpenGL ES 3.2)",
+  "scene": "bkgd",
+  "frames": 292,
+  "elapsed": 6001.39999999851,
+  "fps": 48.65531376013472,
+  "p50": 20.599999997764826,
+  "p95": 22.900000002235174,
+  "nominalThrottle": 1,
+  "throttle": "CDP worker and page",
+  "graphics": {
+    "width": 1600,
+    "height": 720,
+    "modeWidth": 640,
+    "worldProjectionScale": 1,
+    "modeHeight": 480,
+    "samples": 0,
+    "supportedSamples": [
+      0,
+      2,
+      4,
+      8
+    ],
+    "draws": 0,
+    "vertices": 0,
+    "frames": 0
+  },
+  "errors": [],
+  "top": [
+    {
+      "function": "(idle)",
+      "url": "",
+      "msec": 2759.518,
+      "share": 45.782131895479054
+    },
+    {
+      "function": "(program)",
+      "url": "",
+      "msec": 707.704,
+      "share": 11.741252592285358
+    },
+    {
+      "function": "get value",
+      "url": "",
+      "msec": 427.85,
+      "share": 7.098299460804645
+    },
+    {
+      "function": "set value",
+      "url": "",
+      "msec": 345.669,
+      "share": 5.734865201161344
+    },
+    {
+      "function": "pixelsRGBA",
+      "url": "http://127.0.0.1:4197/playmobil_alex/src/render/d3d.js",
+      "msec": 110.504,
+      "share": 1.8333305682289507
+    },
+    {
+      "function": "popFP",
+      "url": "http://127.0.0.1:4197/playmobil_alex/src/host/crt.js",
+      "msec": 106.864,
+      "share": 1.7729406885109913
+    },
+    {
+      "function": "ALEX_FUN_004875f0_004875f0",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 57.26,
+      "share": 0.9499792617171299
+    },
+    {
+      "function": "ALEX_FUN_004db910_004db910",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 32.759,
+      "share": 0.543492326835338
+    },
+    {
+      "function": "",
+      "url": "http://127.0.0.1:4197/playmobil_alex/src/host/crt.js",
+      "msec": 30.413,
+      "share": 0.5045707175445873
+    },
+    {
+      "function": "ALEX_FUN_004dbbf0_004dbbf0",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 26.712,
+      "share": 0.4431688096225633
+    },
+    {
+      "function": "apmmxbvr.dll-800fdd9946a2_FUN_10005900_00875900",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 26.451,
+      "share": 0.43883865615927004
+    },
+    {
+      "function": "(garbage collector)",
+      "url": "",
+      "msec": 25.384,
+      "share": 0.4211364579012858
+    },
+    {
+      "function": "mpgmxbvr.dll-9b3f307fe4a1_FUN_100031f4_009631f4",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 24.322,
+      "share": 0.40351721277478225
+    },
+    {
+      "function": "ALEX_FUN_004875f0_004875f0",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 24.207,
+      "share": 0.4016092907507258
+    },
+    {
+      "function": "ALEX_POS_fn_vMulMatrixMatrix_004b0bc0",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 20.03,
+      "share": 0.33231024471173787
+    },
+    {
+      "function": "rt_fp_inc",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 19.043,
+      "share": 0.31593529655744507
+    },
+    {
+      "function": "wasm-to-js",
+      "url": "",
+      "msec": 17.943,
+      "share": 0.2976856076316881
+    },
+    {
+      "function": "ALEX_FUN_00488990_00488990",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 16.48,
+      "share": 0.27341352136043134
+    },
+    {
+      "function": "rt_fp_inc",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 16.113,
+      "share": 0.267324761509747
+    },
+    {
+      "function": "bufferData",
+      "url": "",
+      "msec": 15.947,
+      "share": 0.26457071754458733
+    },
+    {
+      "function": "ALEX_POS_fn_vMulMatrixVector_004af470",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 15.47,
+      "share": 0.25665698880132726
+    },
+    {
+      "function": "rt_fp_dec",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 15.469,
+      "share": 0.2566403981750311
+    },
+    {
+      "function": "ALEX_FUN_0058f270_0058f270",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 14.76,
+      "share": 0.24487764413106594
+    },
+    {
+      "function": "ALEX_FUN_004dbbf0_004dbbf0",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 13.724,
+      "share": 0.22768975528826213
+    },
+    {
+      "function": "host",
+      "url": "http://127.0.0.1:4197/playmobil_alex/src/host/machine.js",
+      "msec": 13.718,
+      "share": 0.22759021153048528
+    },
+    {
+      "function": "ALEX_FUN_004875f0_004875f0",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 13.349,
+      "share": 0.22146827042720862
+    },
+    {
+      "function": "rt_fp_push",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 12.819,
+      "share": 0.212675238490253
+    },
+    {
+      "function": "rt_fp_inc",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 12.681,
+      "share": 0.2103857320613853
+    },
+    {
+      "function": "rt_fp_push",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 11.621,
+      "share": 0.19279966818747407
+    },
+    {
+      "function": "rt_fp_dec",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 11.593,
+      "share": 0.19233513065118207
+    },
+    {
+      "function": "ALEX_FUN_0048ac00_0048ac00",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 11.464,
+      "share": 0.19019493985897967
+    },
+    {
+      "function": "rt_fp_dec",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 11.009,
+      "share": 0.18264620489423475
+    },
+    {
+      "function": "mpgmxbvr.dll-9b3f307fe4a1_FUN_100016ca_009616ca",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 10.638,
+      "share": 0.17649108253836582
+    },
+    {
+      "function": "ALEX_FUN_00582562_00582562",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 10.564,
+      "share": 0.17526337619245128
+    },
+    {
+      "function": "ALEX_FUN_00497a40_00497a40",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 9.533,
+      "share": 0.15815844048112818
+    },
+    {
+      "function": "rt_fp_dec",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 9.519,
+      "share": 0.15792617171298218
+    },
+    {
+      "function": "ALEX_FUN_004db910_004db910",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 9.501,
+      "share": 0.1576275404396516
+    },
+    {
+      "function": "ALEX_FUN_0058e910_0058e910",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 9.493,
+      "share": 0.15749481542928245
+    },
+    {
+      "function": "ALEX_FUN_004dbf80_004dbf80",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 8.85,
+      "share": 0.14682704272086272
+    },
+    {
+      "function": "mpgmxbvr.dll-9b3f307fe4a1_FUN_100017de_009617de",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 8.605,
+      "share": 0.14276233927830775
+    }
+  ]
+}

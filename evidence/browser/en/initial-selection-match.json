@@ -1,0 +1,59 @@
+{
+  "locale": "en",
+  "recording": "work/en-voice.webm",
+  "recording_seconds": 25.98,
+  "analysis_rate": 11025,
+  "rows": [
+    {
+      "asset": "working-media/discs/en-fr-de/gamedata/world/Sound/English/Alxxxx07.MPU",
+      "sha256": "52b0c0a907ab9c3c076c6eae1c5a15eee6cf670ea7c82446abc2d611cf3f88a4",
+      "duration_seconds": 15.7671,
+      "windows": [
+        {
+          "window_seconds": 7.4251,
+          "estimated_onset_seconds": 6.5636,
+          "score": 0.9284
+        },
+        {
+          "window_seconds": 7.9462,
+          "estimated_onset_seconds": 6.5636,
+          "score": 0.6049
+        }
+      ]
+    },
+    {
+      "asset": "working-media/discs/en-fr-de/gamedata/world/Sound/English/Alxxxx05.MPU",
+      "sha256": "b87a187467e3d42142742a8514989f43b35a6302720e1e7218f3a74ad5091b16",
+      "duration_seconds": 6.2883,
+      "windows": [
+        {
+          "window_seconds": 1.5055,
+          "estimated_onset_seconds": 6.2876,
+          "score": 0.2097
+        },
+        {
+          "window_seconds": 3.6582,
+          "estimated_onset_seconds": 5.2517,
+          "score": 0.3272
+        }
+      ]
+    },
+    {
+      "asset": "working-media/discs/en-fr-de/gamedata/world/Sound/English/Alxxxx06.MPU",
+      "sha256": "7c68b0b7009455fb0f8f66fe1660e9ca2fc4ce9a9edb646fa8cfe4aaed8bc69b",
+      "duration_seconds": 3.6245,
+      "windows": [
+        {
+          "window_seconds": 1.5296,
+          "estimated_onset_seconds": 3.2168,
+          "score": 0.3037
+        },
+        {
+          "window_seconds": 2.982,
+          "estimated_onset_seconds": 13.9543,
+          "score": 0.2531
+        }
+      ]
+    }
+  ]
+}

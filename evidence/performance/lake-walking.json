@@ -1,0 +1,155 @@
+{
+  "browser": "158.0.8127.107",
+  "renderer": "ANGLE (AMD, AMD Radeon RX 6700 XT (radeonsi navi22 ACO), OpenGL ES 3.2)",
+  "scene": "envir_maison_lac",
+  "frames": 1530,
+  "elapsed": 34952.39999999851,
+  "fps": 43.77381810691298,
+  "p50": 21.799999997019768,
+  "p95": 29.699999999254942,
+  "nominalThrottle": 8,
+  "throttle": "CDP page and calibrated dedicated-worker CPU time controller",
+  "unsupportedWorkerMethod": "Emulation.setCPUThrottlingRate Operation is only supported for pages, not workers",
+  "controllerLog": [
+    {
+      "stdout": "{\"ready\":true,\"renderer_pid\":333431,\"worker_tid\":333520,\"rate\":8.000000,\"run_us\":500}\n"
+    },
+    {
+      "stdout": "{\"stopped\":true,\"cycles\":15080,\"elapsed_ms\":37202.577,\"running_ms\":8415.639,\"cpu_ms\":4287.629,\"suspended_ms\":28764.127,\"failed\":false}\n"
+    },
+    {
+      "exit": 0,
+      "signal": null
+    }
+  ],
+  "graphics": {
+    "width": 1600,
+    "height": 720,
+    "modeWidth": 640,
+    "worldProjectionScale": 1,
+    "modeHeight": 480,
+    "samples": 0,
+    "supportedSamples": [
+      0,
+      2,
+      4,
+      8
+    ],
+    "draws": 0,
+    "vertices": 0,
+    "frames": 0
+  },
+  "errors": [],
+  "details": {
+    "sha256": "abdf7e2b9e8ef4636afcf800905e54e401cef65196f88ed7ffeae4e7cf210ade",
+    "layout": {
+      "width": 1600,
+      "height": 720,
+      "modeWidth": 640,
+      "worldProjectionScale": 1.6666666666666667,
+      "modeHeight": 480,
+      "samples": 0,
+      "supportedSamples": [
+        0,
+        2,
+        4,
+        8
+      ],
+      "draws": 16503,
+      "vertices": 376356,
+      "frames": 320
+    }
+  },
+  "active": {
+    "continuousMotion": {
+      "frames": 123,
+      "durationMs": 2555.400000002235,
+      "fps": 48.13336463954466,
+      "p50Ms": 20.699999999254942,
+      "p95Ms": 25.300000000745058,
+      "p99Ms": 26.300000000745058,
+      "startPosition": [
+        56.05645751953125,
+        3.9514176845550537,
+        -3.442573070526123
+      ],
+      "endPosition": [
+        58.10515213012695,
+        -0.8929686546325684,
+        -2.215172052383423
+      ],
+      "oneSecondWindows": {
+        "minimum": 47,
+        "windows": 75
+      }
+    },
+    "movementAndTurning": {
+      "frames": 1226,
+      "durationMs": 27392.699999999255,
+      "fps": 44.75644971105562,
+      "p50Ms": 21.799999997019768,
+      "p95Ms": 29.699999999254942,
+      "p99Ms": 34.30000000074506,
+      "startPosition": [
+        54.67707443237305,
+        14.319689750671387,
+        -6.775369167327881
+      ],
+      "endPosition": [
+        65.16841888427734,
+        -2.7693657875061035,
+        -3.5628697872161865
+      ],
+      "oneSecondWindows": {
+        "minimum": 35,
+        "windows": 1178
+      }
+    },
+    "selection": {
+      "frames": 162,
+      "durationMs": 3301.599999997765,
+      "fps": 49.06711897265255,
+      "p50Ms": 20.400000002235174,
+      "p95Ms": 23.399999998509884,
+      "p99Ms": 25.5,
+      "startPosition": [
+        65.20548248291016,
+        -2.7837018966674805,
+        -3.5677976608276367
+      ],
+      "endPosition": [
+        65.46842956542969,
+        -2.88539457321167,
+        -3.6027581691741943
+      ],
+      "oneSecondWindows": {
+        "minimum": 48,
+        "windows": 114
+      }
+    },
+    "voicePaths": []
+  },
+  "exact": {
+    "frames": 1565,
+    "durationMs": 34884.199999999255,
+    "fps": 44.86271721868449,
+    "p50Ms": 21.699999999254942,
+    "p95Ms": 29.699999999254942,
+    "p99Ms": 34.599999997764826,
+    "startPosition": [
+      55.881771087646484,
+      15.222749710083008,
+      -7.230617046356201
+    ],
+    "endPosition": [
+      65.46842956542969,
+      -2.88539457321167,
+      -3.6027581691741943
+    ],
+    "oneSecondWindows": {
+      "minimum": 33,
+      "windows": 1517
+    }
+  },
+  "top": []
+}

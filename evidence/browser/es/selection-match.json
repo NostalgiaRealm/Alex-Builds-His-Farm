@@ -1,0 +1,25 @@
+{
+  "locale": "es",
+  "recording": "evidence/browser/es/dog-on-board.webm",
+  "recording_seconds": 22.26,
+  "analysis_rate": 11025,
+  "rows": [
+    {
+      "asset": "working-media/discs/es/gamedata/world/Sound/Spanish/ALXXXX07.MPU",
+      "sha256": "d63e6ea319519f6016165e9ffb5e4bcbff8ec49f26f7e201b521cc923924aaeb",
+      "duration_seconds": 13.7947,
+      "windows": [
+        {
+          "window_seconds": 6.135,
+          "estimated_onset_seconds": 3.2571,
+          "score": 0.9491
+        },
+        {
+          "window_seconds": 6.8979,
+          "estimated_onset_seconds": 3.2571,
+          "score": 0.9414
+        }
+      ]
+    }
+  ]
+}

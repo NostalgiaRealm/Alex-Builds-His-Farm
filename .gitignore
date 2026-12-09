@@ -1,0 +1,30 @@
+# Private original media, local analysis and build scratch space
+/working-media
+/original-game-decompiled
+/analysis-databases/
+/work/
+/docs/request.txt
+/docs/hosting.md
+/tools/deploy-website.sh
+/tools/server-setup-website.sh
+/tools/checks/hosted.py
+
+# Generated game payloads and local release outputs
+/public/game/
+/public/media/alex.png
+/public/media/logo.mp4
+/build/
+/dist/
+/release/
+/tools/recomp/out/
+/tools/checks/performance/out/
+
+# Local dependencies, interpreter caches and full device traces
+/node_modules/
+**/__pycache__/
+*.py[cod]
+/.ruff_cache/
+/.venv/
+/evidence/**/original-file-opens.jsonl
+/evidence/**/*.s16le
+/evidence/**/*.cpuprofile

@@ -1,0 +1,152 @@
+import { Machine } from "../../source/host/machine.js";
+import { installKernel32 } from "../../source/host/kernel32.js";
+import { installCRT } from "../../source/host/crt.js";
+import { installDirectX } from "../../source/host/directx.js";
+
+export async function checkDirectX() {
+  const url = "/public/game/alex.";
+  const [meta, wasm, map] = await Promise.all([
+    fetch(url + "meta.json").then((r) => r.json()),
+    fetch(url + "wasm").then((r) => r.arrayBuffer()),
+    fetch(url + "codemap.bin").then((r) => r.arrayBuffer()),
+  ]);
+  const m = await new Machine(meta).instantiate(wasm, new Uint8Array(map));
+  const canvas = new OffscreenCanvas(160, 120);
+  const h = {
+    canvas,
+    width: 160,
+    height: 120,
+    keys: new Uint8Array(256),
+    mouse: { dx: 0, dy: 0, wheel: 0, buttons: 0 },
+    nowMs: () => 1000,
+  };
+  installKernel32(m, h);
+  installCRT(m, h);
+  const graphics = installDirectX(m, h);
+  function expect(test, label) {
+    if (!test) throw Error(label);
+  }
+  const calls = {};
+  function native(pc, args = []) {
+    return (calls[pc.toString(16)] = m.call(pc, args) >>> 0);
+  }
+  expect(native(0x49a790, [0x400000, 1]) === 1, "DirectInput initialization");
+  expect(m.u32[0x6a4d58 >>> 2] === 2, "native keyboard and mouse enumeration");
+  const owner = m.lowAlloc(4096);
+  expect(native(0x46f2e0, [owner]) === 1, "DirectDraw startup");
+  expect(native(0x46fdf0, [owner]) === 1, "native Direct3D3 interface query");
+  expect(native(0x46fc20, [owner]) === 1, "native HAL enumeration");
+  expect(native(0x46fcf0, [owner]) === 1, "native HAL selection");
+  native(0x46f490, [owner]);
+  expect(m.u32[0x758e14 >>> 2] === 6, "mode enumeration");
+  const halCount = m.u32[0x75856c >>> 2];
+  expect(halCount === 1, "HAL count");
+  expect(native(0x46f9a0, [owner]) === 1, "native device and Device2 alias");
+  native(0x493d80, [m.u32[0x5f4314 >>> 2]]);
+  const formats = m.u32[0x7e786c >>> 2];
+  expect(formats === 6, "texture format callback");
+  const dx = m.objects.get(m.u32[0x5f4314 >>> 2]),
+    ptr = m.lowAlloc(96),
+    words = m.u32,
+    f = m.f32;
+  // This is an isolated Device3 draw and readback, not a gameplay snapshot.
+  const rgb = 0xffff3000;
+  [
+    [0, 0],
+    [640, 0],
+    [0, 480],
+  ].forEach(([x, y], i) => {
+    const j = (ptr >>> 2) + 8 * i;
+    f.set([x, y, 0.75, 1], j);
+    words[j + 4] = rgb;
+    words[j + 5] = 0;
+    f.set([0, 0], j + 6);
+  });
+  const guestMethod = (object, slot, args) =>
+    m.call(words[(words[object.addr >>> 2] >>> 2) + slot], [
+      object.addr,
+      ...args,
+    ]);
+  guestMethod(dx, 22, [23, 7]);
+  guestMethod(dx, 22, [22, 1]);
+  guestMethod(dx, 22, [14, 1]);
+  guestMethod(dx, 22, [7, 1]);
+  guestMethod(dx, 40, [0, 1, 2]);
+  guestMethod(dx, 40, [0, 2, 0]);
+  for (const sample of [0, graphics.supportedSamples.at(-1)]) {
+    graphics.resize(160, 120, sample);
+    graphics.clear(3, 0xff000000, 0);
+    guestMethod(dx, 28, [4, 0x1c4, ptr, 3, 4]);
+    graphics.present();
+    const pixels = graphics.readPixels(160, 120);
+    const sampleAt = (x, y) =>
+      Array.from(pixels.subarray((y * 160 + x) * 4, (y * 160 + x) * 4 + 4));
+    expect(
+      sampleAt(20, 20).join() === "255,48,0,255",
+      "transformed triangle at " + sample + " samples " + sampleAt(20, 20),
+    );
+    expect(
+      sampleAt(150, 100).join() === "0,0,0,255",
+      "clear around transformed triangle",
+    );
+  }
+  h.width = 240;
+  h.height = 60;
+  graphics.resize(240, 60, 0);
+  expect(graphics.toGame(120, 30, 240, 60).x === 320, "resized pointer center");
+  // Representative mode-103 camera and logical viewport fields from the
+  // original lake session. These are GLI records, independent of WebGL state.
+  const camera = m.lowAlloc(256),
+    viewState = m.lowAlloc(256);
+  const originalDevice = words[0x758f80 >>> 2];
+  words[0x758f80 >>> 2] = owner;
+  words[(owner + 0x4fc) >>> 2] = viewState;
+  words.set([480, 640, 16, 2], owner >>> 2);
+  f[(owner + 16) >>> 2] = f[(owner + 20) >>> 2] = 0.0003125;
+  words.set(
+    [480, 640, 480, 640, 2, 0, 480, 0, 640, 0, 479, 0, 639],
+    viewState >>> 2,
+  );
+  words[(camera + 8) >>> 2] = 103;
+  f[(camera + 100) >>> 2] = 1.2;
+  const angleBits = words[(camera + 100) >>> 2];
+  const cameraPoses = [];
+  for (const ratio of [1, 5 / 3, 1]) {
+    f[0x1ff00 >>> 2] = ratio;
+    m.call(0x470ae0, [0, 0, camera]);
+    expect(
+      words[(camera + 100) >>> 2] === angleBits,
+      "authored field of view preserved",
+    );
+    cameraPoses.push({
+      scale: ratio,
+      focal: f[(camera + 0x74) >>> 2],
+      vertical: f[(camera + 0x68) >>> 2],
+      leftPlane: f[(camera + 0x98) >>> 2],
+    });
+  }
+  expect(
+    Math.abs(cameraPoses[1].focal / cameraPoses[0].focal - 0.6) < 1e-5,
+    "wider camera changes native projection",
+  );
+  expect(
+    cameraPoses[1].leftPlane !== cameraPoses[0].leftPlane,
+    "native culling plane recomputed",
+  );
+  expect(
+    cameraPoses[0].focal === cameraPoses[2].focal,
+    "camera resize round trip",
+  );
+  words[0x758f80 >>> 2] = originalDevice;
+  return {
+    renderer: graphics.gl.getParameter(graphics.gl.RENDERER),
+    calls,
+    cameraPoses,
+    inputs: 2,
+    displayModes: 6,
+    halCount,
+    textureFormats: formats,
+    triangleColor: [255, 48, 0, 255],
+    ...graphics.dimensions(),
+  };
+}

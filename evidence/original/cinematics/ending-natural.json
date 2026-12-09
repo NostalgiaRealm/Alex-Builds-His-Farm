@@ -1,0 +1,82 @@
+[
+  {
+    "seconds": 0.0,
+    "scene": "conclusion",
+    "state": "0x9",
+    "cursor": "0x260",
+    "behavior": "0x224",
+    "action": "1c02cb028002cb024402cb024402cb025003cb024402cb02030000005c03cb0203010000"
+  },
+  {
+    "seconds": 5.955,
+    "scene": "conclusion",
+    "state": "0x9",
+    "cursor": "0x270",
+    "behavior": "0x224",
+    "action": "1c02cb029002cb024402cb024402cb025003cb024402cb02030000005c03cb0203010000"
+  },
+  {
+    "seconds": 8.806,
+    "scene": "conclusion",
+    "state": "0x9",
+    "cursor": "0x280",
+    "behavior": "0x224",
+    "action": "1c02cb02a002cb024402cb024402cb025003cb024402cb02030000005c03cb0203010000"
+  },
+  {
+    "seconds": 13.887,
+    "scene": "conclusion",
+    "state": "0x9",
+    "cursor": "0x290",
+    "behavior": "0x224",
+    "action": "1c02cb02b002cb024402cb024402cb025003cb024402cb02030000005c03cb0203010000"
+  },
+  {
+    "seconds": 21.24,
+    "scene": "conclusion",
+    "state": "0x9",
+    "cursor": "0x2a0",
+    "behavior": "0x224",
+    "action": "1c02cb02c002cb024402cb024402cb025003cb024402cb02030000005c03cb0203010000"
+  },
+  {
+    "seconds": 32.204,
+    "scene": "conclusion",
+    "state": "0x9",
+    "cursor": "0x2b0",
+    "behavior": "0x224",
+    "action": "1c02cb02d002cb024402cb024402cb025003cb024402cb02030000005c03cb0203010000"
+  },
+  {
+    "seconds": 38.633,
+    "scene": "conclusion",
+    "state": "0x9",
+    "cursor": "0x2c0",
+    "behavior": "0x224",
+    "action": "1c02cb02e002cb024402cb024402cb025003cb024402cb02030000005c03cb0203010000"
+  },
+  {
+    "seconds": 51.059,
+    "scene": "conclusion",
+    "state": "0x9",
+    "cursor": "0x2d0",
+    "behavior": "0x224",
+    "action": "1c02cb02f002cb024402cb024402cb025003cb024402cb02030000005c03cb0203010000"
+  },
+  {
+    "seconds": 61.057,
+    "scene": "conclusion",
+    "state": "0x16",
+    "cursor": "0x0",
+    "behavior": "0x0",
+    "action": null
+  },
+  {
+    "seconds": 61.082,
+    "scene": "conclusion",
+    "state": "0x17",
+    "cursor": "0x0",
+    "behavior": "0x0",
+    "action": null
+  }
+]

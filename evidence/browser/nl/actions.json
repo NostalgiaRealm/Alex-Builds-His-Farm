@@ -1,0 +1,90 @@
+[
+  {
+    "action": "arrive",
+    "time": 17098.800000000745,
+    "frame": {
+      "kind": "trace",
+      "scene": "envir_maison_lac",
+      "state": 9,
+      "actor": 64363032,
+      "position": [
+        55.13674545288086,
+        14.757019996643066,
+        -6.976346015930176
+      ],
+      "frames": 729,
+      "lastFile": "C:\\UbiSoft\\Alex\\GameData\\World\\Sound\\Bnk_17.bnm",
+      "native": {
+        "4203312": 1,
+        "4846080": 572
+      }
+    },
+    "pcm": 276320
+  },
+  {
+    "action": "forward",
+    "time": 134482.19999999925,
+    "frame": {
+      "kind": "trace",
+      "scene": "envir_maison_lac",
+      "state": 9,
+      "actor": 64363032,
+      "position": [
+        42.08328628540039,
+        4.0848846435546875,
+        -1.778794765472412
+      ],
+      "frames": 6459,
+      "lastFile": "C:\\UbiSoft\\Alex\\GameData\\World\\Sound\\Dutch\\Alxxxx06.MPU",
+      "native": {
+        "4203312": 1,
+        "4846080": 6302
+      }
+    },
+    "pcm": 2864620
+  },
+  {
+    "action": "before Oscar selection",
+    "time": 141688.30000000075,
+    "frame": {
+      "kind": "trace",
+      "scene": "envir_maison_lac",
+      "state": 9,
+      "actor": 64363032,
+      "position": [
+        42.08328628540039,
+        4.0848846435546875,
+        -1.778794765472412
+      ],
+      "frames": 6819,
+      "lastFile": "C:\\UbiSoft\\Alex\\GameData\\World\\Sound\\Dutch\\Alxxxx06.MPU",
+      "native": {
+        "4203312": 1,
+        "4846080": 6662
+      }
+    },
+    "pcm": 3023460
+  },
+  {
+    "action": "after Oscar selection",
+    "time": 146520.3999999985,
+    "frame": {
+      "kind": "trace",
+      "scene": "envir_maison_lac",
+      "state": 9,
+      "actor": 64363032,
+      "position": [
+        42.08328628540039,
+        4.0848846435546875,
+        -1.778794765472412
+      ],
+      "frames": 7059,
+      "lastFile": "C:\\UbiSoft\\Alex\\GameData\\World\\Sound\\Bnk_17.bnm",
+      "native": {
+        "4203312": 1,
+        "4846080": 6902
+      }
+    },
+    "pcm": 3130160
+  }
+]

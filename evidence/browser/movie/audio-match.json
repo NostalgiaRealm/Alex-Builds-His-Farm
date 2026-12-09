@@ -1,0 +1,65 @@
+{
+  "natural": {
+    "start": 0.100783,
+    "duration": 30.063356,
+    "nextScene": "bkgd",
+    "movieRequests": [
+      "http://127.0.0.1:4197/playmobil_alex/media/logo.mp4"
+    ],
+    "browser": "158.0.8127.107"
+  },
+  "aliases": [
+    {
+      "path": "working-media/discs/en-fr-de/Videos/Logo.avi",
+      "sha256": "812eec1400a89a1ca4b8eff6eb8a661d5be428d865f141d1b1d50d959a642157"
+    },
+    {
+      "path": "working-media/discs/nl/Videos/logo.avi",
+      "sha256": "812eec1400a89a1ca4b8eff6eb8a661d5be428d865f141d1b1d50d959a642157"
+    },
+    {
+      "path": "working-media/discs/es/Videos/logo.avi",
+      "sha256": "812eec1400a89a1ca4b8eff6eb8a661d5be428d865f141d1b1d50d959a642157"
+    },
+    {
+      "path": "working-media/discs/pt/Videos/logo.avi",
+      "sha256": "812eec1400a89a1ca4b8eff6eb8a661d5be428d865f141d1b1d50d959a642157"
+    }
+  ],
+  "windows": [
+    {
+      "window_seconds": 1.9515,
+      "estimated_onset_seconds": -0.1778,
+      "score": 0.997
+    },
+    {
+      "window_seconds": 27.3272,
+      "estimated_onset_seconds": -0.1778,
+      "score": 0.9842
+    }
+  ],
+  "display_frames": 721,
+  "picture_packets": 703,
+  "held_frames": [
+    209,
+    211,
+    212,
+    214,
+    215,
+    217,
+    218,
+    220,
+    221,
+    223,
+    224,
+    226,
+    227,
+    229,
+    230,
+    232,
+    233,
+    719
+  ],
+  "picture_mismatches_before_h264": [],
+  "decoder_reference": "https://ffmpeg.org/doxygen/trunk/indeo5_8c_source.html"
+}

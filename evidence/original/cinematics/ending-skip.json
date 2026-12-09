@@ -1,0 +1,65 @@
+[
+  {
+    "seconds": 0.0,
+    "scene": "conclusion",
+    "state": "0x9",
+    "cursor": "0x260",
+    "behavior": "0x224",
+    "soundCursor": "0x1a70",
+    "soundBehavior": "0x1a14"
+  },
+  {
+    "seconds": 6.343,
+    "scene": "conclusion",
+    "state": "0x9",
+    "cursor": "0x270",
+    "behavior": "0x224",
+    "soundCursor": "0x1aa0",
+    "soundBehavior": "0x1a14"
+  },
+  {
+    "seconds": 6.849,
+    "scene": "conclusion",
+    "state": "0x9",
+    "cursor": "0x270",
+    "behavior": "0x224",
+    "soundCursor": "0x1ac8",
+    "soundBehavior": "0x1a14"
+  },
+  {
+    "seconds": 9.192,
+    "scene": "conclusion",
+    "state": "0x9",
+    "cursor": "0x280",
+    "behavior": "0x224",
+    "soundCursor": "0x1ac8",
+    "soundBehavior": "0x1a14"
+  },
+  {
+    "seconds": 9.341,
+    "scene": "conclusion",
+    "state": "0x9",
+    "cursor": "0x280",
+    "behavior": "0x224",
+    "soundCursor": "-0x2cb0020",
+    "soundBehavior": "0x1a20"
+  },
+  {
+    "seconds": 9.356,
+    "scene": "conclusion",
+    "state": "0x16",
+    "cursor": "0x0",
+    "behavior": "0x0",
+    "soundCursor": "0x0",
+    "soundBehavior": "0x0"
+  },
+  {
+    "seconds": 9.387,
+    "scene": "conclusion",
+    "state": "0x17",
+    "cursor": "0x0",
+    "behavior": "0x0",
+    "soundCursor": "0x0",
+    "soundBehavior": "0x0"
+  }
+]

@@ -1,0 +1,138 @@
+{
+  "normal": {
+    "scene": "envir_maison_lac",
+    "state": 9,
+    "dimensions": {
+      "width": 640,
+      "height": 480,
+      "modeWidth": 640,
+      "worldProjectionScale": 1,
+      "modeHeight": 480,
+      "samples": 0,
+      "supportedSamples": [
+        0,
+        2,
+        4,
+        8
+      ],
+      "draws": 221963,
+      "vertices": 5593599,
+      "frames": 1556
+    },
+    "center": {
+      "x": 320,
+      "y": 240
+    },
+    "camera": 56617532,
+    "projectionScale": 1
+  },
+  "wide": {
+    "scene": "envir_maison_lac",
+    "state": 9,
+    "dimensions": {
+      "width": 800,
+      "height": 360,
+      "modeWidth": 640,
+      "worldProjectionScale": 1.6666666666666667,
+      "modeHeight": 480,
+      "samples": 0,
+      "supportedSamples": [
+        0,
+        2,
+        4,
+        8
+      ],
+      "draws": 227039,
+      "vertices": 5722308,
+      "frames": 1585
+    },
+    "center": {
+      "x": 320,
+      "y": 240
+    },
+    "camera": 56617532,
+    "projectionScale": 1.6666666269302368
+  },
+  "narrow": {
+    "scene": "envir_maison_lac",
+    "state": 9,
+    "dimensions": {
+      "width": 440,
+      "height": 660,
+      "modeWidth": 640,
+      "worldProjectionScale": 2,
+      "modeHeight": 480,
+      "samples": 0,
+      "supportedSamples": [
+        0,
+        2,
+        4,
+        8
+      ],
+      "draws": 232302,
+      "vertices": 5855571,
+      "frames": 1614
+    },
+    "center": {
+      "x": 320,
+      "y": 240
+    },
+    "camera": 56617532,
+    "projectionScale": 2
+  },
+  "settings": {
+    "scene": "envir_maison_lac",
+    "state": 9,
+    "dimensions": {
+      "width": 550,
+      "height": 825,
+      "modeWidth": 640,
+      "worldProjectionScale": 2,
+      "modeHeight": 480,
+      "samples": 4,
+      "supportedSamples": [
+        0,
+        2,
+        4,
+        8
+      ],
+      "draws": 57448,
+      "vertices": 1023456,
+      "frames": 763
+    },
+    "center": {
+      "x": 320,
+      "y": 240
+    },
+    "camera": 56617532,
+    "projectionScale": 2
+  },
+  "effective": "550 × 825 · MSAA 4×",
+  "preSave": {
+    "scene": "envir_maison_lac",
+    "state": 9,
+    "dimensions": {
+      "width": 1000,
+      "height": 450,
+      "modeWidth": 640,
+      "worldProjectionScale": 1.6666666666666667,
+      "modeHeight": 480,
+      "samples": 4,
+      "supportedSamples": [
+        0,
+        2,
+        4,
+        8
+      ],
+      "draws": 61937,
+      "vertices": 1129638,
+      "frames": 812
+    },
+    "center": {
+      "x": 320,
+      "y": 240
+    },
+    "camera": 56617532,
+    "projectionScale": 1.6666666269302368
+  }
+}

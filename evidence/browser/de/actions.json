@@ -1,0 +1,90 @@
+[
+  {
+    "action": "arrive",
+    "time": 16471.10000000149,
+    "frame": {
+      "kind": "trace",
+      "scene": "envir_maison_lac",
+      "state": 9,
+      "actor": 64363032,
+      "position": [
+        55.55229568481445,
+        15.018134117126465,
+        -7.118566036224365
+      ],
+      "frames": 699,
+      "lastFile": "C:\\UbiSoft\\Alex\\GameData\\World\\Sound\\Bnk_17.bnm",
+      "native": {
+        "4203312": 1,
+        "4846080": 542
+      }
+    },
+    "pcm": 263780
+  },
+  {
+    "action": "forward",
+    "time": 129153.69999999925,
+    "frame": {
+      "kind": "trace",
+      "scene": "envir_maison_lac",
+      "state": 9,
+      "actor": 64363032,
+      "position": [
+        42.08209228515625,
+        4.083643436431885,
+        -1.7786411046981812
+      ],
+      "frames": 6189,
+      "lastFile": "C:\\UbiSoft\\Alex\\GameData\\World\\Sound\\Bnk_17.bnm",
+      "native": {
+        "4203312": 1,
+        "4846080": 6032
+      }
+    },
+    "pcm": 2748460
+  },
+  {
+    "action": "before Oscar selection",
+    "time": 136360.19999999925,
+    "frame": {
+      "kind": "trace",
+      "scene": "envir_maison_lac",
+      "state": 9,
+      "actor": 64363032,
+      "position": [
+        42.08209228515625,
+        4.083643436431885,
+        -1.7786411046981812
+      ],
+      "frames": 6549,
+      "lastFile": "C:\\UbiSoft\\Alex\\GameData\\World\\Sound\\Bnk_17.bnm",
+      "native": {
+        "4203312": 1,
+        "4846080": 6392
+      }
+    },
+    "pcm": 2907520
+  },
+  {
+    "action": "after Oscar selection",
+    "time": 141184.80000000075,
+    "frame": {
+      "kind": "trace",
+      "scene": "envir_maison_lac",
+      "state": 9,
+      "actor": 64363032,
+      "position": [
+        42.08209228515625,
+        4.083643436431885,
+        -1.7786411046981812
+      ],
+      "frames": 6789,
+      "lastFile": "C:\\UbiSoft\\Alex\\GameData\\World\\Sound\\Bnk_17.bnm",
+      "native": {
+        "4203312": 1,
+        "4846080": 6632
+      }
+    },
+    "pcm": 3013780
+  }
+]

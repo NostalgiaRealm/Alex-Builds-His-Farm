@@ -1,0 +1,76 @@
+{
+  "wasmSha256": "abdf7e2b9e8ef4636afcf800905e54e401cef65196f88ed7ffeae4e7cf210ade",
+  "wasmBytes": 13719792,
+  "globalCount": 35,
+  "metaActions": [
+    [
+      0,
+      "Action_IncrementalTurn2"
+    ],
+    [
+      68,
+      "Action_WaitNbFrames"
+    ],
+    [
+      69,
+      "Action_ShowPreferedFood"
+    ],
+    [
+      70,
+      "Action_HidePreferedFood"
+    ],
+    [
+      72,
+      "MNU_AskConfirmationWithSound"
+    ]
+  ],
+  "matrix": "identity",
+  "timer": "monotonic",
+  "x87": {
+    "vectorAngle": 1.5707963267948966,
+    "power": 6755399441055744
+  },
+  "audioModules": [
+    [
+      "apmmxbvr.dll-800fdd9946a2",
+      "_SND_fn_lGetNbVoiceWishedSxdADPCM@0",
+      16
+    ],
+    [
+      "mpgmxbvr.dll-9b3f307fe4a1",
+      "decoder state initialization",
+      1
+    ],
+    [
+      "wavmwbvr.dll-dc26d2bf9259",
+      "_SND_fn_lGetNbVoiceWishedSxd@0",
+      2147483647
+    ],
+    [
+      "wavx2bvr.dll-a1c2a14eae85",
+      "_SND_fn_bGetStereoSxd@0",
+      0
+    ],
+    [
+      "apmmxbvr.dll-642db7722f22",
+      "_SND_fn_lGetNbVoiceWishedSxdADPCM@0",
+      16
+    ],
+    [
+      "mpgmxbvr.dll-c2d7fc37294c",
+      "decoder state initialization",
+      1
+    ],
+    [
+      "wavmwbvr.dll-80a84708e5c7",
+      "_SND_fn_lGetNbVoiceWishedSxd@0",
+      2147483647
+    ],
+    [
+      "wavx2bvr.dll-c2b5679a737d",
+      "_SND_fn_bGetStereoSxd@0",
+      0
+    ]
+  ],
+  "signedMmxMixersExercised": 2
+}

@@ -1,0 +1,59 @@
+{
+  "locale": "en",
+  "recording": "evidence/original/locales/en/second-conversation.flac",
+  "recording_seconds": 110.0,
+  "analysis_rate": 11025,
+  "rows": [
+    {
+      "asset": "working-media/discs/en-fr-de/gamedata/world/Sound/English/Alaain03.MPU",
+      "sha256": "3b63597f53972ffc4df0552b76cdf5a53bc2c976e9757da3d6b99b89e4d3f9d6",
+      "duration_seconds": 12.7816,
+      "windows": [
+        {
+          "window_seconds": 4.261,
+          "estimated_onset_seconds": 0.0315,
+          "score": 0.8016
+        },
+        {
+          "window_seconds": 8.4277,
+          "estimated_onset_seconds": 0.0423,
+          "score": 0.9658
+        }
+      ]
+    },
+    {
+      "asset": "working-media/discs/en-fr-de/gamedata/world/Sound/English/Alaain04.MPU",
+      "sha256": "6096b60814f6412305bc870bc60cb9cbd91227a59e5ea33d2fbfaccc523d14d2",
+      "duration_seconds": 9.19,
+      "windows": [
+        {
+          "window_seconds": 0.0132,
+          "estimated_onset_seconds": 16.8441,
+          "score": 0.9
+        },
+        {
+          "window_seconds": 7.9097,
+          "estimated_onset_seconds": 16.8441,
+          "score": 0.9218
+        }
+      ]
+    },
+    {
+      "asset": "working-media/discs/en-fr-de/gamedata/world/Sound/English/Alaain05.MPU",
+      "sha256": "5ce5c5f192f0b28bef82d5c4450767de057a71c372204e6ef183aea5a2fea5ce",
+      "duration_seconds": 6.3811,
+      "windows": [
+        {
+          "window_seconds": 1.4118,
+          "estimated_onset_seconds": 27.5695,
+          "score": 0.949
+        },
+        {
+          "window_seconds": 5.9545,
+          "estimated_onset_seconds": 27.5695,
+          "score": 0.9346
+        }
+      ]
+    }
+  ]
+}

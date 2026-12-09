@@ -1,0 +1,25 @@
+{
+  "locale": "pt-BR",
+  "recording": "evidence/original/locales/pt-BR/dog-on-board.flac",
+  "recording_seconds": 22.0,
+  "analysis_rate": 11025,
+  "rows": [
+    {
+      "asset": "working-media/discs/pt/gamedata/world/Sound/Brazil/ALXXXX07.mpu",
+      "sha256": "949ae34e68783b0ec9c6f7f585e1f471ebc270d14f340baee9f3e2b0bf0bfe4a",
+      "duration_seconds": 13.2695,
+      "windows": [
+        {
+          "window_seconds": 3.6952,
+          "estimated_onset_seconds": 4.2146,
+          "score": 0.6982
+        },
+        {
+          "window_seconds": 12.758,
+          "estimated_onset_seconds": 4.1934,
+          "score": 0.9815
+        }
+      ]
+    }
+  ]
+}

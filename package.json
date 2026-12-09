@@ -1,0 +1,13 @@
+{
+  "name": "playmobil-alex",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "python3 tools/build.py",
+    "serve": "node tools/serve.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.58.2"
+  },
+  "version": "1.0.0"
+}

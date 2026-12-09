@@ -1,0 +1,120 @@
+[
+  {
+    "scene": "env_intro",
+    "state": 9,
+    "snaDelta": "0x10000",
+    "aiBase": "0x2cb0020",
+    "actor": "0x2f1be40",
+    "worldRule": "3c00cb024c03cb027000cb026400cb02f403cb026400cb02030000000004cb0203000000",
+    "introRule": "9c05cb02880acb02d806cb02cc06cb02ec14cb02b406cb0203000000f814cb0203010000",
+    "line": "0a00000000000201d00380010000030e0100000000000100",
+    "seconds": 0.0
+  },
+  {
+    "scene": "env_intro",
+    "state": 9,
+    "snaDelta": "0x10000",
+    "aiBase": "0x2cb0020",
+    "actor": "0x2f1be40",
+    "worldRule": "3c00cb025401cb027000cb026400cb02f403cb026400cb02030000000004cb0203010000",
+    "introRule": "9c05cb02880acb02d806cb02cc06cb02ec14cb02b406cb0203000000f814cb0203010000",
+    "line": "0a00000000000201d00380010000030e0100000000000100",
+    "seconds": 0.291
+  },
+  {
+    "scene": "env_intro",
+    "state": 9,
+    "snaDelta": "0x10000",
+    "aiBase": "0x2cb0020",
+    "actor": "0x2f1be40",
+    "worldRule": "3c00cb025401cb027000cb026400cb02f403cb026400cb02030000000004cb0203010000",
+    "introRule": "9c05cb02880acb02d806cb02cc06cb02ec14cb02b406cb0203000000f814cb0203010000",
+    "line": "0a00000000000201d00380010000030e0100000000000100",
+    "seconds": 0.391
+  },
+  {
+    "scene": "env_intro",
+    "state": 9,
+    "snaDelta": "0x10000",
+    "aiBase": "0x2cb0020",
+    "actor": "0x2f1be40",
+    "worldRule": "3c00cb025401cb027000cb026400cb02f403cb026400cb02030000000004cb0203010000",
+    "introRule": "9c05cb02880acb02d806cb02cc06cb02ec14cb02b406cb0203000000f814cb0203010000",
+    "line": "0a00000000000201d00380010000030e0100000000000100",
+    "seconds": 0.491
+  },
+  {
+    "scene": "env_intro",
+    "state": 9,
+    "snaDelta": "0x10000",
+    "aiBase": "0x2cb0020",
+    "actor": "0x2f1be40",
+    "worldRule": "3c00cb025401cb027000cb026400cb02f403cb026400cb02030000000004cb0203010000",
+    "introRule": "9c05cb02880acb02d806cb02cc06cb02ec14cb02b406cb0203000000f814cb0203010000",
+    "line": "0a00000000000201d00380010000030e0100000000000100",
+    "seconds": 0.592
+  },
+  {
+    "scene": "env_intro",
+    "state": 9,
+    "snaDelta": "0x10000",
+    "aiBase": "0x2cb0020",
+    "actor": "0x2f1be40",
+    "worldRule": "3c00cb025401cb027000cb026400cb02f403cb026400cb02030000000004cb0203010000",
+    "introRule": "9c05cb02880acb02d806cb02cc06cb02ec14cb02b406cb0203000000f814cb0203010000",
+    "line": "0a00000000000201d00380010000030e0100000000000100",
+    "seconds": 0.692
+  },
+  {
+    "scene": "env_intro",
+    "state": 9,
+    "snaDelta": "0x10000",
+    "aiBase": "0x2cb0020",
+    "actor": "0x2f1be40",
+    "worldRule": "3c00cb025401cb027000cb026400cb02f403cb026400cb02030000000004cb0203010000",
+    "introRule": "9c05cb02880acb02d806cb02cc06cb02ec14cb02b406cb0203000000f814cb0203010000",
+    "line": "0a00000000000201d00380010000030e0100000000000100",
+    "seconds": 0.792
+  },
+  {
+    "scene": "env_intro",
+    "state": 9,
+    "snaDelta": "0x10000",
+    "aiBase": "0x2cb0020",
+    "actor": "0x2f1be40",
+    "worldRule": "3c00cb029c01cb027000cb026400cb02f403cb026400cb02030000000004cb0203010000",
+    "introRule": "9c05cb02880acb02d806cb02cc06cb02ec14cb02b406cb0203000000f814cb0203010000",
+    "line": "0a00000000000201d00380010000030e0100000000000100",
+    "seconds": 0.892
+  },
+  {
+    "scene": "env_intro",
+    "state": 9,
+    "snaDelta": "0x10000",
+    "aiBase": "0x2cb0020",
+    "actor": "0x2f1be40",
+    "worldRule": "3c00cb029c01cb027000cb026400cb02f403cb026400cb02030000000004cb0203010000",
+    "introRule": "9c05cb02880acb02d806cb02cc06cb02ec14cb02b406cb0203000000f814cb0203010000",
+    "line": "0a00000000000201d00380010000030e0100000000000100",
+    "seconds": 0.992
+  },
+  {
+    "scene": "env_intro",
+    "state": 9,
+    "snaDelta": "0x10000",
+    "aiBase": "0x2cb0020",
+    "actor": "0x2f1be40",
+    "worldRule": "3c00cb029c01cb027000cb026400cb02f403cb026400cb02030000000004cb0203010000",
+    "introRule": "9c05cb02880acb02d806cb02cc06cb02ec14cb02b406cb0203000000f814cb0203010000",
+    "line": "0a00000000000201d00380010000030e0100000000000100",
+    "seconds": 1.092
+  },
+  {
+    "scene": "envir_maison_lac",
+    "state": 5,
+    "snaDelta": "0x10000",
+    "aiBase": "0x2cb0020",
+    "actor": "0x2f1be40",
+    "seconds": 1.192
+  }
+]

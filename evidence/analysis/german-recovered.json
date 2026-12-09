@@ -1,0 +1,330 @@
+[
+  {
+    "asset": "working-media/discs/en-fr-de/gamedata/world/Sound/German/ALJJTT07.mpu",
+    "bytes": 134793,
+    "sha256": "bd8e939d8926e8d88bc48683c5bf21befba32c6d80dcbac60e90c3dad570daad",
+    "declared_samples": 543840,
+    "decoder_status": 0,
+    "detail": "Consumed 1078304 bits of 134789 bytes; declared 543840 samples",
+    "pcm_f32le_sha256": "ac7672e65148cb178ea0274fbb1115280e29eeeeaa633a2b9d25a515f89df972",
+    "decoded_samples": 543360,
+    "memory_banks_with_literal_filename": [],
+    "playback_rate": 44100,
+    "monitor_samples": 564480,
+    "quarter_window_correlations": [
+      0.99887,
+      0.99672,
+      0.9972,
+      0.99888
+    ],
+    "playback_pass": true
+  },
+  {
+    "asset": "working-media/discs/en-fr-de/gamedata/world/Sound/German/ALJJTT08.mpu",
+    "bytes": 187986,
+    "sha256": "693b20970754487f88a95053796f1ff405ce0b18d07a99342ef8d25eec48d1b6",
+    "declared_samples": 780376,
+    "decoder_status": 0,
+    "detail": "Consumed 1503850 bits of 187982 bytes; declared 780376 samples",
+    "pcm_f32le_sha256": "3e0ed8d7670aaf2d0c0e62782bccf348655c9b5022c95584872d63e9091bc8aa",
+    "decoded_samples": 779896,
+    "memory_banks_with_literal_filename": [],
+    "playback_rate": 44100,
+    "monitor_samples": 800856,
+    "quarter_window_correlations": [
+      0.99717,
+      0.99507,
+      0.99557,
+      0.99728
+    ],
+    "playback_pass": true
+  },
+  {
+    "asset": "working-media/discs/en-fr-de/gamedata/world/Sound/German/ALJJTT09.mpu",
+    "bytes": 235273,
+    "sha256": "58a8ab1763c4a7a2b15feed6b019a0237861118390cdf7cff2025cf4a3183492",
+    "declared_samples": 952144,
+    "decoder_status": 0,
+    "detail": "Consumed 1882146 bits of 235269 bytes; declared 952144 samples",
+    "pcm_f32le_sha256": "2a42ca274917dd907b7e319a2042d2b25dfd832f2636faa82757f473d9d07380",
+    "decoded_samples": 951664,
+    "memory_banks_with_literal_filename": [
+      "Bnk_31.bnm"
+    ],
+    "playback_rate": 44100,
+    "monitor_samples": 971964,
+    "quarter_window_correlations": [
+      0.99741,
+      0.99614,
+      0.99702,
+      0.99843
+    ],
+    "playback_pass": true
+  },
+  {
+    "asset": "working-media/discs/en-fr-de/gamedata/world/Sound/German/ALJJTT11.mpu",
+    "bytes": 88030,
+    "sha256": "f1cc5e1760f4d6b5ddfc22bdfe8f1b5c6e4e8fd672a47a902df247528bcfdf6c",
+    "declared_samples": 347296,
+    "decoder_status": 0,
+    "detail": "Consumed 704204 bits of 88026 bytes; declared 347296 samples",
+    "pcm_f32le_sha256": "9bbc2f92e44fe28cb77bf45f6ddf8b1a4ffe9f518106be76a66ac81d45f92c9b",
+    "decoded_samples": 346816,
+    "memory_banks_with_literal_filename": [
+      "Bnk_31.bnm"
+    ],
+    "playback_rate": 44100,
+    "monitor_samples": 366912,
+    "quarter_window_correlations": [
+      0.99823,
+      0.99596,
+      0.99897,
+      0.99905
+    ],
+    "playback_pass": true
+  },
+  {
+    "asset": "working-media/discs/en-fr-de/gamedata/world/Sound/German/ALJJTT15.mpu",
+    "bytes": 58546,
+    "sha256": "f34e86dd24a8fe9991de63834e93de771c2069eec715f4840582476a092377a5",
+    "declared_samples": 227960,
+    "decoder_status": 0,
+    "detail": "Consumed 468330 bits of 58542 bytes; declared 227960 samples",
+    "pcm_f32le_sha256": "c3537905f5c3a70abd58d7f81f95fc116b74c4c0e766680c3adce75fea5f5c9c",
+    "decoded_samples": 227480,
+    "memory_banks_with_literal_filename": [
+      "Bnk_53.bnm"
+    ],
+    "playback_rate": 44100,
+    "monitor_samples": 248724,
+    "quarter_window_correlations": [
+      0.99729,
+      0.99801,
+      0.99885,
+      0.99886
+    ],
+    "playback_pass": true
+  },
+  {
+    "asset": "working-media/discs/en-fr-de/gamedata/world/Sound/German/ALJJTT16.mpu",
+    "bytes": 43522,
+    "sha256": "839fc29e66edd6206d9bfa84e83af947ecbe1fee449f53b4210c7b135106313c",
+    "declared_samples": 172688,
+    "decoder_status": 0,
+    "detail": "Consumed 348142 bits of 43518 bytes; declared 172688 samples",
+    "pcm_f32le_sha256": "e8d231a5fc85fd6f3785648f1a6c0ccc1da6f6efdd789125292eee244497ba3d",
+    "decoded_samples": 172208,
+    "memory_banks_with_literal_filename": [],
+    "playback_rate": 44100,
+    "monitor_samples": 192276,
+    "quarter_window_correlations": [
+      0.99857,
+      0.99538,
+      0.99684,
+      0.9988
+    ],
+    "playback_pass": true
+  },
+  {
+    "asset": "working-media/discs/en-fr-de/gamedata/world/Sound/German/ALJJTT17.mpu",
+    "bytes": 49311,
+    "sha256": "c4f850c6d7d8ab4420f436eee62295e261e7da221134d57b5c9689ce89865338",
+    "declared_samples": 192520,
+    "decoder_status": 0,
+    "detail": "Consumed 394454 bits of 49307 bytes; declared 192520 samples",
+    "pcm_f32le_sha256": "f50fc895454f681905f7f75868cc3b78a131f4ad1dee083a875f66d76dfce4c5",
+    "decoded_samples": 192040,
+    "memory_banks_with_literal_filename": [
+      "Bnk_52.bnm"
+    ],
+    "playback_rate": 44100,
+    "monitor_samples": 211680,
+    "quarter_window_correlations": [
+      0.99791,
+      0.99641,
+      0.99741,
+      0.99859
+    ],
+    "playback_pass": true
+  },
+  {
+    "asset": "working-media/discs/en-fr-de/gamedata/world/Sound/German/ALKKKK02.mpu",
+    "bytes": 71961,
+    "sha256": "e6abc2751551bfb4c38b81ec1d0e4ffb35ece8466ff8c553252569c679ee765c",
+    "declared_samples": 286160,
+    "decoder_status": 0,
+    "detail": "Consumed 575650 bits of 71957 bytes; declared 286160 samples",
+    "pcm_f32le_sha256": "70fc9722ccd082a22968f243e9807abd8586938138c5178d3a55eac8fe0a596b",
+    "decoded_samples": 285680,
+    "memory_banks_with_literal_filename": [],
+    "playback_rate": 44100,
+    "monitor_samples": 305172,
+    "quarter_window_correlations": [
+      0.99986,
+      0.99983,
+      0.99675,
+      0.99808
+    ],
+    "playback_pass": true
+  },
+  {
+    "asset": "working-media/discs/en-fr-de/gamedata/world/Sound/German/ALKKKK03.mpu",
+    "bytes": 94252,
+    "sha256": "00fa747fae053471caed204206bc70a8f9c6788e34649927cd0c736ddd659501",
+    "declared_samples": 356056,
+    "decoder_status": 0,
+    "detail": "Consumed 753980 bits of 94248 bytes; declared 356056 samples",
+    "pcm_f32le_sha256": "3fd82d31f156fae9efcee9d0607d4b354e2dbe2a18cd533e0db26e3f450e8ba3",
+    "decoded_samples": 355576,
+    "memory_banks_with_literal_filename": [],
+    "playback_rate": 44100,
+    "monitor_samples": 375732,
+    "quarter_window_correlations": [
+      0.99678,
+      0.99927,
+      0.99541,
+      0.99893
+    ],
+    "playback_pass": true
+  },
+  {
+    "asset": "working-media/discs/en-fr-de/gamedata/world/Sound/German/ALKKKK15.mpu",
+    "bytes": 80020,
+    "sha256": "e9d6cf59115470763def7bdd0aca1956b821dc2a1692b7a2ca16b03c6921f6bd",
+    "declared_samples": 314752,
+    "decoder_status": 0,
+    "detail": "Consumed 640120 bits of 80016 bytes; declared 314752 samples",
+    "pcm_f32le_sha256": "fba4788c2294b57688f250b3a0b9f481795c1fded08f50efd2719ef601a0c03e",
+    "decoded_samples": 314272,
+    "memory_banks_with_literal_filename": [],
+    "playback_rate": 44100,
+    "monitor_samples": 335160,
+    "quarter_window_correlations": [
+      0.99712,
+      0.99814,
+      0.99886,
+      0.99777
+    ],
+    "playback_pass": true
+  },
+  {
+    "asset": "working-media/discs/en-fr-de/gamedata/world/Sound/German/ALKKKK16.mpu",
+    "bytes": 94419,
+    "sha256": "9a85955844185184d7a70d479f0fda8d3b5397d4dfba007f8a1c56924053d30b",
+    "declared_samples": 370704,
+    "decoder_status": 0,
+    "detail": "Consumed 755316 bits of 94415 bytes; declared 370704 samples",
+    "pcm_f32le_sha256": "73351bf8985ea34e1c92686992c4fa831f7d478134016fb2249375b3b30056af",
+    "decoded_samples": 370224,
+    "memory_banks_with_literal_filename": [],
+    "playback_rate": 44100,
+    "monitor_samples": 389844,
+    "quarter_window_correlations": [
+      0.9985,
+      0.9747,
+      0.99894,
+      0.99636
+    ],
+    "playback_pass": true
+  },
+  {
+    "asset": "working-media/discs/en-fr-de/gamedata/world/Sound/German/ALKKKK17.mpu",
+    "bytes": 18028,
+    "sha256": "7d36222bfd5cd69e32a3c3b0a7106f8e2c74e6a4bffaa9b72e19683c497652db",
+    "declared_samples": 67600,
+    "decoder_status": 0,
+    "detail": "Consumed 144188 bits of 18024 bytes; declared 67600 samples",
+    "pcm_f32le_sha256": "971ed0aa4c2db7619675c67bab4450005bb4ff256734c2679c69162569b70f0d",
+    "decoded_samples": 67120,
+    "memory_banks_with_literal_filename": [],
+    "playback_rate": 44100,
+    "monitor_samples": 88200,
+    "quarter_window_correlations": [
+      0.99991,
+      0.99696,
+      0.99895,
+      0.99945
+    ],
+    "playback_pass": true
+  },
+  {
+    "asset": "working-media/discs/en-fr-de/gamedata/world/Sound/German/ALKKKK18.mpu",
+    "bytes": 69708,
+    "sha256": "7770342db891ce2e703f316a04760987199ac5c3a78facc08e342511b7d5544d",
+    "declared_samples": 269472,
+    "decoder_status": 0,
+    "detail": "Consumed 557624 bits of 69704 bytes; declared 269472 samples",
+    "pcm_f32le_sha256": "69266071ac040dfcc0cf1238f483aea6facf11d3163a421ff75c8f978122f00e",
+    "decoded_samples": 268992,
+    "memory_banks_with_literal_filename": [],
+    "playback_rate": 44100,
+    "monitor_samples": 289296,
+    "quarter_window_correlations": [
+      0.99917,
+      0.99921,
+      0.99901,
+      0.99905
+    ],
+    "playback_pass": true
+  },
+  {
+    "asset": "working-media/discs/en-fr-de/gamedata/world/Sound/German/ALKKKK19.mpu",
+    "bytes": 122270,
+    "sha256": "ee1d50241eab78651e158064e6fc4b6684c747c62f1622eced89b95c47124770",
+    "declared_samples": 465714,
+    "decoder_status": 0,
+    "detail": "Consumed 978126 bits of 122266 bytes; declared 465714 samples",
+    "pcm_f32le_sha256": "4ef7f937b11e8316eb210b048a09560834f340601155cdf17dc82988027383f3",
+    "decoded_samples": 465234,
+    "memory_banks_with_literal_filename": [],
+    "playback_rate": 44100,
+    "monitor_samples": 485100,
+    "quarter_window_correlations": [
+      0.99824,
+      0.998,
+      0.99509,
+      0.99577
+    ],
+    "playback_pass": true
+  },
+  {
+    "asset": "working-media/discs/en-fr-de/gamedata/world/Sound/German/ALKKKK21.mpu",
+    "bytes": 100946,
+    "sha256": "c8ce1e47831d2b821e95c1eb55e0df6c69fa904ad9db06616beb8a7847065eeb",
+    "declared_samples": 401376,
+    "decoder_status": 0,
+    "detail": "Consumed 807534 bits of 100942 bytes; declared 401376 samples",
+    "pcm_f32le_sha256": "ada4d2d7ac35e17239c3f2383a83d1377a6e9e48a76d11caadfcb11a0ec9a447",
+    "decoded_samples": 400896,
+    "memory_banks_with_literal_filename": [],
+    "playback_rate": 44100,
+    "monitor_samples": 421596,
+    "quarter_window_correlations": [
+      0.99928,
+      0.99759,
+      0.99903,
+      0.99951
+    ],
+    "playback_pass": true
+  },
+  {
+    "asset": "working-media/discs/en-fr-de/gamedata/world/Sound/German/ALKKKK25.mpu",
+    "bytes": 148475,
+    "sha256": "d8f7c9db2fc5c134308c9dc2c0bc8c81345ad864c78f2a4dcbdabd25376f2be6",
+    "declared_samples": 581305,
+    "decoder_status": 0,
+    "detail": "Consumed 1187766 bits of 148471 bytes; declared 581305 samples",
+    "pcm_f32le_sha256": "6289d00d215119defd8bf1381f350b5e46cb3e6582e03e388c891bc698fa72a5",
+    "decoded_samples": 580825,
+    "memory_banks_with_literal_filename": [],
+    "playback_rate": 44100,
+    "monitor_samples": 601524,
+    "quarter_window_correlations": [
+      0.99491,
+      0.99692,
+      0.99665,
+      0.99547
+    ],
+    "playback_pass": true
+  }
+]

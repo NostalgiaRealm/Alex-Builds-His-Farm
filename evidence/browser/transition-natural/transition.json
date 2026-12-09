@@ -1,0 +1,43 @@
+{
+  "scene": "envir_maison_lac",
+  "motor": 9,
+  "actorPosition": [
+    55.83901596069336,
+    15.189920425415039,
+    -7.214231014251709
+  ],
+  "worldController": "5624",
+  "worldActor": "1da44",
+  "escapeGate": 0,
+  "saveGate": 0,
+  "heldKeys": [],
+  "saveFiles": [
+    [
+      "General.sav",
+      8
+    ],
+    [
+      "General000.sav",
+      39
+    ],
+    [
+      "Level000.sav",
+      3856
+    ],
+    [
+      "alex#1.UBI",
+      10214
+    ],
+    [
+      "env_intro.sav",
+      73
+    ]
+  ],
+  "runningModules": {
+    "apmmxbvr.dll": "apmmxbvr.dll-800fdd9946a2",
+    "mpgmxbvr.dll": "mpgmxbvr.dll-9b3f307fe4a1",
+    "wavmwbvr.dll": "wavmwbvr.dll-dc26d2bf9259",
+    "wavx2bvr.dll": "wavx2bvr.dll-a1c2a14eae85"
+  },
+  "selected": "fr"
+}

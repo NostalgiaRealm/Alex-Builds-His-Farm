@@ -1,0 +1,90 @@
+[
+  {
+    "action": "arrive",
+    "time": 16539.099999997765,
+    "frame": {
+      "kind": "trace",
+      "scene": "envir_maison_lac",
+      "state": 9,
+      "actor": 64363032,
+      "position": [
+        55.718170166015625,
+        15.118829727172852,
+        -7.1742963790893555
+      ],
+      "frames": 699,
+      "lastFile": "C:\\UbiSoft\\Alex\\GameData\\World\\Sound\\Bnk_17.bnm",
+      "native": {
+        "4203312": 1,
+        "4846080": 542
+      }
+    },
+    "pcm": 264220
+  },
+  {
+    "action": "forward",
+    "time": 133922.29999999702,
+    "frame": {
+      "kind": "trace",
+      "scene": "envir_maison_lac",
+      "state": 9,
+      "actor": 64363032,
+      "position": [
+        42.07978439331055,
+        4.080748081207275,
+        -1.7782821655273438
+      ],
+      "frames": 6429,
+      "lastFile": "C:\\UbiSoft\\Alex\\GameData\\World\\Sound\\English\\Alxxxx06.MPU",
+      "native": {
+        "4203312": 1,
+        "4846080": 6272
+      }
+    },
+    "pcm": 2852520
+  },
+  {
+    "action": "before Oscar selection",
+    "time": 141125.19999999925,
+    "frame": {
+      "kind": "trace",
+      "scene": "envir_maison_lac",
+      "state": 9,
+      "actor": 64363032,
+      "position": [
+        42.07978439331055,
+        4.080748081207275,
+        -1.7782821655273438
+      ],
+      "frames": 6789,
+      "lastFile": "C:\\UbiSoft\\Alex\\GameData\\World\\Sound\\English\\Alxxxx06.MPU",
+      "native": {
+        "4203312": 1,
+        "4846080": 6632
+      }
+    },
+    "pcm": 3011360
+  },
+  {
+    "action": "after Oscar selection",
+    "time": 145951.09999999776,
+    "frame": {
+      "kind": "trace",
+      "scene": "envir_maison_lac",
+      "state": 9,
+      "actor": 64363032,
+      "position": [
+        42.07978439331055,
+        4.080748081207275,
+        -1.7782821655273438
+      ],
+      "frames": 7029,
+      "lastFile": "C:\\UbiSoft\\Alex\\GameData\\World\\Sound\\Bnk_17.bnm",
+      "native": {
+        "4203312": 1,
+        "4846080": 6872
+      }
+    },
+    "pcm": 3117620
+  }
+]

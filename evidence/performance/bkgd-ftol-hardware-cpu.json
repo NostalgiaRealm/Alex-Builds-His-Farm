@@ -1,0 +1,554 @@
+{
+  "browser": "158.0.8127.107",
+  "renderer": "ANGLE (AMD, AMD Radeon RX 6700 XT (radeonsi navi22 ACO), OpenGL ES 3.2)",
+  "scene": "bkgd",
+  "frames": 293,
+  "elapsed": 6001.60000000149,
+  "fps": 48.8203145827658,
+  "p50": 20.5,
+  "p95": 21.300000000745058,
+  "nominalThrottle": 1,
+  "throttle": "CDP worker and page",
+  "graphics": {
+    "width": 1600,
+    "height": 720,
+    "modeWidth": 640,
+    "worldProjectionScale": 1,
+    "modeHeight": 480,
+    "samples": 0,
+    "supportedSamples": [
+      0,
+      2,
+      4,
+      8
+    ],
+    "draws": 0,
+    "vertices": 0,
+    "frames": 0
+  },
+  "errors": [],
+  "hostTotals": [
+    [
+      "IDirect3DDevice3::DrawPrimitive",
+      [
+        27395,
+        318.30000008270144
+      ]
+    ],
+    [
+      "WINMM.DLL!waveOutWrite",
+      [
+        827,
+        21.900000013411045
+      ]
+    ],
+    [
+      "IDirect3DDevice3::SetTexture",
+      [
+        20544,
+        13.600000005215406
+      ]
+    ],
+    [
+      "KERNEL32.DLL!WaitForMultipleObjects",
+      [
+        401,
+        11.30000002682209
+      ]
+    ],
+    [
+      "MSVCRT.DLL!_CIacos",
+      [
+        17993,
+        10.400000009685755
+      ]
+    ],
+    [
+      "MSVCRT.DLL!sqrt",
+      [
+        9200,
+        9.700000029057264
+      ]
+    ],
+    [
+      "IDirectDrawSurface4::Flip",
+      [
+        400,
+        8.900000009685755
+      ]
+    ],
+    [
+      "IDirect3DTexture2::Load",
+      [
+        800,
+        8.899999979883432
+      ]
+    ],
+    [
+      "IDirectDrawSurface4::Blt",
+      [
+        800,
+        8.600000001490116
+      ]
+    ],
+    [
+      "KERNEL32.DLL!ReadFile",
+      [
+        50,
+        7.199999999254942
+      ]
+    ],
+    [
+      "IDirectDrawSurface4::Lock",
+      [
+        800,
+        4.899999991059303
+      ]
+    ],
+    [
+      "KERNEL32.DLL!Sleep",
+      [
+        400,
+        4.899999983608723
+      ]
+    ],
+    [
+      "KERNEL32.DLL!WaitForSingleObject",
+      [
+        2471,
+        4.399999987334013
+      ]
+    ],
+    [
+      "USER32.DLL!GetMessageA",
+      [
+        827,
+        4.000000014901161
+      ]
+    ],
+    [
+      "IDirect3DDevice3::BeginScene",
+      [
+        800,
+        3.6999999694526196
+      ]
+    ],
+    [
+      "IDirect3DViewport3::Clear",
+      [
+        400,
+        3.399999998509884
+      ]
+    ],
+    [
+      "MSVCRT.DLL!cos",
+      [
+        3200,
+        3.1000000052154064
+      ]
+    ],
+    [
+      "MSVCRT.DLL!sin",
+      [
+        3200,
+        3.099999997764826
+      ]
+    ],
+    [
+      "IDirect3DDevice3::SetRenderState",
+      [
+        6404,
+        2.900000002235174
+      ]
+    ],
+    [
+      "KERNEL32.DLL!LeaveCriticalSection",
+      [
+        3842,
+        2.499999985098839
+      ]
+    ],
+    [
+      "KERNEL32.DLL!EnterCriticalSection",
+      [
+        3842,
+        2.399999998509884
+      ]
+    ],
+    [
+      "IDirectInputDeviceA::GetDeviceState",
+      [
+        401,
+        2.3000000081956387
+      ]
+    ],
+    [
+      "IDirect3DDevice3::SetTextureStageState",
+      [
+        6000,
+        2.1000000089406967
+      ]
+    ],
+    [
+      "KERNEL32.DLL!ReleaseMutex",
+      [
+        1270,
+        2
+      ]
+    ],
+    [
+      "MSVCRT.DLL!acos",
+      [
+        2000,
+        1.8999999836087227
+      ]
+    ],
+    [
+      "restoreRegisters",
+      [
+        1628,
+        1.8000000044703484
+      ]
+    ],
+    [
+      "MSVCRT.DLL!floor",
+      [
+        1444,
+        1.7000000067055225
+      ]
+    ],
+    [
+      "KERNEL32.DLL!QueryPerformanceCounter",
+      [
+        1654,
+        1.6999999955296516
+      ]
+    ],
+    [
+      "IDirectDrawSurface4::GetDC",
+      [
+        400,
+        1.5999999940395355
+      ]
+    ],
+    [
+      "KERNEL32.DLL!ReleaseSemaphore",
+      [
+        801,
+        1.4999999962747097
+      ]
+    ],
+    [
+      "IDirectDrawSurface4::Unlock",
+      [
+        800,
+        1.4999999925494194
+      ]
+    ],
+    [
+      "MSVCRT.DLL!memcpy",
+      [
+        400,
+        1.3999999910593033
+      ]
+    ],
+    [
+      "IDirect3DDevice3::SetCurrentViewport",
+      [
+        800,
+        1.1000000052154064
+      ]
+    ],
+    [
+      "saveRegisters",
+      [
+        1628,
+        1.0999999977648258
+      ]
+    ],
+    [
+      "MSVCRT.DLL!strncpy",
+      [
+        623,
+        1.0000000074505806
+      ]
+    ],
+    [
+      "KERNEL32.DLL!GetCurrentThreadId",
+      [
+        1702,
+        0.8000000044703484
+      ]
+    ],
+    [
+      "MSVCRT.DLL!_stricmp",
+      [
+        400,
+        0.8000000044703484
+      ]
+    ],
+    [
+      "WINMM.DLL!timeGetTime",
+      [
+        813,
+        0.6000000052154064
+      ]
+    ],
+    [
+      "IDirectDrawSurface4::ReleaseDC",
+      [
+        400,
+        0.5999999865889549
+      ]
+    ],
+    [
+      "IDirectDrawSurface4::PageLock",
+      [
+        800,
+        0.5000000037252903
+      ]
+    ]
+  ],
+  "top": [
+    {
+      "function": "(idle)",
+      "url": "",
+      "msec": 4034.702,
+      "share": 66.87007055769283
+    },
+    {
+      "function": "pixelsRGBA",
+      "url": "http://127.0.0.1:4197/playmobil_alex/src/render/d3d.js",
+      "msec": 138.958,
+      "share": 2.3030526825911504
+    },
+    {
+      "function": "(program)",
+      "url": "",
+      "msec": 122.119,
+      "share": 2.0239676056459412
+    },
+    {
+      "function": "ALEX_FUN_004875f0_004875f0",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 54.422,
+      "share": 0.9019756551762086
+    },
+    {
+      "function": "ALEX_FUN_004dbbf0_004dbbf0",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 39.72,
+      "share": 0.6583086439968947
+    },
+    {
+      "function": "apmmxbvr.dll-800fdd9946a2_FUN_10005900_00875900",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 35.164,
+      "share": 0.5827987199775128
+    },
+    {
+      "function": "ALEX_FUN_004db910_004db910",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 25.855,
+      "share": 0.4285138466903251
+    },
+    {
+      "function": "rt_fp_inc",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 25.609,
+      "share": 0.4244367085628519
+    },
+    {
+      "function": "ALEX_FUN_004875f0_004875f0",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 25.272,
+      "share": 0.4188513608028581
+    },
+    {
+      "function": "now",
+      "url": "",
+      "msec": 23.903,
+      "share": 0.3961619213861474
+    },
+    {
+      "function": "mpgmxbvr.dll-9b3f307fe4a1_FUN_100031f4_009631f4",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 23.068,
+      "share": 0.3823228549778542
+    },
+    {
+      "function": "bufferData",
+      "url": "",
+      "msec": 20.194,
+      "share": 0.33468994856176465
+    },
+    {
+      "function": "ALEX_POS_fn_vMulMatrixMatrix_004b0bc0",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 20.108,
+      "share": 0.3332646075903716
+    },
+    {
+      "function": "ALEX_POS_fn_vMulMatrixVector_004af470",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 18.216,
+      "share": 0.30190710621972394
+    },
+    {
+      "function": "rt_fp_dec",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 16.902,
+      "share": 0.2801292220754158
+    },
+    {
+      "function": "rt_fp_inc",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 16.333,
+      "share": 0.2706987684391058
+    },
+    {
+      "function": "rt_fp_dec",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 14.881,
+      "share": 0.24663370924767852
+    },
+    {
+      "function": "ALEX_FUN_004dbf80_004dbf80",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 13.102,
+      "share": 0.21714903961851245
+    },
+    {
+      "function": "ALEX_FUN_00582562_00582562",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 11.668,
+      "share": 0.1933823076071442
+    },
+    {
+      "function": "rt_fp_dec",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 11.645,
+      "share": 0.1930011117659577
+    },
+    {
+      "function": "mpgmxbvr.dll-9b3f307fe4a1_FUN_100016ca_009616ca",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 11.629,
+      "share": 0.19273593205034967
+    },
+    {
+      "function": "ALEX_FUN_0048ac00_0048ac00",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 11.607,
+      "share": 0.19237130994138865
+    },
+    {
+      "function": "rt_fp_inc",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 10.916,
+      "share": 0.18091886097356755
+    },
+    {
+      "function": "ALEX_FUN_004dbbf0_004dbbf0",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 10.916,
+      "share": 0.18091886097356755
+    },
+    {
+      "function": "ALEX_POS_fn_vMulMatrixMatrix_004b0bc0",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 10.59,
+      "share": 0.17551582426805426
+    },
+    {
+      "function": "mpgmxbvr.dll-9b3f307fe4a1_FUN_100017de_009617de",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 10.586,
+      "share": 0.17544952933915225
+    },
+    {
+      "function": "ALEX_FUN_004875f0_004875f0",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 10.584,
+      "share": 0.17541638187470127
+    },
+    {
+      "function": "ALEX_FUN_004875f0_004875f0",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 10.572,
+      "share": 0.17521749708799525
+    },
+    {
+      "function": "rt_fp_dec",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 9.724,
+      "share": 0.1611629721607705
+    },
+    {
+      "function": "ALEX_FUN_0048ac00_0048ac00",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 9.539,
+      "share": 0.15809683169905284
+    },
+    {
+      "function": "ALEX_POS_fn_vMulMatrixMatrix_004b0bc0",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 9.532,
+      "share": 0.15798081557347435
+    },
+    {
+      "function": "ALEX_POS_fn_vGetScaleMatrix_004b0230",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 9.515,
+      "share": 0.15769906212564083
+    },
+    {
+      "function": "ALEX_FUN_00488990_00488990",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 9.461,
+      "share": 0.15680408058546377
+    },
+    {
+      "function": "postMessage",
+      "url": "",
+      "msec": 8.989,
+      "share": 0.14898127897502736
+    },
+    {
+      "function": "rt_fp_push",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 8.926,
+      "share": 0.1479371338448208
+    },
+    {
+      "function": "ALEX_POS_fn_vMulMatrixVector_004af470",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 8.609,
+      "share": 0.14268326072933704
+    },
+    {
+      "function": "rt_fp_dec",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 8.47,
+      "share": 0.1403795119499924
+    },
+    {
+      "function": "rt_fp_push",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 8.463,
+      "share": 0.14026349582441391
+    },
+    {
+      "function": "ALEX_FUN_004889e0_004889e0",
+      "url": "http://127.0.0.1:4197/playmobil_alex/game/alex.wasm",
+      "msec": 8.461,
+      "share": 0.1402303483599629
+    },
+    {
+      "function": "(garbage collector)",
+      "url": "",
+      "msec": 8.461,
+      "share": 0.1402303483599629
+    }
+  ]
+}

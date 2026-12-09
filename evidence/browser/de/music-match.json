@@ -1,0 +1,117 @@
+{
+  "recording": "evidence/browser/de/dog-on-board.webm",
+  "sample_rate": 6000,
+  "capture_seconds": 22.259833333333333,
+  "banks": "17",
+  "tested": 13,
+  "strongest": [
+    {
+      "bank": "Bnk_17.bnm",
+      "stream": 3,
+      "original_name": "bnm/0002/01-000f0002/Bnk_17.bnm",
+      "correlation": 0.8067,
+      "aligned_windows": 7,
+      "offset_seconds": 9.1762,
+      "peak_at_seconds": 21.1762
+    },
+    {
+      "bank": "Bnk_17.bnm",
+      "stream": 2,
+      "original_name": "bnm/0001/01-000f0006/Bnk_17.bnm",
+      "correlation": 0.7413,
+      "aligned_windows": 4,
+      "offset_seconds": -9.2852,
+      "peak_at_seconds": 7.7148
+    },
+    {
+      "bank": "Bnk_17.bnm",
+      "stream": 7,
+      "original_name": "bnm/0006/01-000f0007/Bnk_17.bnm",
+      "correlation": 0.7304,
+      "aligned_windows": 4,
+      "offset_seconds": -9.2838,
+      "peak_at_seconds": 7.7162
+    },
+    {
+      "bank": "Bnk_17.bnm",
+      "stream": 8,
+      "original_name": "bnm/0007/01-000f0008/Bnk_17.bnm",
+      "correlation": 0.7189,
+      "aligned_windows": 2,
+      "offset_seconds": 9.1688,
+      "peak_at_seconds": 18.1688
+    },
+    {
+      "bank": "Bnk_17.bnm",
+      "stream": 14,
+      "original_name": "bnm/0013/01-0036006d/Icones1.apm",
+      "correlation": 0.6611,
+      "aligned_windows": 1,
+      "offset_seconds": 4.2225,
+      "peak_at_seconds": 4.3415
+    },
+    {
+      "bank": "Bnk_17.bnm",
+      "stream": 6,
+      "original_name": "bnm/0005/01-000f0005/Bnk_17.bnm",
+      "correlation": 0.5357,
+      "aligned_windows": 1,
+      "offset_seconds": 9.3203,
+      "peak_at_seconds": 20.3203
+    },
+    {
+      "bank": "Bnk_17.bnm",
+      "stream": 13,
+      "original_name": "bnm/0012/01-0036007c/TicTac2.apm",
+      "correlation": 0.5163,
+      "aligned_windows": 1,
+      "offset_seconds": -0.0005,
+      "peak_at_seconds": 0.1192
+    },
+    {
+      "bank": "Bnk_17.bnm",
+      "stream": 5,
+      "original_name": "bnm/0004/01-000f0003/Bnk_17.bnm",
+      "correlation": 0.4863,
+      "aligned_windows": 1,
+      "offset_seconds": 19.2847,
+      "peak_at_seconds": 19.2847
+    },
+    {
+      "bank": "Bnk_17.bnm",
+      "stream": 4,
+      "original_name": "bnm/0003/01-000f0004/Bnk_17.bnm",
+      "correlation": 0.4355,
+      "aligned_windows": 1,
+      "offset_seconds": 0.5932,
+      "peak_at_seconds": 7.5932
+    },
+    {
+      "bank": "Bnk_17.bnm",
+      "stream": 10,
+      "original_name": "bnm/0009/01-000f000a/Bnk_17.bnm",
+      "correlation": 0.4012,
+      "aligned_windows": 1,
+      "offset_seconds": 8.5905,
+      "peak_at_seconds": 17.5905
+    },
+    {
+      "bank": "Bnk_17.bnm",
+      "stream": 11,
+      "original_name": "bnm/0010/01-000f000b/Bnk_17.bnm",
+      "correlation": 0.3934,
+      "aligned_windows": 1,
+      "offset_seconds": 1.6485,
+      "peak_at_seconds": 17.6485
+    },
+    {
+      "bank": "Bnk_17.bnm",
+      "stream": 9,
+      "original_name": "bnm/0008/01-000f0009/Bnk_17.bnm",
+      "correlation": 0.3825,
+      "aligned_windows": 1,
+      "offset_seconds": 6.8447,
+      "peak_at_seconds": 16.8447
+    }
+  ]
+}

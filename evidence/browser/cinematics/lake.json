@@ -1,0 +1,2414 @@
+{
+  "mode": "lake",
+  "browser": "158.0.8127.107",
+  "fixture": null,
+  "samples": [
+    {
+      "wallMs": 8477,
+      "frame": 182,
+      "scene": "env_intro",
+      "motor": 9,
+      "speed": 1
+    },
+    {
+      "wallMs": 10928,
+      "frame": 238,
+      "scene": "env_intro",
+      "motor": 9,
+      "speed": 1
+    },
+    {
+      "wallMs": 11052,
+      "frame": 241,
+      "scene": "env_intro",
+      "motor": 9,
+      "speed": 1
+    },
+    {
+      "wallMs": 11180,
+      "frame": 244,
+      "scene": "env_intro",
+      "motor": 9,
+      "speed": 1
+    },
+    {
+      "wallMs": 11310,
+      "frame": 247,
+      "scene": "env_intro",
+      "motor": 9,
+      "speed": 1
+    },
+    {
+      "wallMs": 11433,
+      "frame": 250,
+      "scene": "env_intro",
+      "motor": 9,
+      "speed": 1
+    },
+    {
+      "wallMs": 11558,
+      "frame": 253,
+      "scene": "env_intro",
+      "motor": 9,
+      "speed": 1
+    },
+    {
+      "wallMs": 12608,
+      "frame": 257,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 1,
+      "behavior": 21980,
+      "resumePC": 49564
+    },
+    {
+      "wallMs": 15142,
+      "frame": 333,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22052,
+      "resumePC": 78332
+    },
+    {
+      "wallMs": 15143,
+      "frame": 333,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22052,
+      "resumePC": 78332
+    },
+    {
+      "wallMs": 15273,
+      "frame": 341,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22052,
+      "resumePC": 78332
+    },
+    {
+      "wallMs": 15405,
+      "frame": 351,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22052,
+      "resumePC": 78332
+    },
+    {
+      "wallMs": 15533,
+      "frame": 362,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22052,
+      "resumePC": 78332
+    },
+    {
+      "wallMs": 15663,
+      "frame": 371,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22052,
+      "resumePC": 78332
+    },
+    {
+      "wallMs": 15793,
+      "frame": 381,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22052,
+      "resumePC": 78332
+    },
+    {
+      "wallMs": 15923,
+      "frame": 390,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22052,
+      "resumePC": 78332
+    },
+    {
+      "wallMs": 16048,
+      "frame": 399,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22052,
+      "resumePC": 78332
+    },
+    {
+      "wallMs": 16188,
+      "frame": 411,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22052,
+      "resumePC": 78332
+    },
+    {
+      "wallMs": 16321,
+      "frame": 421,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22052,
+      "resumePC": 78332
+    },
+    {
+      "wallMs": 16450,
+      "frame": 430,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22052,
+      "resumePC": 78332
+    },
+    {
+      "wallMs": 16574,
+      "frame": 440,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22052,
+      "resumePC": 78332
+    },
+    {
+      "wallMs": 16707,
+      "frame": 449,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22052,
+      "resumePC": 78332
+    },
+    {
+      "wallMs": 16845,
+      "frame": 459,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22052,
+      "resumePC": 78332
+    },
+    {
+      "wallMs": 16970,
+      "frame": 468,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22052,
+      "resumePC": 78332
+    },
+    {
+      "wallMs": 17098,
+      "frame": 478,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22052,
+      "resumePC": 78676
+    },
+    {
+      "wallMs": 17225,
+      "frame": 491,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22052,
+      "resumePC": 78676
+    },
+    {
+      "wallMs": 17351,
+      "frame": 504,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22052,
+      "resumePC": 78676
+    },
+    {
+      "wallMs": 17474,
+      "frame": 516,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22052,
+      "resumePC": 78676
+    },
+    {
+      "wallMs": 17600,
+      "frame": 528,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22052,
+      "resumePC": 78676
+    },
+    {
+      "wallMs": 17723,
+      "frame": 541,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22052,
+      "resumePC": 78676
+    },
+    {
+      "wallMs": 17846,
+      "frame": 553,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22052,
+      "resumePC": 78676
+    },
+    {
+      "wallMs": 17968,
+      "frame": 566,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22052,
+      "resumePC": 78676
+    },
+    {
+      "wallMs": 18091,
+      "frame": 579,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22052,
+      "resumePC": 78676
+    },
+    {
+      "wallMs": 18222,
+      "frame": 593,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22052,
+      "resumePC": 79180
+    },
+    {
+      "wallMs": 18347,
+      "frame": 606,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22052,
+      "resumePC": 79396
+    },
+    {
+      "wallMs": 18471,
+      "frame": 617,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22052,
+      "resumePC": 79396
+    },
+    {
+      "wallMs": 18594,
+      "frame": 630,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22052,
+      "resumePC": 79396
+    },
+    {
+      "wallMs": 18717,
+      "frame": 642,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22052,
+      "resumePC": 79396
+    },
+    {
+      "wallMs": 18840,
+      "frame": 653,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22052,
+      "resumePC": 79396
+    },
+    {
+      "wallMs": 18964,
+      "frame": 665,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22052,
+      "resumePC": 79396
+    },
+    {
+      "wallMs": 19089,
+      "frame": 675,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22052,
+      "resumePC": 79396
+    },
+    {
+      "wallMs": 19215,
+      "frame": 687,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22052,
+      "resumePC": 79396
+    },
+    {
+      "wallMs": 19343,
+      "frame": 698,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22052,
+      "resumePC": 79396
+    },
+    {
+      "wallMs": 19469,
+      "frame": 710,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22052,
+      "resumePC": 79396
+    },
+    {
+      "wallMs": 19598,
+      "frame": 722,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22052,
+      "resumePC": 79396
+    },
+    {
+      "wallMs": 19732,
+      "frame": 734,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22052,
+      "resumePC": 79676
+    },
+    {
+      "wallMs": 19856,
+      "frame": 746,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22052,
+      "resumePC": 79676
+    },
+    {
+      "wallMs": 19978,
+      "frame": 757,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22052,
+      "resumePC": 79676
+    },
+    {
+      "wallMs": 20116,
+      "frame": 768,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22064,
+      "resumePC": 79824
+    },
+    {
+      "wallMs": 20244,
+      "frame": 778,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22064,
+      "resumePC": 79824
+    },
+    {
+      "wallMs": 20377,
+      "frame": 787,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22064,
+      "resumePC": 80056
+    },
+    {
+      "wallMs": 20508,
+      "frame": 799,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22064,
+      "resumePC": 80056
+    },
+    {
+      "wallMs": 20634,
+      "frame": 811,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22064,
+      "resumePC": 80056
+    },
+    {
+      "wallMs": 20759,
+      "frame": 824,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22064,
+      "resumePC": 80360
+    },
+    {
+      "wallMs": 20882,
+      "frame": 835,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22064,
+      "resumePC": 80360
+    },
+    {
+      "wallMs": 21006,
+      "frame": 846,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22064,
+      "resumePC": 80360
+    },
+    {
+      "wallMs": 21131,
+      "frame": 858,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22064,
+      "resumePC": 80360
+    },
+    {
+      "wallMs": 21255,
+      "frame": 870,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22064,
+      "resumePC": 80864
+    },
+    {
+      "wallMs": 21380,
+      "frame": 882,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22064,
+      "resumePC": 80864
+    },
+    {
+      "wallMs": 21510,
+      "frame": 894,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22064,
+      "resumePC": 81296
+    },
+    {
+      "wallMs": 21642,
+      "frame": 904,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22064,
+      "resumePC": 81296
+    },
+    {
+      "wallMs": 21772,
+      "frame": 913,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22064,
+      "resumePC": 81296
+    },
+    {
+      "wallMs": 21915,
+      "frame": 924,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22064,
+      "resumePC": 81296
+    },
+    {
+      "wallMs": 22049,
+      "frame": 934,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22064,
+      "resumePC": 81296
+    },
+    {
+      "wallMs": 22175,
+      "frame": 943,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22064,
+      "resumePC": 81296
+    },
+    {
+      "wallMs": 22305,
+      "frame": 952,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22064,
+      "resumePC": 81296
+    },
+    {
+      "wallMs": 22437,
+      "frame": 961,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22064,
+      "resumePC": 81296
+    },
+    {
+      "wallMs": 22578,
+      "frame": 972,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22064,
+      "resumePC": 81296
+    },
+    {
+      "wallMs": 22715,
+      "frame": 981,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22064,
+      "resumePC": 81296
+    },
+    {
+      "wallMs": 22841,
+      "frame": 989,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22064,
+      "resumePC": 81296
+    },
+    {
+      "wallMs": 22975,
+      "frame": 999,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22064,
+      "resumePC": 81296
+    },
+    {
+      "wallMs": 23101,
+      "frame": 1009,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22064,
+      "resumePC": 81296
+    },
+    {
+      "wallMs": 23244,
+      "frame": 1021,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 16,
+      "behavior": 22064,
+      "resumePC": 81296
+    },
+    {
+      "wallMs": 23399,
+      "frame": 1030,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 1,
+      "behavior": 22064,
+      "resumePC": 81704
+    },
+    {
+      "wallMs": 24037,
+      "frame": 1049,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 1,
+      "behavior": 22064,
+      "resumePC": 81704
+    },
+    {
+      "wallMs": 24436,
+      "frame": 1061,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 1,
+      "behavior": 22064,
+      "resumePC": 81872
+    },
+    {
+      "wallMs": 24438,
+      "frame": 1062,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 1,
+      "behavior": 22064,
+      "resumePC": 81872
+    },
+    {
+      "wallMs": 24571,
+      "frame": 1065,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 1,
+      "behavior": 22064,
+      "resumePC": 81872
+    },
+    {
+      "wallMs": 24702,
+      "frame": 1069,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 1,
+      "behavior": 22064,
+      "resumePC": 81872
+    },
+    {
+      "wallMs": 24837,
+      "frame": 1073,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 1,
+      "behavior": 22064,
+      "resumePC": 81872
+    },
+    {
+      "wallMs": 24974,
+      "frame": 1077,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 1,
+      "behavior": 22064,
+      "resumePC": 81872
+    },
+    {
+      "wallMs": 25108,
+      "frame": 1081,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 1,
+      "behavior": 22064,
+      "resumePC": 81872
+    },
+    {
+      "wallMs": 25236,
+      "frame": 1085,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 1,
+      "behavior": 22064,
+      "resumePC": 81872
+    },
+    {
+      "wallMs": 25369,
+      "frame": 1089,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 1,
+      "behavior": 22064,
+      "resumePC": 81872
+    },
+    {
+      "wallMs": 25503,
+      "frame": 1093,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 1,
+      "behavior": 22064,
+      "resumePC": 81872
+    },
+    {
+      "wallMs": 25636,
+      "frame": 1097,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 1,
+      "behavior": 22064,
+      "resumePC": 81872
+    },
+    {
+      "wallMs": 25769,
+      "frame": 1101,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 1,
+      "behavior": 22064,
+      "resumePC": 81872
+    },
+    {
+      "wallMs": 25902,
+      "frame": 1105,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 1,
+      "behavior": 22064,
+      "resumePC": 81872
+    },
+    {
+      "wallMs": 26035,
+      "frame": 1109,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 1,
+      "behavior": 22064,
+      "resumePC": 81872
+    },
+    {
+      "wallMs": 26169,
+      "frame": 1113,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 1,
+      "behavior": 22064,
+      "resumePC": 81872
+    },
+    {
+      "wallMs": 26303,
+      "frame": 1117,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 1,
+      "behavior": 22064,
+      "resumePC": 82064
+    },
+    {
+      "wallMs": 26435,
+      "frame": 1121,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 1,
+      "behavior": 22064,
+      "resumePC": 82064
+    },
+    {
+      "wallMs": 26569,
+      "frame": 1125,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 1,
+      "behavior": 22064,
+      "resumePC": 82064
+    },
+    {
+      "wallMs": 26701,
+      "frame": 1129,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 1,
+      "behavior": 22064,
+      "resumePC": 82064
+    },
+    {
+      "wallMs": 26834,
+      "frame": 1133,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 1,
+      "behavior": 22064,
+      "resumePC": 82064
+    },
+    {
+      "wallMs": 26970,
+      "frame": 1137,
+      "scene": "envir_maison_lac",
+      "motor": 9,
+      "speed": 1,
+      "behavior": 22064,
+      "resumePC": 82344
+    }
+  ],
+  "errors": [],
+  "elapsedFromFirstFastSampleMs": 8257,
+  "reads": [
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx73.mpu",
+      "position": 0,
+      "count": 119235,
+      "scene": "",
+      "time": 1549.8999999985099
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx37.mpu",
+      "position": 0,
+      "count": 89834,
+      "scene": "",
+      "time": 1552.5
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx96.mpu",
+      "position": 0,
+      "count": 208428,
+      "scene": "",
+      "time": 1553.5999999977648
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx89.mpu",
+      "position": 0,
+      "count": 217231,
+      "scene": "",
+      "time": 1556.7999999970198
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx88.mpu",
+      "position": 0,
+      "count": 180521,
+      "scene": "",
+      "time": 1562.199999999255
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx90.mpu",
+      "position": 0,
+      "count": 199753,
+      "scene": "",
+      "time": 1564.0999999977648
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx45.mpu",
+      "position": 0,
+      "count": 214670,
+      "scene": "",
+      "time": 1565
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx43.mpu",
+      "position": 0,
+      "count": 148073,
+      "scene": "",
+      "time": 1568.5999999977648
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx72.mpu",
+      "position": 0,
+      "count": 175302,
+      "scene": "",
+      "time": 1570.5
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx78.mpu",
+      "position": 0,
+      "count": 119991,
+      "scene": "",
+      "time": 1571.699999999255
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx71.mpu",
+      "position": 0,
+      "count": 237032,
+      "scene": "",
+      "time": 1574
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx77.mpu",
+      "position": 0,
+      "count": 109710,
+      "scene": "",
+      "time": 1576
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx70.mpu",
+      "position": 0,
+      "count": 176306,
+      "scene": "",
+      "time": 1577
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx76.mpu",
+      "position": 0,
+      "count": 57036,
+      "scene": "",
+      "time": 1578.8999999985099
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx33.mpu",
+      "position": 0,
+      "count": 153212,
+      "scene": "",
+      "time": 1579
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx32.mpu",
+      "position": 0,
+      "count": 157494,
+      "scene": "",
+      "time": 1581.0999999977648
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx31.mpu",
+      "position": 0,
+      "count": 153069,
+      "scene": "",
+      "time": 1582.0999999977648
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx38.mpu",
+      "position": 0,
+      "count": 128141,
+      "scene": "",
+      "time": 1583.199999999255
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx41.mpu",
+      "position": 0,
+      "count": 298441,
+      "scene": "",
+      "time": 1584.0999999977648
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx34.mpu",
+      "position": 0,
+      "count": 85039,
+      "scene": "",
+      "time": 1586.0999999977648
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx36.mpu",
+      "position": 0,
+      "count": 124653,
+      "scene": "",
+      "time": 1587.5999999977648
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx27.mpu",
+      "position": 0,
+      "count": 138603,
+      "scene": "",
+      "time": 1588.5
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx28.mpu",
+      "position": 0,
+      "count": 30371,
+      "scene": "",
+      "time": 1590.5
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx29.mpu",
+      "position": 0,
+      "count": 194806,
+      "scene": "",
+      "time": 1590.5
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx30.mpu",
+      "position": 0,
+      "count": 121925,
+      "scene": "",
+      "time": 1592.3999999985099
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx39.mpu",
+      "position": 0,
+      "count": 105827,
+      "scene": "",
+      "time": 1592.5
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx40.mpu",
+      "position": 0,
+      "count": 169111,
+      "scene": "",
+      "time": 1593.5999999977648
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\gmaalv01.mpu",
+      "position": 0,
+      "count": 22648,
+      "scene": "",
+      "time": 1594.5999999977648
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\gpaalv01.mpu",
+      "position": 0,
+      "count": 44404,
+      "scene": "",
+      "time": 1596.2999999970198
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\mraalv01.mpu",
+      "position": 0,
+      "count": 18681,
+      "scene": "",
+      "time": 1597.199999999255
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\praalv01.mpu",
+      "position": 0,
+      "count": 39029,
+      "scene": "",
+      "time": 1598.3999999985099
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\saaalv01.mpu",
+      "position": 0,
+      "count": 29194,
+      "scene": "",
+      "time": 1600.699999999255
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaain01.mpu",
+      "position": 0,
+      "count": 7516,
+      "scene": "bkgd",
+      "time": 8185.89999999851
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaain02.mpu",
+      "position": 0,
+      "count": 69189,
+      "scene": "bkgd",
+      "time": 8187
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaain03.mpu",
+      "position": 0,
+      "count": 140477,
+      "scene": "bkgd",
+      "time": 8188.099999997765
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaain04.mpu",
+      "position": 0,
+      "count": 100872,
+      "scene": "bkgd",
+      "time": 8189.29999999702
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaain05.mpu",
+      "position": 0,
+      "count": 68498,
+      "scene": "bkgd",
+      "time": 8190.199999999255
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alooma01.mpu",
+      "position": 0,
+      "count": 8247,
+      "scene": "env_intro",
+      "time": 12057.599999997765
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alooex15.mpu",
+      "position": 0,
+      "count": 13648,
+      "scene": "env_intro",
+      "time": 12058.5
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx97.mpu",
+      "position": 0,
+      "count": 112096,
+      "scene": "env_intro",
+      "time": 12059.39999999851
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx98.mpu",
+      "position": 0,
+      "count": 162786,
+      "scene": "env_intro",
+      "time": 12060.39999999851
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx99.mpu",
+      "position": 0,
+      "count": 204874,
+      "scene": "env_intro",
+      "time": 12061.39999999851
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaalv47.mpu",
+      "position": 0,
+      "count": 71228,
+      "scene": "env_intro",
+      "time": 12063.89999999851
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx79.mpu",
+      "position": 0,
+      "count": 70511,
+      "scene": "env_intro",
+      "time": 12065
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx80.mpu",
+      "position": 0,
+      "count": 129555,
+      "scene": "env_intro",
+      "time": 12065.099999997765
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx46.mpu",
+      "position": 0,
+      "count": 130648,
+      "scene": "env_intro",
+      "time": 12066.099999997765
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaajp18.mpu",
+      "position": 0,
+      "count": 141863,
+      "scene": "env_intro",
+      "time": 12067.099999997765
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaex15.mpu",
+      "position": 0,
+      "count": 74624,
+      "scene": "env_intro",
+      "time": 12069.099999997765
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaex16.mpu",
+      "position": 0,
+      "count": 47860,
+      "scene": "env_intro",
+      "time": 12071
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaex17.mpu",
+      "position": 0,
+      "count": 22700,
+      "scene": "env_intro",
+      "time": 12071
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaex18.mpu",
+      "position": 0,
+      "count": 49530,
+      "scene": "env_intro",
+      "time": 12071
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaex19.mpu",
+      "position": 0,
+      "count": 24166,
+      "scene": "env_intro",
+      "time": 12071.89999999851
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaex20.mpu",
+      "position": 0,
+      "count": 32982,
+      "scene": "env_intro",
+      "time": 12071.89999999851
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx48.mpu",
+      "position": 0,
+      "count": 7286,
+      "scene": "env_intro",
+      "time": 12072.89999999851
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx49.mpu",
+      "position": 0,
+      "count": 5404,
+      "scene": "env_intro",
+      "time": 12072.89999999851
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx50.mpu",
+      "position": 0,
+      "count": 5952,
+      "scene": "env_intro",
+      "time": 12072.89999999851
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx51.mpu",
+      "position": 0,
+      "count": 2769,
+      "scene": "env_intro",
+      "time": 12072.89999999851
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx52.mpu",
+      "position": 0,
+      "count": 2691,
+      "scene": "env_intro",
+      "time": 12073
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx53.mpu",
+      "position": 0,
+      "count": 6343,
+      "scene": "env_intro",
+      "time": 12073
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx54.mpu",
+      "position": 0,
+      "count": 155653,
+      "scene": "env_intro",
+      "time": 12073
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaex08.mpu",
+      "position": 0,
+      "count": 32418,
+      "scene": "env_intro",
+      "time": 12073.89999999851
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaex09.mpu",
+      "position": 0,
+      "count": 33397,
+      "scene": "env_intro",
+      "time": 12075.599999997765
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaex10.mpu",
+      "position": 0,
+      "count": 84387,
+      "scene": "env_intro",
+      "time": 12075.599999997765
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx57.mpu",
+      "position": 0,
+      "count": 70811,
+      "scene": "env_intro",
+      "time": 12076.599999997765
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx56.mpu",
+      "position": 0,
+      "count": 75057,
+      "scene": "env_intro",
+      "time": 12078.29999999702
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaje12.mpu",
+      "position": 0,
+      "count": 74125,
+      "scene": "env_intro",
+      "time": 12078.29999999702
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaje11.mpu",
+      "position": 0,
+      "count": 99946,
+      "scene": "env_intro",
+      "time": 12079.199999999255
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaje06.mpu",
+      "position": 0,
+      "count": 35352,
+      "scene": "env_intro",
+      "time": 12080.099999997765
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaje07.mpu",
+      "position": 0,
+      "count": 24708,
+      "scene": "env_intro",
+      "time": 12081
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaje08.mpu",
+      "position": 0,
+      "count": 63785,
+      "scene": "env_intro",
+      "time": 12081.099999997765
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaje09.mpu",
+      "position": 0,
+      "count": 13256,
+      "scene": "env_intro",
+      "time": 12081.199999999255
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaje10.mpu",
+      "position": 0,
+      "count": 36215,
+      "scene": "env_intro",
+      "time": 12081.199999999255
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaje03.mpu",
+      "position": 0,
+      "count": 35564,
+      "scene": "env_intro",
+      "time": 12081.29999999702
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaje04.mpu",
+      "position": 0,
+      "count": 23486,
+      "scene": "env_intro",
+      "time": 12082.29999999702
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaje05.mpu",
+      "position": 0,
+      "count": 24508,
+      "scene": "env_intro",
+      "time": 12082.29999999702
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\aljjtt01.mpu",
+      "position": 0,
+      "count": 124225,
+      "scene": "env_intro",
+      "time": 12085.89999999851
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\aljjtt06.mpu",
+      "position": 0,
+      "count": 57904,
+      "scene": "env_intro",
+      "time": 12087.89999999851
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx93.mpu",
+      "position": 0,
+      "count": 290866,
+      "scene": "env_intro",
+      "time": 12088.699999999255
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx01.mpu",
+      "position": 0,
+      "count": 12082,
+      "scene": "env_intro",
+      "time": 12091.29999999702
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxx102.mpu",
+      "position": 0,
+      "count": 64206,
+      "scene": "env_intro",
+      "time": 12092
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx02.mpu",
+      "position": 0,
+      "count": 60164,
+      "scene": "env_intro",
+      "time": 12093
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx03.mpu",
+      "position": 0,
+      "count": 26567,
+      "scene": "env_intro",
+      "time": 12093.099999997765
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx04.mpu",
+      "position": 0,
+      "count": 250457,
+      "scene": "env_intro",
+      "time": 12093.89999999851
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alooex07.mpu",
+      "position": 0,
+      "count": 14927,
+      "scene": "env_intro",
+      "time": 12094.699999999255
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx07.mpu",
+      "position": 0,
+      "count": 166177,
+      "scene": "env_intro",
+      "time": 12095.599999997765
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx08.mpu",
+      "position": 0,
+      "count": 34284,
+      "scene": "env_intro",
+      "time": 12098.29999999702
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx10.mpu",
+      "position": 0,
+      "count": 21500,
+      "scene": "env_intro",
+      "time": 12098.39999999851
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx11.mpu",
+      "position": 0,
+      "count": 12159,
+      "scene": "env_intro",
+      "time": 12098.5
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx12.mpu",
+      "position": 0,
+      "count": 72678,
+      "scene": "env_intro",
+      "time": 12098.5
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx13.mpu",
+      "position": 0,
+      "count": 46969,
+      "scene": "env_intro",
+      "time": 12099.599999997765
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx14.mpu",
+      "position": 0,
+      "count": 222021,
+      "scene": "env_intro",
+      "time": 12099.599999997765
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx15.mpu",
+      "position": 0,
+      "count": 135819,
+      "scene": "env_intro",
+      "time": 12101.39999999851
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alooex06.mpu",
+      "position": 0,
+      "count": 9424,
+      "scene": "env_intro",
+      "time": 12102.39999999851
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaxx16.mpu",
+      "position": 0,
+      "count": 136241,
+      "scene": "env_intro",
+      "time": 12102.39999999851
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx17.mpu",
+      "position": 0,
+      "count": 12317,
+      "scene": "env_intro",
+      "time": 12104.099999997765
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx18.mpu",
+      "position": 0,
+      "count": 231772,
+      "scene": "env_intro",
+      "time": 12104.099999997765
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx19.mpu",
+      "position": 0,
+      "count": 20088,
+      "scene": "env_intro",
+      "time": 12105.79999999702
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx20.mpu",
+      "position": 0,
+      "count": 102279,
+      "scene": "env_intro",
+      "time": 12105.89999999851
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx22.mpu",
+      "position": 0,
+      "count": 182451,
+      "scene": "env_intro",
+      "time": 12106.79999999702
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx23.mpu",
+      "position": 0,
+      "count": 105464,
+      "scene": "env_intro",
+      "time": 12108.5
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx24.mpu",
+      "position": 0,
+      "count": 218149,
+      "scene": "env_intro",
+      "time": 12109.39999999851
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx94.mpu",
+      "position": 0,
+      "count": 60170,
+      "scene": "env_intro",
+      "time": 12111.199999999255
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx25.mpu",
+      "position": 0,
+      "count": 125816,
+      "scene": "env_intro",
+      "time": 12112.099999997765
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alooex13.mpu",
+      "position": 0,
+      "count": 11874,
+      "scene": "env_intro",
+      "time": 12112.199999999255
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alooex10.mpu",
+      "position": 0,
+      "count": 8300,
+      "scene": "env_intro",
+      "time": 12112.29999999702
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alooex08.mpu",
+      "position": 0,
+      "count": 19073,
+      "scene": "env_intro",
+      "time": 12112.29999999702
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alooex09.mpu",
+      "position": 0,
+      "count": 12135,
+      "scene": "env_intro",
+      "time": 12112.29999999702
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx86.mpu",
+      "position": 0,
+      "count": 152643,
+      "scene": "env_intro",
+      "time": 12112.29999999702
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alooex18.mpu",
+      "position": 0,
+      "count": 19179,
+      "scene": "env_intro",
+      "time": 12114.29999999702
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alooex11.mpu",
+      "position": 0,
+      "count": 16280,
+      "scene": "env_intro",
+      "time": 12114.29999999702
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alooex12.mpu",
+      "position": 0,
+      "count": 8562,
+      "scene": "env_intro",
+      "time": 12114.29999999702
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alooex14.mpu",
+      "position": 0,
+      "count": 12631,
+      "scene": "env_intro",
+      "time": 12114.39999999851
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alooex03.mpu",
+      "position": 0,
+      "count": 11900,
+      "scene": "env_intro",
+      "time": 12114.39999999851
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alooex04.mpu",
+      "position": 0,
+      "count": 12916,
+      "scene": "env_intro",
+      "time": 12114.5
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alooex05.mpu",
+      "position": 0,
+      "count": 18369,
+      "scene": "env_intro",
+      "time": 12114.5
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alooex17.mpu",
+      "position": 0,
+      "count": 24944,
+      "scene": "env_intro",
+      "time": 12114.5
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxx101.mpu",
+      "position": 0,
+      "count": 27626,
+      "scene": "env_intro",
+      "time": 12114.5
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaex13.mpu",
+      "position": 0,
+      "count": 77183,
+      "scene": "env_intro",
+      "time": 12114.5
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaex12.mpu",
+      "position": 0,
+      "count": 62205,
+      "scene": "env_intro",
+      "time": 12115.5
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaex03.mpu",
+      "position": 0,
+      "count": 38309,
+      "scene": "env_intro",
+      "time": 12115.5
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaex04.mpu",
+      "position": 0,
+      "count": 46263,
+      "scene": "env_intro",
+      "time": 12116.5
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaje16.mpu",
+      "position": 0,
+      "count": 52300,
+      "scene": "env_intro",
+      "time": 12116.5
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaje15.mpu",
+      "position": 0,
+      "count": 23455,
+      "scene": "env_intro",
+      "time": 12117.39999999851
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaja04.mpu",
+      "position": 0,
+      "count": 50155,
+      "scene": "env_intro",
+      "time": 12118.199999999255
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaja05.mpu",
+      "position": 0,
+      "count": 25149,
+      "scene": "env_intro",
+      "time": 12119.099999997765
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaja06.mpu",
+      "position": 0,
+      "count": 74334,
+      "scene": "env_intro",
+      "time": 12119.099999997765
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaja07.mpu",
+      "position": 0,
+      "count": 31572,
+      "scene": "env_intro",
+      "time": 12120
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaja08.mpu",
+      "position": 0,
+      "count": 38882,
+      "scene": "env_intro",
+      "time": 12120
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaex11.mpu",
+      "position": 0,
+      "count": 185985,
+      "scene": "env_intro",
+      "time": 12120.099999997765
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaex21.mpu",
+      "position": 0,
+      "count": 77207,
+      "scene": "env_intro",
+      "time": 12120.099999997765
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaja01.mpu",
+      "position": 0,
+      "count": 78730,
+      "scene": "env_intro",
+      "time": 12121.099999997765
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaja02.mpu",
+      "position": 0,
+      "count": 303739,
+      "scene": "env_intro",
+      "time": 12121.099999997765
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaja23.mpu",
+      "position": 0,
+      "count": 141782,
+      "scene": "env_intro",
+      "time": 12123.599999997765
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\aljjtt05.mpu",
+      "position": 0,
+      "count": 36453,
+      "scene": "env_intro",
+      "time": 12125.199999999255
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx47.mpu",
+      "position": 0,
+      "count": 59645,
+      "scene": "env_intro",
+      "time": 12126.099999997765
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaja03.mpu",
+      "position": 0,
+      "count": 251099,
+      "scene": "env_intro",
+      "time": 12126.199999999255
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaja28.mpu",
+      "position": 0,
+      "count": 62563,
+      "scene": "env_intro",
+      "time": 12127.199999999255
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaja29.mpu",
+      "position": 0,
+      "count": 54038,
+      "scene": "env_intro",
+      "time": 12129
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaja30.mpu",
+      "position": 0,
+      "count": 61731,
+      "scene": "env_intro",
+      "time": 12129.199999999255
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaja31.mpu",
+      "position": 0,
+      "count": 85551,
+      "scene": "env_intro",
+      "time": 12130
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaja10.mpu",
+      "position": 0,
+      "count": 64789,
+      "scene": "env_intro",
+      "time": 12130.099999997765
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaja12.mpu",
+      "position": 0,
+      "count": 73311,
+      "scene": "env_intro",
+      "time": 12131.099999997765
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaja09.mpu",
+      "position": 0,
+      "count": 27971,
+      "scene": "env_intro",
+      "time": 12132.099999997765
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaja11.mpu",
+      "position": 0,
+      "count": 69642,
+      "scene": "env_intro",
+      "time": 12132.199999999255
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaja32.mpu",
+      "position": 0,
+      "count": 47196,
+      "scene": "env_intro",
+      "time": 12132.199999999255
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaja13.mpu",
+      "position": 0,
+      "count": 89652,
+      "scene": "env_intro",
+      "time": 12133.199999999255
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaja14.mpu",
+      "position": 0,
+      "count": 125815,
+      "scene": "env_intro",
+      "time": 12134.099999997765
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaja15.mpu",
+      "position": 0,
+      "count": 78492,
+      "scene": "env_intro",
+      "time": 12135.099999997765
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaja16.mpu",
+      "position": 0,
+      "count": 77790,
+      "scene": "env_intro",
+      "time": 12135.099999997765
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaja22.mpu",
+      "position": 0,
+      "count": 82845,
+      "scene": "env_intro",
+      "time": 12136.099999997765
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaje01.mpu",
+      "position": 0,
+      "count": 286662,
+      "scene": "env_intro",
+      "time": 12136.199999999255
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaje02.mpu",
+      "position": 0,
+      "count": 410256,
+      "scene": "env_intro",
+      "time": 12138.79999999702
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaje17.mpu",
+      "position": 0,
+      "count": 145831,
+      "scene": "env_intro",
+      "time": 12140.699999999255
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaex01.mpu",
+      "position": 0,
+      "count": 9995,
+      "scene": "env_intro",
+      "time": 12141.699999999255
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaex02.mpu",
+      "position": 0,
+      "count": 13724,
+      "scene": "env_intro",
+      "time": 12141.699999999255
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx55.mpu",
+      "position": 0,
+      "count": 167953,
+      "scene": "env_intro",
+      "time": 12141.699999999255
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaex06.mpu",
+      "position": 0,
+      "count": 38221,
+      "scene": "env_intro",
+      "time": 12142.79999999702
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaex07.mpu",
+      "position": 0,
+      "count": 40622,
+      "scene": "env_intro",
+      "time": 12142.79999999702
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaex05.mpu",
+      "position": 0,
+      "count": 35016,
+      "scene": "env_intro",
+      "time": 12142.89999999851
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaex14.mpu",
+      "position": 0,
+      "count": 23880,
+      "scene": "env_intro",
+      "time": 12143
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\gmaaex02.mpu",
+      "position": 0,
+      "count": 27290,
+      "scene": "env_intro",
+      "time": 12143
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\gmaaex03.mpu",
+      "position": 0,
+      "count": 102514,
+      "scene": "env_intro",
+      "time": 12144.79999999702
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\gmxxxx04.mpu",
+      "position": 0,
+      "count": 413038,
+      "scene": "env_intro",
+      "time": 12144.89999999851
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\gmxxxx03.mpu",
+      "position": 0,
+      "count": 237633,
+      "scene": "env_intro",
+      "time": 12149.79999999702
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\gmxxxx01.mpu",
+      "position": 0,
+      "count": 165032,
+      "scene": "env_intro",
+      "time": 12150.89999999851
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\gmxxxx02.mpu",
+      "position": 0,
+      "count": 110841,
+      "scene": "env_intro",
+      "time": 12152.599999997765
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\gmxxxx05.mpu",
+      "position": 0,
+      "count": 46796,
+      "scene": "env_intro",
+      "time": 12152.699999999255
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\gmxxxx06.mpu",
+      "position": 0,
+      "count": 64454,
+      "scene": "env_intro",
+      "time": 12152.89999999851
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\gmaaex01.mpu",
+      "position": 0,
+      "count": 303306,
+      "scene": "env_intro",
+      "time": 12153
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\prxxxx15.mpu",
+      "position": 0,
+      "count": 103249,
+      "scene": "env_intro",
+      "time": 12155
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\prxxxx12.mpu",
+      "position": 0,
+      "count": 121258,
+      "scene": "env_intro",
+      "time": 12156.89999999851
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\prxxxx13.mpu",
+      "position": 0,
+      "count": 215003,
+      "scene": "env_intro",
+      "time": 12158.5
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\prxxxx11.mpu",
+      "position": 0,
+      "count": 237127,
+      "scene": "env_intro",
+      "time": 12159.5
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\prxxxx16.mpu",
+      "position": 0,
+      "count": 75429,
+      "scene": "env_intro",
+      "time": 12161.29999999702
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\prxxxx01.mpu",
+      "position": 0,
+      "count": 191288,
+      "scene": "env_intro",
+      "time": 12162.199999999255
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\prxxxx02.mpu",
+      "position": 0,
+      "count": 54380,
+      "scene": "env_intro",
+      "time": 12164.29999999702
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\prxxxx03.mpu",
+      "position": 0,
+      "count": 40157,
+      "scene": "env_intro",
+      "time": 12165.5
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\prxxxx04.mpu",
+      "position": 0,
+      "count": 76575,
+      "scene": "env_intro",
+      "time": 12165.5
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\prxxxx05.mpu",
+      "position": 0,
+      "count": 55367,
+      "scene": "env_intro",
+      "time": 12166.599999997765
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\prxxxx06.mpu",
+      "position": 0,
+      "count": 92696,
+      "scene": "env_intro",
+      "time": 12166.599999997765
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\prxxxx07.mpu",
+      "position": 0,
+      "count": 58520,
+      "scene": "env_intro",
+      "time": 12167.5
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\prxxxx08.mpu",
+      "position": 0,
+      "count": 87863,
+      "scene": "env_intro",
+      "time": 12167.5
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\prxxxx09.mpu",
+      "position": 0,
+      "count": 293709,
+      "scene": "env_intro",
+      "time": 12168.599999997765
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\prxxxx10.mpu",
+      "position": 0,
+      "count": 42111,
+      "scene": "env_intro",
+      "time": 12169.699999999255
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\prxxxx34.mpu",
+      "position": 0,
+      "count": 153670,
+      "scene": "env_intro",
+      "time": 12169.699999999255
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\prxxxx14.mpu",
+      "position": 0,
+      "count": 54450,
+      "scene": "env_intro",
+      "time": 12171.29999999702
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alooex26.mpu",
+      "position": 0,
+      "count": 31493,
+      "scene": "env_intro",
+      "time": 12171.29999999702
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alooex16.mpu",
+      "position": 0,
+      "count": 16414,
+      "scene": "env_intro",
+      "time": 12172.199999999255
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alooex19.mpu",
+      "position": 0,
+      "count": 20197,
+      "scene": "env_intro",
+      "time": 12172.199999999255
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alooar01.mpu",
+      "position": 0,
+      "count": 6002,
+      "scene": "env_intro",
+      "time": 12172.199999999255
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alaaar01.mpu",
+      "position": 0,
+      "count": 7777,
+      "scene": "env_intro",
+      "time": 12173
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\prxxxx18.mpu",
+      "position": 0,
+      "count": 160508,
+      "scene": "env_intro",
+      "time": 12173.099999997765
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\prxxxx19.mpu",
+      "position": 0,
+      "count": 111800,
+      "scene": "env_intro",
+      "time": 12175
+    },
+    {
+      "kind": "read",
+      "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\prxxxx20.mpu",
+      "position": 0,
+      "count": 185853,
+      "scene": "env_intro",
+      "time": 12175.89999999851
+    }
+  ],
+  "passed": true
+}

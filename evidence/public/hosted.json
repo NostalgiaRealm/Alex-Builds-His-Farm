@@ -1,0 +1,67 @@
+{
+  "url": "https://games.nostalgiarealm.com/playmobil_alex/",
+  "files_matched_on_server": 136,
+  "total_bytes": 927286267,
+  "public_files": {
+    "index.html": {
+      "sha256": "0556b4d1fd8ca21a05f26e906fdb190417ef018c476aac586f5d1efbef798001",
+      "bytes": 2595,
+      "mime": "text/html"
+    },
+    "game/alex.wasm": {
+      "sha256": "abdf7e2b9e8ef4636afcf800905e54e401cef65196f88ed7ffeae4e7cf210ade",
+      "bytes": 13719792,
+      "mime": "application/wasm"
+    },
+    "game/alex.asyncify.wasm": {
+      "sha256": "a1bbd5699cdda90c1e55744a3ee37d7b77bc53e5b1c52cc177c8893292f5decb",
+      "bytes": 41841291,
+      "mime": "application/wasm"
+    },
+    "game/alex.codemap.bin": {
+      "sha256": "354096a94f09b964093455854b38449a8811190033281334a20d3fad30b9694e",
+      "bytes": 137056,
+      "mime": "application/octet-stream"
+    },
+    "game/alex.meta.json": {
+      "sha256": "c8d8f44ff37e9a8e400814221db0f8bb4243d0f2df234faf1b2f49b5829c7244",
+      "bytes": 340023,
+      "mime": "application/json"
+    },
+    "src/host/cutscenes.js": {
+      "sha256": "99a1a6f8831574f28e16f4aa2088605d95d7d9a517252c6a86d898a593b08673",
+      "bytes": 8863,
+      "mime": "application/javascript"
+    },
+    "src/web/worker.js": {
+      "sha256": "5c10d8ba487dfed620e835bebac836f7df0a2bb2e75ee85d8d43ccb2684532e6",
+      "bytes": 4675,
+      "mime": "application/javascript"
+    },
+    "media/logo.mp4": {
+      "sha256": "a20427da4d08e38420bbd8e05ea72b199595c8adc147dad352d456a993072fc6",
+      "bytes": 4913512,
+      "mime": "video/mp4"
+    }
+  },
+  "byte_ranges": [
+    {
+      "path": "assets/packs/855f9cc99f86eae1f6a588611f4e71afdaab492f2414f13512ebed1cf9ad61f2.bin",
+      "status": 206,
+      "content_range": "bytes 2796202-2804393/8388608",
+      "sha256": "a76f9a6215523f3da082f61dcc43d995c88e5a30a58f77b57f47400539f8f591"
+    },
+    {
+      "path": "assets/packs/43ca7a8ab43892384df106fd831b3ee9bee9355b555b8f10769783d29aa2b926.bin",
+      "status": 206,
+      "content_range": "bytes 2796202-2804393/8388608",
+      "sha256": "cf4596729ca46e2272bd387ae0dcdef4e9688e1160dbe7d41f85a9fec0d2ec26"
+    },
+    {
+      "path": "assets/packs/a96e584831b64ff4b3e24b9cc11859871e58dc2c3809719f3fd9cc1c2d2bbe42.bin",
+      "status": 206,
+      "content_range": "bytes 2743974-2752165/8231922",
+      "sha256": "0b3f72779937b257e7161f2dc7399a945a22480796cff099b7248e1aff2f84a6"
+    }
+  ]
+}

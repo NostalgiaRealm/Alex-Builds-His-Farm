@@ -1,0 +1,26 @@
+{
+  "alex#1/General.sav": {
+    "bytes": 8,
+    "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+  },
+  "alex#1/General000.sav": {
+    "bytes": 43,
+    "sha256": "fa92d629f53f33b2fba7521e7a180547629f4981da9e271cc9ee26d1c6866d9a"
+  },
+  "alex#1/Level000.sav": {
+    "bytes": 5192,
+    "sha256": "620409076f157cbffb71600e5ca59cdd8612315ad82275baf31aadf54ed77842"
+  },
+  "alex#1/alex#1.UBI": {
+    "bytes": 10214,
+    "sha256": "c5f5e43c94e8a8bab43c0e5cb59eeb311b58bd4693d7f1817b6b6a1da29a1ce2"
+  },
+  "alex#1/env_intro.sav": {
+    "bytes": 73,
+    "sha256": "4127b41c36dbdad248b7ea1b26a19791cf126d61c153be7201bffc0fab2bea04"
+  },
+  "alex#1/envir_maison_lac.sav": {
+    "bytes": 401,
+    "sha256": "8d5c3ae44987d643851c7eea8bb6e029d627a774901de75cf2efa0821d3cc5d3"
+  }
+}

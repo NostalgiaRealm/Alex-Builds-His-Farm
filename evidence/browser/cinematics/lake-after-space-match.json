@@ -1,0 +1,91 @@
+{
+  "recording": "work/media-tests/lake-after-space.raw",
+  "asset_folder": "working-media/locale-runs/en/prefix/drive_c/Ubisoft/Alex/gamedata/world/sound/english",
+  "assets_compared": 918,
+  "strongest_results": [
+    {
+      "file": "alxxxx07.mpu",
+      "sha256": "52b0c0a907ab9c3c076c6eae1c5a15eee6cf670ea7c82446abc2d611cf3f88a4",
+      "best_correlation": 0.99522,
+      "aligned_windows_over_0_4": 23,
+      "recording_offset_seconds": 2.9883
+    },
+    {
+      "file": "alooex07.mpu",
+      "sha256": "5cb3d5cc425e98261d45fc49388eace60e42ce64248e535e8398999784725497",
+      "best_correlation": 0.99261,
+      "aligned_windows_over_0_4": 5,
+      "recording_offset_seconds": 0.1547
+    },
+    {
+      "file": "alaaex15.mpu",
+      "sha256": "36ce8e835d9d7f3faf03211c90f8d0adeecf7bd8dc929876ad9a4ac5ae94cde1",
+      "best_correlation": 0.63111,
+      "aligned_windows_over_0_4": 2,
+      "recording_offset_seconds": -3.3832
+    },
+    {
+      "file": "aljjcn37.mpu",
+      "sha256": "eae23e6d12d009cc0b1c0711bb3d3334a42a868803d562dd967396474008961e",
+      "best_correlation": 0.62127,
+      "aligned_windows_over_0_4": 1,
+      "recording_offset_seconds": 2.0907
+    },
+    {
+      "file": "saaapo02.mpu",
+      "sha256": "67a57b64cce6a020567eaf34f50a4677d107bc7a8e3ec6f53cba95a8952cd0be",
+      "best_correlation": 0.58149,
+      "aligned_windows_over_0_4": 1,
+      "recording_offset_seconds": -1.7203
+    },
+    {
+      "file": "alooma32.mpu",
+      "sha256": "1cbd2bb218aaa5f3570ef9f83a0b4c24753d85ad0b9e19b43da147aa12662c7b",
+      "best_correlation": 0.57258,
+      "aligned_windows_over_0_4": 1,
+      "recording_offset_seconds": 0.2023
+    },
+    {
+      "file": "alaaje17.mpu",
+      "sha256": "69d9be25d7bcceff2ffa036305d9a08d71fd4f19b91f6fe7e5fe65d775a18e17",
+      "best_correlation": 0.57092,
+      "aligned_windows_over_0_4": 1,
+      "recording_offset_seconds": -4.7868
+    },
+    {
+      "file": "alaaar12.mpu",
+      "sha256": "215f71e475effbe99715b6891e186021b794753f20c629ce8aa5cd407ba9d36d",
+      "best_correlation": 0.56334,
+      "aligned_windows_over_0_4": 1,
+      "recording_offset_seconds": -2.3187
+    },
+    {
+      "file": "alxxxx24.mpu",
+      "sha256": "7a86cb74f0502521aea3eff43a497a1c20ac9979261bac17f1c636857ca0a095",
+      "best_correlation": 0.56106,
+      "aligned_windows_over_0_4": 1,
+      "recording_offset_seconds": -6.7151
+    },
+    {
+      "file": "alxxxx27.mpu",
+      "sha256": "39d9fca4c55dda03c4b8838c67fbf61d3b3068ad56fe33be142b018009eaa064",
+      "best_correlation": 0.55623,
+      "aligned_windows_over_0_4": 1,
+      "recording_offset_seconds": -6.4869
+    },
+    {
+      "file": "alxxxx93.mpu",
+      "sha256": "cfe4f246cdcdaccbe216ecc76747cb0b302548b90979556171eb97df678015e4",
+      "best_correlation": 0.55415,
+      "aligned_windows_over_0_4": 1,
+      "recording_offset_seconds": -26.146
+    },
+    {
+      "file": "prxxxx27.mpu",
+      "sha256": "0ee90ef952c6a3f478f2019d6cad680b4e920364017360e59e56eac35ca486e5",
+      "best_correlation": 0.54828,
+      "aligned_windows_over_0_4": 1,
+      "recording_offset_seconds": 0.6627
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "requested": "http://127.0.0.1:4197/playmobil_alex",
+  "browser": "158.0.8127.107",
+  "errors": [],
+  "responses": [
+    {
+      "path": "/playmobil_alex",
+      "status": 308
+    },
+    {
+      "path": "/playmobil_alex/",
+      "status": 200
+    },
+    {
+      "path": "/playmobil_alex/src/web/game.css",
+      "status": 200
+    },
+    {
+      "path": "/playmobil_alex/media/farm.webp",
+      "status": 200
+    },
+    {
+      "path": "/playmobil_alex/src/web/main.js",
+      "status": 200
+    },
+    {
+      "path": "/playmobil_alex/src/web/locale.js",
+      "status": 200
+    },
+    {
+      "path": "/playmobil_alex/src/web/hold.js",
+      "status": 200
+    },
+    {
+      "path": "/playmobil_alex/src/host/window.js",
+      "status": 200
+    },
+    {
+      "path": "/playmobil_alex/media/alex.png",
+      "status": 200
+    },
+    {
+      "path": "/playmobil_alex/media/logo.mp4",
+      "status": 206
+    },
+    {
+      "path": "/playmobil_alex/src/web/worker.js",
+      "status": 200
+    },
+    {
+      "path": "/playmobil_alex/src/host/runtime.js",
+      "status": 200
+    },
+    {
+      "path": "/playmobil_alex/src/host/vfs.js",
+      "status": 200
+    },
+    {
+      "path": "/playmobil_alex/src/host/machine.js",
+      "status": 200
+    },
+    {
+      "path": "/playmobil_alex/src/host/kernel32.js",
+      "status": 200
+    },
+    {
+      "path": "/playmobil_alex/src/host/threads.js",
+      "status": 200
+    },
+    {
+      "path": "/playmobil_alex/src/host/files.js",
+      "status": 200
+    },
+    {
+      "path": "/playmobil_alex/src/host/audio.js",
+      "status": 200
+    },
+    {
+      "path": "/playmobil_alex/src/host/crt.js",
+      "status": 200
+    },
+    {
+      "path": "/playmobil_alex/src/host/cutscenes.js",
+      "status": 200
+    },
+    {
+      "path": "/playmobil_alex/src/host/directx.js",
+      "status": 200
+    },
+    {
+      "path": "/playmobil_alex/src/host/asyncify.js",
+      "status": 200
+    },
+    {
+      "path": "/playmobil_alex/src/host/story-sequences.js",
+      "status": 200
+    },
+    {
+      "path": "/playmobil_alex/src/render/d3d.js",
+      "status": 200
+    },
+    {
+      "path": "/playmobil_alex/game/alex.wasm",
+      "status": 200
+    },
+    {
+      "path": "/playmobil_alex/game/alex.meta.json",
+      "status": 200
+    },
+    {
+      "path": "/playmobil_alex/game/alex.codemap.bin",
+      "status": 200
+    },
+    {
+      "path": "/playmobil_alex/assets/editions/fr.json",
+      "status": 200
+    },
+    {
+      "path": "/playmobil_alex/assets/packs/56a21f9632bd28b417609fefc2e0087bf1d07ba2641e5f777545e87d69222878.bin",
+      "status": 206
+    },
+    {
+      "path": "/playmobil_alex/assets/packs/f7766fa6ce239f7f6a5d3d4be6ab693b453036fdfcbf9a23c72aaadc2bbfd73e.bin",
+      "status": 206
+    },
+    {
+      "path": "/playmobil_alex/assets/packs/9328963c0d50eb8beb1bff3b6e3b984ceb1245692186a69f45e38950dd7c57a0.bin",
+      "status": 206
+    },
+    {
+      "path": "/playmobil_alex/assets/packs/4d6351a6d29c6e8d13869b997916353e597ffd19d426b88c3469cbbd28662412.bin",
+      "status": 206
+    },
+    {
+      "path": "/playmobil_alex/assets/packs/855f9cc99f86eae1f6a588611f4e71afdaab492f2414f13512ebed1cf9ad61f2.bin",
+      "status": 206
+    },
+    {
+      "path": "/playmobil_alex/assets/packs/5a0d4906b3f8a75d6182c2cbc1b6e69ef7c211816291cd72338ff09144f31dd9.bin",
+      "status": 206
+    },
+    {
+      "path": "/playmobil_alex/assets/packs/b99e0df8f884ecfa36a71c70338492a82f674e9211e8923e0c68bed919cf3fc8.bin",
+      "status": 206
+    },
+    {
+      "path": "/playmobil_alex/assets/packs/f7e6c16b345f381af0c3872a1bb7c462fc8db53eb12f9a9d5e470fe99ba19a83.bin",
+      "status": 206
+    },
+    {
+      "path": "/playmobil_alex/assets/editions/nl.json",
+      "status": 200
+    }
+  ],
+  "runs": [
+    {
+      "url": "http://127.0.0.1:4197/playmobil_alex/src/web/worker.js",
+      "closed": true,
+      "scenes": [
+        "bkgd",
+        "env_intro",
+        "envir_maison_lac"
+      ],
+      "intervals": 9207
+    },
+    {
+      "url": "http://127.0.0.1:4197/playmobil_alex/src/web/worker.js",
+      "closed": true,
+      "scenes": [
+        "bkgd"
+      ],
+      "intervals": 128
+    }
+  ],
+  "url": "http://127.0.0.1:4197/playmobil_alex/",
+  "chooser": [
+    "Nederlands",
+    "English",
+    "Français",
+    "Deutsch",
+    "Português (Brasil)",
+    "Español"
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "recording": "evidence/browser/es/dog-on-board.webm",
+  "sample_rate": 6000,
+  "capture_seconds": 22.259833333333333,
+  "banks": "0,68,70",
+  "tested": 124,
+  "strongest": [
+    {
+      "bank": "Bnk_0.bnm",
+      "stream": 99,
+      "original_name": "bnm/0130/01-00360073/Chien.apm",
+      "correlation": 0.9832,
+      "aligned_windows": 4,
+      "offset_seconds": 1.95,
+      "peak_at_seconds": 2.5233
+    },
+    {
+      "bank": "Bnk_0.bnm",
+      "stream": 54,
+      "original_name": "bnm/0084/01-000a0013/Plbrjp55.apm",
+      "correlation": 0.9675,
+      "aligned_windows": 11,
+      "offset_seconds": 2.4478,
+      "peak_at_seconds": 2.5338
+    },
+    {
+      "bank": "Bnk_0.bnm",
+      "stream": 122,
+      "original_name": "bnm/0153/01-00360028/LabyS1.apm",
+      "correlation": 0.9925,
+      "aligned_windows": 1,
+      "offset_seconds": -0.883,
+      "peak_at_seconds": 0.2005
+    },
+    {
+      "bank": "Bnk_70.bnm",
+      "stream": 3,
+      "original_name": "bnm/0002/01-00360069/Icones4.apm",
+      "correlation": 0.9101,
+      "aligned_windows": 1,
+      "offset_seconds": 4.05,
+      "peak_at_seconds": 4.25
+    },
+    {
+      "bank": "Bnk_70.bnm",
+      "stream": 2,
+      "original_name": "bnm/0001/01-00360068/Icones3.apm",
+      "correlation": 0.896,
+      "aligned_windows": 1,
+      "offset_seconds": 8.4052,
+      "peak_at_seconds": 8.6072
+    },
+    {
+      "bank": "Bnk_0.bnm",
+      "stream": 112,
+      "original_name": "bnm/0143/01-0036004e/snpnjv33.apm",
+      "correlation": 0.8586,
+      "aligned_windows": 1,
+      "offset_seconds": -0.6657,
+      "peak_at_seconds": 0.3663
+    },
+    {
+      "bank": "Bnk_0.bnm",
+      "stream": 34,
+      "original_name": "bnm/0064/01-00000018/Axptac24.apm",
+      "correlation": 0.8546,
+      "aligned_windows": 1,
+      "offset_seconds": 0.0455,
+      "peak_at_seconds": 0.2035
+    },
+    {
+      "bank": "Bnk_0.bnm",
+      "stream": 98,
+      "original_name": "bnm/0129/01-00360074/Coq.wav",
+      "correlation": 0.8499,
+      "aligned_windows": 1,
+      "offset_seconds": 0.64,
+      "peak_at_seconds": 1.1655
+    },
+    {
+      "bank": "Bnk_0.bnm",
+      "stream": 120,
+      "original_name": "bnm/0151/01-00360037/PecheS2.apm",
+      "correlation": 0.8426,
+      "aligned_windows": 1,
+      "offset_seconds": 9.1865,
+      "peak_at_seconds": 10.1365
+    },
+    {
+      "bank": "Bnk_70.bnm",
+      "stream": 1,
+      "original_name": "bnm/0000/01-00360067/Icones2.apm",
+      "correlation": 0.8303,
+      "aligned_windows": 1,
+      "offset_seconds": 0.0923,
+      "peak_at_seconds": 0.3043
+    },
+    {
+      "bank": "Bnk_0.bnm",
+      "stream": 126,
+      "original_name": "bnm/0157/01-003c0000/alkktt.apm",
+      "correlation": 0.7919,
+      "aligned_windows": 1,
+      "offset_seconds": 7.7982,
+      "peak_at_seconds": 8.5522
+    },
+    {
+      "bank": "Bnk_0.bnm",
+      "stream": 125,
+      "original_name": "bnm/0156/01-003c0001/Myadlajo.apm",
+      "correlation": 0.7899,
+      "aligned_windows": 1,
+      "offset_seconds": 2.34,
+      "peak_at_seconds": 9.28
+    }
+  ]
+}

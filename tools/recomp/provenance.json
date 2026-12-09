@@ -1,0 +1,30 @@
+{
+  "build.py": {
+    "reference": "../Barbie Paardrijclub/tools/recomp/build.py",
+    "sha256": "d4e1695772ef60c24df711dbb36ec271cacb1a211d4296032b2a35e58e3dd565"
+  },
+  "lift.py": {
+    "reference": "../Barbie Paardrijclub/tools/recomp/lift.py",
+    "sha256": "1ca03f8ccd2fb8ececd13d1c1d3ae13631998a989b242a1633d9eb8bfe99d40f"
+  },
+  "native_fpu.py": {
+    "reference": "../Barbie Paardrijclub/tools/recomp/native_fpu.py",
+    "sha256": "4f493b0e6a6fd95f24901bf1d0b50a67243c5d8239bf71bdb699d0dec4eea4d8"
+  },
+  "native_simd.py": {
+    "reference": "../Barbie Paardrijclub/tools/recomp/native_simd.py",
+    "sha256": "ae2720a7e85a65091870e944c85770ca78d42ee98009bc4b8167d10f28ef61e5"
+  },
+  "recompile.py": {
+    "reference": "../Barbie Paardrijclub/tools/recomp/recompile.py",
+    "sha256": "8278967c8a30b76092c2a5bc2ae35e5af5e00c7b0b7a05b148722bbe4ac24e95"
+  },
+  "replacements.py": {
+    "reference": "../Barbie Paardrijclub/tools/recomp/replacements.py",
+    "sha256": "438255976bb39208723d8d279abe806c7c16858b50a0f8a457bf00f3b7e55417"
+  },
+  "wasmgen.py": {
+    "reference": "../Barbie Paardrijclub/tools/recomp/wasmgen.py",
+    "sha256": "70d183a25393daeb63983c5d412cb26ee953d0f37648f1f6906689d408116e9e"
+  }
+}

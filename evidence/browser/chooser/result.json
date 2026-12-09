@@ -1,0 +1,33 @@
+{
+  "browser": "158.0.8127.107",
+  "url": "http://127.0.0.1:4197/playmobil_alex/",
+  "options": [
+    "Nederlands",
+    "English",
+    "Français",
+    "Deutsch",
+    "Português (Brasil)",
+    "Español"
+  ],
+  "beforePlay": [
+    "/playmobil_alex",
+    "/playmobil_alex/",
+    "/playmobil_alex/src/web/game.css",
+    "/playmobil_alex/media/farm.webp",
+    "/playmobil_alex/src/web/main.js",
+    "/playmobil_alex/src/web/locale.js",
+    "/playmobil_alex/src/web/hold.js",
+    "/playmobil_alex/src/host/window.js",
+    "/playmobil_alex/media/alex.png",
+    "/playmobil_alex/",
+    "/playmobil_alex/src/web/game.css",
+    "/playmobil_alex/media/farm.webp",
+    "/playmobil_alex/src/web/main.js",
+    "/playmobil_alex/src/web/locale.js",
+    "/playmobil_alex/src/web/hold.js",
+    "/playmobil_alex/src/host/window.js",
+    "/playmobil_alex/media/alex.png"
+  ],
+  "suggested": "nl",
+  "errors": []
+}

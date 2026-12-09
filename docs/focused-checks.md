@@ -1,0 +1,40 @@
+# Original and browser checks
+
+## Language and audio
+
+The four source editions provide six playable languages. For each one the original Windows executable ran in an isolated Wine installation. The same browser sequence opened the original menu, created a player, entered the lakeside tutorial and selected Oscar with Space. His picture appeared on the green board. The original game's second spoken cue for this action is `ALXXXX07.MPU` in `GameData/World/Sound/<language>/`. The installed path, source SHA-256, elapsed onset and two independently matched sections of the spoken line are recorded for each browser and original capture.
+
+| Language | Installed directory | Original peak | Browser peak | Browser onset in capture | Evidence |
+| --- | --- | ---: | ---: | ---: | --- |
+| Nederlands | Dutch | 0.972 | 0.988 | 2.84 s | [Original](../evidence/original/nl-selection-match.json) · [Browser](../evidence/browser/nl/selection-match.json) · [Browser recording](../evidence/browser/nl/dog-on-board.webm) |
+| English | English | 0.984 | 0.989 | 3.11 s | [Original](../evidence/original/locales/en/selection-match.json) · [Browser](../evidence/browser/en/selection-match.json) · [Browser recording](../evidence/browser/en/dog-on-board.webm) |
+| Français | French | 0.756 | 0.993 | 3.21 s | [Original](../evidence/original/locales/fr/selection-match.json) · [Browser](../evidence/browser/fr/selection-match.json) · [Browser recording](../evidence/browser/fr/dog-on-board.webm) |
+| Deutsch | German | 0.994 | 0.995 | 2.78 s | [Original](../evidence/original/locales/de/selection-match.json) · [Browser](../evidence/browser/de/selection-match.json) · [Browser recording](../evidence/browser/de/dog-on-board.webm) |
+| Português (Brasil) | Brazil | 0.982 | 0.970 | 3.30 s | [Original](../evidence/original/locales/pt-BR/selection-match.json) · [Browser](../evidence/browser/pt-BR/selection-match.json) · [Browser recording](../evidence/browser/pt-BR/dog-on-board.webm) |
+| Español | Spanish | 0.966 | 0.949 | 3.26 s | [Original](../evidence/original/locales/es/selection-match.json) · [Browser](../evidence/browser/es/selection-match.json) · [Browser recording](../evidence/browser/es/dog-on-board.webm) |
+
+The native waveOut mixer also reproduced the original bank music and sound effects. The per-language `music-match.json` and `effects-match.json` identify the bank, original stream number, native sound name, capture position and correlated windows. `Plbrjp55.apm` from `Bnk_0.bnm` matched in all six captures. Source bank 17 supplies the music played during this activity. Some assets share short notes. Match interpretation uses agreement in time among waveform windows and the bank's original contents. The sixteen recovered German speech files were decoded and played individually. [Checks for the 16 recovered German speech files](../evidence/analysis/german-recovered.json)
+
+The Dutch, multilingual and Spanish discs also carry `Bnk_200.bnm`, whose external `Jungle.WAV` is absent from those discs. The Brazilian disc has neither file. No recovered scene sound event selects bank 200. The `00380000` event in `env_etable` selects bank 56, which resolves in each playable edition. The separate Dutch portable package contains extra French and German bank tables without the matching speech directories. Its Dutch speech resolves through the package's English directory name. The six playable installations resolved every indexed scene sound event. [Retail file identities](../tools/source-inputs/retail-files.json.gz) · [Per-scene sound-event counts](../evidence/analysis/scene-inventory.json)
+
+The four discs contain the same 320×240 Indeo startup logo. All 721 presentation times were retained, including 18 two-byte held pictures. The picture hashes before H.264 conversion agree with all 703 source pictures and all 18 holds. A recording taken from the browser's playing audio track matches both selected sections of the original PCM soundtrack. Natural completion entered `bkgd`. [Movie audio and frame evidence](../evidence/browser/movie/audio-match.json) · [FFmpeg's Indeo 5 frame types](https://ffmpeg.org/doxygen/trunk/indeo5_8c_source.html)
+
+## Gameplay and skip
+
+The representative activity is `envir_maison_lac`. A new player reaches the lakeside without completing any previous activity. `jardin` is included in the edition inventories and is loaded through original progression. Both the original and the browser allowed choosing Oscar, seeing him on the board, combining him with the ball and throwing it. The original keyboard tutorial also teaches opening the farm book and using the arrow keys to walk. The live browser action reaches the recompiled native input poll at `0x49f200`, then the original interpreter and original audio DLLs. Timed input, actor positions, the localized PCM match and the on-screen board provide independent observations of the resulting state. [Original screenshots and recordings](../evidence/original) · [Browser action and native counters](../evidence/browser/en/actions.json) · [Full map inventory](../evidence/analysis/scene-inventory.json)
+
+A held skip during a movie or an eligible scripted passage has visible progress. The ending check uses an isolated first-map checkpoint to enter the original Conclusion sequence. Its normal and skipped runs both put the native sound actor into its idle behavior and reached rolling credits. Intro and in-activity skip tests record the map, actor behavior and interactive stop. [Cinematic transitions and test scope](cinematic-completion.md)
+
+In matched French new-game runs, both natural completion and holding E entered lake motor state 9 with the same world controller, world actor, input gates and released keys. Sampling caught Alex at different points of his scripted approach. Both runs wrote the intro and player save files. [Natural transition](../evidence/browser/transition-natural/transition.json) · [Held skip transition](../evidence/browser/transition-skip/transition.json)
+
+## Display and save
+
+The English lake check exercised wide and portrait viewports, 125% scale and 4× MSAA. The native writer saved through the original pause menu. Its stored 81×63 RGB565 thumbnail contains 1,300 distinct colors. Reloading the browser, selecting the existing notebook slot and reopening it returned to the lake, with the selected 4× MSAA and render scale still applied. [Display evidence](display-and-input.md) · [Original-sized thumbnail](../evidence/browser/display/native-save-thumbnail.png)
+
+## Mobile performance
+
+At 800×360 CSS pixels, DPR 2, native 1600×720 and 100% render scale, the unlocked English walking and turning sequence presented 1,226 frames in 27.393 seconds. The 8× check throttled both the page and the native-code worker. The complete one-second windows during this sequence each contained at least 35 presentations. [Method, timings and distributions](mobile-performance.md)
+
+## Public launch
+
+The finished HTTPS build passed the fresh launch, reload, voiced French interaction and switch to the Dutch game. Its measured walking and turning run averaged 48.79 FPS at the specified 8× throttle and native 1600×720. [Public launch](../evidence/public/result.json) · [Hosted file checks](../evidence/public/hosted.json) · [Published-build performance](mobile-performance.md#deployed-build)

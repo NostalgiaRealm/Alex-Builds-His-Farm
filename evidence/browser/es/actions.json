@@ -1,0 +1,90 @@
+[
+  {
+    "action": "arrive",
+    "time": 17140.400000002235,
+    "frame": {
+      "kind": "trace",
+      "scene": "envir_maison_lac",
+      "state": 9,
+      "actor": 64363032,
+      "position": [
+        55.266136169433594,
+        14.838187217712402,
+        -7.020590305328369
+      ],
+      "frames": 729,
+      "lastFile": "C:\\UbiSoft\\Alex\\GameData\\World\\Sound\\Bnk_17.bnm",
+      "native": {
+        "4203312": 1,
+        "4846080": 572
+      }
+    },
+    "pcm": 277420
+  },
+  {
+    "action": "forward",
+    "time": 120436.5,
+    "frame": {
+      "kind": "trace",
+      "scene": "envir_maison_lac",
+      "state": 9,
+      "actor": 64363032,
+      "position": [
+        42.098628997802734,
+        4.102288246154785,
+        -1.7809505462646484
+      ],
+      "frames": 5769,
+      "lastFile": "C:\\UbiSoft\\Alex\\GameData\\World\\Sound\\Spanish\\Alxxxx06.MPU",
+      "native": {
+        "4203312": 1,
+        "4846080": 5612
+      }
+    },
+    "pcm": 2555080
+  },
+  {
+    "action": "before Oscar selection",
+    "time": 127639.80000000075,
+    "frame": {
+      "kind": "trace",
+      "scene": "envir_maison_lac",
+      "state": 9,
+      "actor": 64363032,
+      "position": [
+        42.098628997802734,
+        4.102288246154785,
+        -1.7809505462646484
+      ],
+      "frames": 6129,
+      "lastFile": "C:\\UbiSoft\\Alex\\GameData\\World\\Sound\\Spanish\\Alxxxx06.MPU",
+      "native": {
+        "4203312": 1,
+        "4846080": 5972
+      }
+    },
+    "pcm": 2713920
+  },
+  {
+    "action": "after Oscar selection",
+    "time": 132465.1000000015,
+    "frame": {
+      "kind": "trace",
+      "scene": "envir_maison_lac",
+      "state": 9,
+      "actor": 64363032,
+      "position": [
+        42.098628997802734,
+        4.102288246154785,
+        -1.7809505462646484
+      ],
+      "frames": 6369,
+      "lastFile": "C:\\UbiSoft\\Alex\\GameData\\World\\Sound\\Bnk_17.bnm",
+      "native": {
+        "4203312": 1,
+        "4846080": 6212
+      }
+    },
+    "pcm": 2820180
+  }
+]

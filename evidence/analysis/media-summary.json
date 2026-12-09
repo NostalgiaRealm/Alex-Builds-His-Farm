@@ -1,0 +1,37 @@
+{
+  "editions": {
+    "nl": [
+      "Playmobil - Alex op de Boerderij (2000, PC)",
+      [
+        "nl"
+      ]
+    ],
+    "en-fr-de": [
+      "Playmobil - Alex Builds His Farm (1999, PC)",
+      [
+        "en",
+        "fr",
+        "de"
+      ]
+    ],
+    "pt": [
+      "Playmobil - Alex o Fazendeiro (2000, PC)",
+      [
+        "pt-BR"
+      ]
+    ],
+    "es": [
+      "Playmobil - Alex en la Granja (1999, PC)",
+      [
+        "es"
+      ]
+    ]
+  },
+  "files": 18897,
+  "unique_objects": 8484,
+  "unique_bytes": 4197116473,
+  "alias_bytes": 5643049191,
+  "trees": 101,
+  "directories": 888,
+  "unique_mz_files": 1172
+}

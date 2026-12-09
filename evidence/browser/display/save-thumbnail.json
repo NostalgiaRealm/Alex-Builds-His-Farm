@@ -1,0 +1,9 @@
+{
+  "slot": "alex#1.UBI",
+  "width": 81,
+  "height": 63,
+  "format": "RGB565 little-endian",
+  "bytes": 10214,
+  "sha256": "92f8ec100551c3964f9bf99509378ad9f534726cb8f46f041a00ffb3352a775e",
+  "uniqueColors": 1300
+}

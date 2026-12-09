@@ -1,0 +1,57 @@
+{
+  "browser": "158.0.8127.107",
+  "renderer": "WebKit WebGL",
+  "calls": {
+    "49a790": 1,
+    "46f2e0": 1,
+    "46fdf0": 1,
+    "46fc20": 1,
+    "46fcf0": 1,
+    "46f490": 1,
+    "46f9a0": 1,
+    "493d80": 0
+  },
+  "cameraPoses": [
+    {
+      "scale": 1,
+      "focal": 0.14616957306861877,
+      "vertical": 0.9481493830680847,
+      "leftPlane": -0.8253356218338013
+    },
+    {
+      "scale": 1.6666666666666667,
+      "focal": 0.08770175278186798,
+      "vertical": 1.414976954460144,
+      "leftPlane": -0.6593632698059082
+    },
+    {
+      "scale": 1,
+      "focal": 0.14616957306861877,
+      "vertical": 0.9481493830680847,
+      "leftPlane": -0.8253356218338013
+    }
+  ],
+  "inputs": 2,
+  "displayModes": 6,
+  "halCount": 1,
+  "textureFormats": 6,
+  "triangleColor": [
+    255,
+    48,
+    0,
+    255
+  ],
+  "width": 240,
+  "height": 60,
+  "modeWidth": 640,
+  "worldProjectionScale": 1,
+  "modeHeight": 480,
+  "samples": 0,
+  "supportedSamples": [
+    0,
+    4
+  ],
+  "draws": 2,
+  "vertices": 6,
+  "frames": 2
+}

@@ -1,0 +1,3336 @@
+{
+ "scenes": [
+  {
+   "scene": "1etage",
+   "raymap": {
+    "level": "1etage",
+    "name": "(House) First Floor"
+   },
+   "canonical": "a123a5cdafc4c52502f4dc7d06b625518f4ad685aa8095621eb1cae9cb389f89",
+   "objects": 142,
+   "actors": 53,
+   "models": 34,
+   "behaviors": 282,
+   "scripts": 281,
+   "nodes": 31805,
+   "unresolved": {
+    "target ffff": 1212
+   },
+   "unmapped": {},
+   "editions": [
+    "en-fr-de"
+   ],
+   "level_directories": [
+    "working-media/discs/en-fr-de/gamedata/world/Levels/1etage"
+   ]
+  },
+  {
+   "scene": "2etage",
+   "raymap": {
+    "level": "2etage",
+    "name": "(House) Second Floor"
+   },
+   "canonical": "bb9324f5f22be63b817a85696ede5298abc43b997d3aa792426337804c14a49c",
+   "objects": 116,
+   "actors": 36,
+   "models": 27,
+   "behaviors": 219,
+   "scripts": 223,
+   "nodes": 16930,
+   "unresolved": {
+    "target ffff": 1016
+   },
+   "unmapped": {},
+   "editions": [
+    "en-fr-de"
+   ],
+   "level_directories": [
+    "working-media/discs/en-fr-de/gamedata/world/Levels/2etage"
+   ]
+  },
+  {
+   "scene": "conclusion",
+   "raymap": {
+    "level": "Conclusion",
+    "name": "Ending"
+   },
+   "canonical": "846c5f30bec4ff01e25d6ce7e43641109b32a951bd28f8a456d7a189cab43248",
+   "objects": 203,
+   "actors": 12,
+   "models": 11,
+   "behaviors": 71,
+   "scripts": 75,
+   "nodes": 4460,
+   "unresolved": {
+    "target ffff": 796
+   },
+   "unmapped": {},
+   "editions": [
+    "en-fr-de"
+   ],
+   "level_directories": [
+    "working-media/discs/en-fr-de/gamedata/world/Levels/Conclusion"
+   ]
+  },
+  {
+   "scene": "course",
+   "raymap": {
+    "level": "Course",
+    "name": "Race"
+   },
+   "canonical": "dc5f984f3cb3bc8194f32e5170d25817227873ac84dd4e1922ddaa082f9a5bec",
+   "objects": 226,
+   "actors": 43,
+   "models": 15,
+   "behaviors": 112,
+   "scripts": 137,
+   "nodes": 10617,
+   "unresolved": {
+    "target ffff": 968
+   },
+   "unmapped": {},
+   "editions": [
+    "en-fr-de"
+   ],
+   "level_directories": [
+    "working-media/discs/en-fr-de/gamedata/world/Levels/Course"
+   ]
+  },
+  {
+   "scene": "labyrinth",
+   "raymap": {
+    "level": "Labyrinth",
+    "name": "Maze"
+   },
+   "canonical": "28f8dd0dcc0ff4db3f5550731892a658d50677a3f797fa79cd33883fd5be296b",
+   "objects": 261,
+   "actors": 63,
+   "models": 23,
+   "behaviors": 149,
+   "scripts": 177,
+   "nodes": 18730,
+   "unresolved": {
+    "target ffff": 1076
+   },
+   "unmapped": {},
+   "editions": [
+    "en-fr-de"
+   ],
+   "level_directories": [
+    "working-media/discs/en-fr-de/gamedata/world/Levels/Labyrinth"
+   ]
+  },
+  {
+   "scene": "barn_test",
+   "raymap": {
+    "level": "barn_test",
+    "name": "Barn"
+   },
+   "canonical": "a5c20fe860e8770c6a1015fb8ed80f7095dfdf694c4a0b628505767534039d9c",
+   "objects": 84,
+   "actors": 43,
+   "models": 28,
+   "behaviors": 264,
+   "scripts": 281,
+   "nodes": 24208,
+   "unresolved": {
+    "target ffff": 1183
+   },
+   "unmapped": {},
+   "editions": [
+    "en-fr-de"
+   ],
+   "level_directories": [
+    "working-media/discs/en-fr-de/gamedata/world/Levels/barn_test"
+   ]
+  },
+  {
+   "scene": "bkgd",
+   "raymap": {
+    "level": "bkgd",
+    "name": "Main Menu"
+   },
+   "canonical": "30011cce675ec6d1264dbeb90b188aa80fea5e2b2edab1fc4a57232bd1952acc",
+   "objects": 16,
+   "actors": 10,
+   "models": 9,
+   "behaviors": 54,
+   "scripts": 65,
+   "nodes": 4089,
+   "unresolved": {
+    "target ffff": 755
+   },
+   "unmapped": {},
+   "editions": [
+    "en-fr-de"
+   ],
+   "level_directories": [
+    "working-media/discs/en-fr-de/gamedata/world/Levels/bkgd"
+   ]
+  },
+  {
+   "scene": "ecurie_int",
+   "raymap": {
+    "level": "ecurie_int",
+    "name": "Stable"
+   },
+   "canonical": "6c7f0e0717098ea773a224ee625a1f8583cc1424ae5504097d959bee3b8b94d5",
+   "objects": 54,
+   "actors": 23,
+   "models": 15,
+   "behaviors": 105,
+   "scripts": 118,
+   "nodes": 10017,
+   "unresolved": {
+    "target ffff": 901
+   },
+   "unmapped": {},
+   "editions": [
+    "en-fr-de"
+   ],
+   "level_directories": [
+    "working-media/discs/en-fr-de/gamedata/world/Levels/ecurie_int"
+   ]
+  },
+  {
+   "scene": "env_ecurie",
+   "raymap": {
+    "level": "env_ecurie",
+    "name": "Outside the Stable"
+   },
+   "canonical": "61a90cf57792c6c08213f06168483393f7052c1586cac9f63c98d2d10b9d90f2",
+   "objects": 129,
+   "actors": 60,
+   "models": 23,
+   "behaviors": 167,
+   "scripts": 175,
+   "nodes": 15725,
+   "unresolved": {
+    "target ffff": 1063
+   },
+   "unmapped": {},
+   "editions": [
+    "en-fr-de"
+   ],
+   "level_directories": [
+    "working-media/discs/en-fr-de/gamedata/world/Levels/env_ecurie"
+   ]
+  },
+  {
+   "scene": "env_etable",
+   "raymap": {
+    "level": "env_etable",
+    "name": "Outside the Barn"
+   },
+   "canonical": "195e7838560d466578cd46c288e28bc5404ffc873fe3786487478d478ade798a",
+   "objects": 192,
+   "actors": 81,
+   "models": 30,
+   "behaviors": 181,
+   "scripts": 179,
+   "nodes": 17895,
+   "unresolved": {
+    "target ffff": 1164
+   },
+   "unmapped": {},
+   "editions": [
+    "en-fr-de"
+   ],
+   "level_directories": [
+    "working-media/discs/en-fr-de/gamedata/world/Levels/env_etable"
+   ]
+  },
+  {
+   "scene": "env_intro",
+   "raymap": {
+    "level": "env_intro",
+    "name": "Intro"
+   },
+   "canonical": "0be1957bffc51235b3c4d73e0ae156aed5618ba2d356fbe3fda0bbe819f26b20",
+   "objects": 124,
+   "actors": 7,
+   "models": 6,
+   "behaviors": 58,
+   "scripts": 67,
+   "nodes": 4475,
+   "unresolved": {
+    "target ffff": 764
+   },
+   "unmapped": {},
+   "editions": [
+    "en-fr-de"
+   ],
+   "level_directories": [
+    "working-media/discs/en-fr-de/gamedata/world/Levels/env_intro"
+   ]
+  },
+  {
+   "scene": "env_poulailler",
+   "raymap": {
+    "level": "env_poulailler",
+    "name": "Henhouse"
+   },
+   "canonical": "12d0dae085e7322ecb7d00a87c73661d6c10712a55636e9430afb91e670bedf3",
+   "objects": 152,
+   "actors": 90,
+   "models": 40,
+   "behaviors": 277,
+   "scripts": 288,
+   "nodes": 23581,
+   "unresolved": {
+    "target ffff": 1317
+   },
+   "unmapped": {},
+   "editions": [
+    "en-fr-de"
+   ],
+   "level_directories": [
+    "working-media/discs/en-fr-de/gamedata/world/Levels/env_poulailler"
+   ]
+  },
+  {
+   "scene": "envir_maison_lac",
+   "raymap": {
+    "level": "envir_maison_lac",
+    "name": "Pond"
+   },
+   "canonical": "40dd4a3642a6982a761fc18e1fb7339a972e35ee70c1f109aba368a473e45782",
+   "objects": 221,
+   "actors": 78,
+   "models": 41,
+   "behaviors": 285,
+   "scripts": 293,
+   "nodes": 35610,
+   "unresolved": {
+    "target ffff": 1379
+   },
+   "unmapped": {},
+   "editions": [
+    "en-fr-de"
+   ],
+   "level_directories": [
+    "working-media/discs/en-fr-de/gamedata/world/Levels/envir_maison_lac"
+   ]
+  },
+  {
+   "scene": "jardin",
+   "raymap": {
+    "level": "jardin",
+    "name": "Garden"
+   },
+   "canonical": "bc2854aef3480fa6a6fb01e3c9e5265b23100bc2e2d1a1cf1ef4b7f8da158e24",
+   "objects": 280,
+   "actors": 36,
+   "models": 25,
+   "behaviors": 166,
+   "scripts": 170,
+   "nodes": 18318,
+   "unresolved": {
+    "target ffff": 1151
+   },
+   "unmapped": {},
+   "editions": [
+    "en-fr-de"
+   ],
+   "level_directories": [
+    "working-media/discs/en-fr-de/gamedata/world/Levels/jardin"
+   ]
+  },
+  {
+   "scene": "1etage",
+   "raymap": {
+    "level": "1etage",
+    "name": "(House) First Floor"
+   },
+   "canonical": "10cdaf3546901e3eb56882e735ff6b229eb5ff9d608bfd52a0ba4d18fd5bd874",
+   "objects": 142,
+   "actors": 53,
+   "models": 34,
+   "behaviors": 282,
+   "scripts": 281,
+   "nodes": 31805,
+   "unresolved": {
+    "target ffff": 1202
+   },
+   "unmapped": {},
+   "editions": [
+    "nl"
+   ],
+   "level_directories": [
+    "working-media/discs/nl/gamedata/world/Levels/1etage",
+    "working-media/trees/nl/Playmobil - Alex op de Boerderij (2000, PC) - Separate Dutch portable game package/Playmobil - Alex Op De Boerderij/GAMEDATA/WORLD/LEVELS/1ETAGE",
+    "working-media/trees/nl/Playmobil - Alex op de Boerderij (2000, PC) - Dutch disc-dependent installation files and instructions/Alex op de Boerderij, Program Files/C/UbiSoft/Alex op de Boerderij/Gamedata/World/Levels/1etage"
+   ]
+  },
+  {
+   "scene": "2etage",
+   "raymap": {
+    "level": "2etage",
+    "name": "(House) Second Floor"
+   },
+   "canonical": "b5a7643199cad64cb2c2658abfbe42324bba179c7b15c4d5ab4e73a0a0cce54e",
+   "objects": 116,
+   "actors": 36,
+   "models": 27,
+   "behaviors": 219,
+   "scripts": 223,
+   "nodes": 16930,
+   "unresolved": {
+    "target ffff": 1012
+   },
+   "unmapped": {},
+   "editions": [
+    "nl"
+   ],
+   "level_directories": [
+    "working-media/discs/nl/gamedata/world/Levels/2etage",
+    "working-media/trees/nl/Playmobil - Alex op de Boerderij (2000, PC) - Separate Dutch portable game package/Playmobil - Alex Op De Boerderij/GAMEDATA/WORLD/LEVELS/2ETAGE",
+    "working-media/trees/nl/Playmobil - Alex op de Boerderij (2000, PC) - Dutch disc-dependent installation files and instructions/Alex op de Boerderij, Program Files/C/UbiSoft/Alex op de Boerderij/Gamedata/World/Levels/2etage"
+   ]
+  },
+  {
+   "scene": "conclusion",
+   "raymap": {
+    "level": "Conclusion",
+    "name": "Ending"
+   },
+   "canonical": "bb6c1cfc30c1ed1ec9ed5c96f4f7866ac974000a544586ac47252ae0b4baf098",
+   "objects": 203,
+   "actors": 12,
+   "models": 11,
+   "behaviors": 71,
+   "scripts": 75,
+   "nodes": 4460,
+   "unresolved": {
+    "target ffff": 792
+   },
+   "unmapped": {},
+   "editions": [
+    "nl"
+   ],
+   "level_directories": [
+    "working-media/discs/nl/gamedata/world/Levels/Conclusion",
+    "working-media/trees/nl/Playmobil - Alex op de Boerderij (2000, PC) - Separate Dutch portable game package/Playmobil - Alex Op De Boerderij/GAMEDATA/WORLD/LEVELS/CONCLUSION",
+    "working-media/trees/nl/Playmobil - Alex op de Boerderij (2000, PC) - Dutch disc-dependent installation files and instructions/Alex op de Boerderij, Program Files/C/UbiSoft/Alex op de Boerderij/Gamedata/World/Levels/conclusion"
+   ]
+  },
+  {
+   "scene": "course",
+   "raymap": {
+    "level": "Course",
+    "name": "Race"
+   },
+   "canonical": "a3f019b3b3a218f0550025ca255e21d6c7b011927a01a5508fab0439991f97f9",
+   "objects": 226,
+   "actors": 43,
+   "models": 15,
+   "behaviors": 112,
+   "scripts": 137,
+   "nodes": 10597,
+   "unresolved": {
+    "target ffff": 964
+   },
+   "unmapped": {},
+   "editions": [
+    "nl"
+   ],
+   "level_directories": [
+    "working-media/discs/nl/gamedata/world/Levels/Course",
+    "working-media/trees/nl/Playmobil - Alex op de Boerderij (2000, PC) - Separate Dutch portable game package/Playmobil - Alex Op De Boerderij/GAMEDATA/WORLD/LEVELS/COURSE",
+    "working-media/trees/nl/Playmobil - Alex op de Boerderij (2000, PC) - Dutch disc-dependent installation files and instructions/Alex op de Boerderij, Program Files/C/UbiSoft/Alex op de Boerderij/Gamedata/World/Levels/Course"
+   ]
+  },
+  {
+   "scene": "labyrinth",
+   "raymap": {
+    "level": "Labyrinth",
+    "name": "Maze"
+   },
+   "canonical": "a98e493052c1f0f98876924ec114bca29de20fb53e309fba8597d3c25e788561",
+   "objects": 261,
+   "actors": 63,
+   "models": 23,
+   "behaviors": 149,
+   "scripts": 177,
+   "nodes": 18730,
+   "unresolved": {
+    "target ffff": 1072
+   },
+   "unmapped": {},
+   "editions": [
+    "nl"
+   ],
+   "level_directories": [
+    "working-media/discs/nl/gamedata/world/Levels/Labyrinth",
+    "working-media/trees/nl/Playmobil - Alex op de Boerderij (2000, PC) - Separate Dutch portable game package/Playmobil - Alex Op De Boerderij/GAMEDATA/WORLD/LEVELS/LABYRINTH",
+    "working-media/trees/nl/Playmobil - Alex op de Boerderij (2000, PC) - Dutch disc-dependent installation files and instructions/Alex op de Boerderij, Program Files/C/UbiSoft/Alex op de Boerderij/Gamedata/World/Levels/Labyrinth"
+   ]
+  },
+  {
+   "scene": "barn_test",
+   "raymap": {
+    "level": "barn_test",
+    "name": "Barn"
+   },
+   "canonical": "14cb55642f3aa39a9110326720fd9bb979fcef967838ab2e323c5a70896edb13",
+   "objects": 84,
+   "actors": 43,
+   "models": 28,
+   "behaviors": 264,
+   "scripts": 281,
+   "nodes": 24208,
+   "unresolved": {
+    "target ffff": 1179
+   },
+   "unmapped": {},
+   "editions": [
+    "nl"
+   ],
+   "level_directories": [
+    "working-media/discs/nl/gamedata/world/Levels/barn_test",
+    "working-media/trees/nl/Playmobil - Alex op de Boerderij (2000, PC) - Separate Dutch portable game package/Playmobil - Alex Op De Boerderij/GAMEDATA/WORLD/LEVELS/BARN_TEST",
+    "working-media/trees/nl/Playmobil - Alex op de Boerderij (2000, PC) - Dutch disc-dependent installation files and instructions/Alex op de Boerderij, Program Files/C/UbiSoft/Alex op de Boerderij/Gamedata/World/Levels/barn_test"
+   ]
+  },
+  {
+   "scene": "bkgd",
+   "raymap": {
+    "level": "bkgd",
+    "name": "Main Menu"
+   },
+   "canonical": "9cb9b5ac2bf0bfd1477756b6928dec8b56ea508d05cc0bbd792e39a2ad54e62e",
+   "objects": 16,
+   "actors": 10,
+   "models": 9,
+   "behaviors": 54,
+   "scripts": 65,
+   "nodes": 4089,
+   "unresolved": {
+    "target ffff": 751
+   },
+   "unmapped": {},
+   "editions": [
+    "nl"
+   ],
+   "level_directories": [
+    "working-media/discs/nl/gamedata/world/Levels/bkgd",
+    "working-media/trees/nl/Playmobil - Alex op de Boerderij (2000, PC) - Separate Dutch portable game package/Playmobil - Alex Op De Boerderij/GAMEDATA/WORLD/LEVELS/BKGD",
+    "working-media/trees/nl/Playmobil - Alex op de Boerderij (2000, PC) - Dutch disc-dependent installation files and instructions/Alex op de Boerderij, Program Files/C/UbiSoft/Alex op de Boerderij/Gamedata/World/Levels/bkgd"
+   ]
+  },
+  {
+   "scene": "ecurie_int",
+   "raymap": {
+    "level": "ecurie_int",
+    "name": "Stable"
+   },
+   "canonical": "125cca65e0d990f1a8e50c99a3d179bfd33a47305ab5e6530379af43d1000fc0",
+   "objects": 54,
+   "actors": 23,
+   "models": 15,
+   "behaviors": 105,
+   "scripts": 118,
+   "nodes": 10017,
+   "unresolved": {
+    "target ffff": 897
+   },
+   "unmapped": {},
+   "editions": [
+    "nl"
+   ],
+   "level_directories": [
+    "working-media/discs/nl/gamedata/world/Levels/ecurie_int",
+    "working-media/trees/nl/Playmobil - Alex op de Boerderij (2000, PC) - Separate Dutch portable game package/Playmobil - Alex Op De Boerderij/GAMEDATA/WORLD/LEVELS/ECURIE_INT",
+    "working-media/trees/nl/Playmobil - Alex op de Boerderij (2000, PC) - Dutch disc-dependent installation files and instructions/Alex op de Boerderij, Program Files/C/UbiSoft/Alex op de Boerderij/Gamedata/World/Levels/ecurie_int"
+   ]
+  },
+  {
+   "scene": "env_ecurie",
+   "raymap": {
+    "level": "env_ecurie",
+    "name": "Outside the Stable"
+   },
+   "canonical": "cfd1217009ac725d70d919faf100c37faf8fec9b8fb514279fecf9877a720897",
+   "objects": 129,
+   "actors": 60,
+   "models": 23,
+   "behaviors": 167,
+   "scripts": 175,
+   "nodes": 15725,
+   "unresolved": {
+    "target ffff": 1059
+   },
+   "unmapped": {},
+   "editions": [
+    "nl"
+   ],
+   "level_directories": [
+    "working-media/discs/nl/gamedata/world/Levels/env_ecurie",
+    "working-media/trees/nl/Playmobil - Alex op de Boerderij (2000, PC) - Separate Dutch portable game package/Playmobil - Alex Op De Boerderij/GAMEDATA/WORLD/LEVELS/ENV_ECURIE",
+    "working-media/trees/nl/Playmobil - Alex op de Boerderij (2000, PC) - Dutch disc-dependent installation files and instructions/Alex op de Boerderij, Program Files/C/UbiSoft/Alex op de Boerderij/Gamedata/World/Levels/env_ecurie"
+   ]
+  },
+  {
+   "scene": "env_etable",
+   "raymap": {
+    "level": "env_etable",
+    "name": "Outside the Barn"
+   },
+   "canonical": "01d4a27a04c40ff96c4e93113657f70ffdf207ba90d254b411face881af3de40",
+   "objects": 192,
+   "actors": 81,
+   "models": 30,
+   "behaviors": 181,
+   "scripts": 179,
+   "nodes": 17895,
+   "unresolved": {
+    "target ffff": 1160
+   },
+   "unmapped": {},
+   "editions": [
+    "nl"
+   ],
+   "level_directories": [
+    "working-media/discs/nl/gamedata/world/Levels/env_etable",
+    "working-media/trees/nl/Playmobil - Alex op de Boerderij (2000, PC) - Separate Dutch portable game package/Playmobil - Alex Op De Boerderij/GAMEDATA/WORLD/LEVELS/ENV_ETABLE",
+    "working-media/trees/nl/Playmobil - Alex op de Boerderij (2000, PC) - Dutch disc-dependent installation files and instructions/Alex op de Boerderij, Program Files/C/UbiSoft/Alex op de Boerderij/Gamedata/World/Levels/env_etable"
+   ]
+  },
+  {
+   "scene": "env_intro",
+   "raymap": {
+    "level": "env_intro",
+    "name": "Intro"
+   },
+   "canonical": "8804d3c497d60f109d5318d2d4aff8a4860dd15b08d59a2856d7b542ccc2996e",
+   "objects": 124,
+   "actors": 7,
+   "models": 6,
+   "behaviors": 58,
+   "scripts": 67,
+   "nodes": 4475,
+   "unresolved": {
+    "target ffff": 760
+   },
+   "unmapped": {},
+   "editions": [
+    "nl"
+   ],
+   "level_directories": [
+    "working-media/discs/nl/gamedata/world/Levels/env_intro",
+    "working-media/trees/nl/Playmobil - Alex op de Boerderij (2000, PC) - Separate Dutch portable game package/Playmobil - Alex Op De Boerderij/GAMEDATA/WORLD/LEVELS/ENV_INTRO",
+    "working-media/trees/nl/Playmobil - Alex op de Boerderij (2000, PC) - Dutch disc-dependent installation files and instructions/Alex op de Boerderij, Program Files/C/UbiSoft/Alex op de Boerderij/Gamedata/World/Levels/env_intro"
+   ]
+  },
+  {
+   "scene": "env_poulailler",
+   "raymap": {
+    "level": "env_poulailler",
+    "name": "Henhouse"
+   },
+   "canonical": "4e433ed52184cc1a8e0705e2f8cb78db501df60f5d3ab13e3045981824370921",
+   "objects": 152,
+   "actors": 90,
+   "models": 40,
+   "behaviors": 277,
+   "scripts": 288,
+   "nodes": 23581,
+   "unresolved": {
+    "target ffff": 1313
+   },
+   "unmapped": {},
+   "editions": [
+    "nl"
+   ],
+   "level_directories": [
+    "working-media/discs/nl/gamedata/world/Levels/env_poulailler",
+    "working-media/trees/nl/Playmobil - Alex op de Boerderij (2000, PC) - Separate Dutch portable game package/Playmobil - Alex Op De Boerderij/GAMEDATA/WORLD/LEVELS/ENV_POULAILLER",
+    "working-media/trees/nl/Playmobil - Alex op de Boerderij (2000, PC) - Dutch disc-dependent installation files and instructions/Alex op de Boerderij, Program Files/C/UbiSoft/Alex op de Boerderij/Gamedata/World/Levels/env_poulailler"
+   ]
+  },
+  {
+   "scene": "envir_maison_lac",
+   "raymap": {
+    "level": "envir_maison_lac",
+    "name": "Pond"
+   },
+   "canonical": "b8060f982c7f76cf43d05b41b1ea10687e57b59b0e7e1912042f884fb2eaa52c",
+   "objects": 221,
+   "actors": 78,
+   "models": 41,
+   "behaviors": 285,
+   "scripts": 293,
+   "nodes": 35610,
+   "unresolved": {
+    "target ffff": 1375
+   },
+   "unmapped": {},
+   "editions": [
+    "nl"
+   ],
+   "level_directories": [
+    "working-media/discs/nl/gamedata/world/Levels/envir_maison_lac",
+    "working-media/trees/nl/Playmobil - Alex op de Boerderij (2000, PC) - Separate Dutch portable game package/Playmobil - Alex Op De Boerderij/GAMEDATA/WORLD/LEVELS/ENVIR_MAISON_LAC",
+    "working-media/trees/nl/Playmobil - Alex op de Boerderij (2000, PC) - Dutch disc-dependent installation files and instructions/Alex op de Boerderij, Program Files/C/UbiSoft/Alex op de Boerderij/Gamedata/World/Levels/envir_maison_lac"
+   ]
+  },
+  {
+   "scene": "jardin",
+   "raymap": {
+    "level": "jardin",
+    "name": "Garden"
+   },
+   "canonical": "2c6ad857219cabc75480fa0ec6b5b916bc7a063ff752e311f1e156748c7977f6",
+   "objects": 280,
+   "actors": 36,
+   "models": 25,
+   "behaviors": 166,
+   "scripts": 170,
+   "nodes": 18318,
+   "unresolved": {
+    "target ffff": 1147
+   },
+   "unmapped": {},
+   "editions": [
+    "nl"
+   ],
+   "level_directories": [
+    "working-media/discs/nl/gamedata/world/Levels/jardin",
+    "working-media/trees/nl/Playmobil - Alex op de Boerderij (2000, PC) - Separate Dutch portable game package/Playmobil - Alex Op De Boerderij/GAMEDATA/WORLD/LEVELS/JARDIN",
+    "working-media/trees/nl/Playmobil - Alex op de Boerderij (2000, PC) - Dutch disc-dependent installation files and instructions/Alex op de Boerderij, Program Files/C/UbiSoft/Alex op de Boerderij/Gamedata/World/Levels/jardin"
+   ]
+  },
+  {
+   "scene": "1etage",
+   "raymap": {
+    "level": "1etage",
+    "name": "(House) First Floor"
+   },
+   "canonical": "8a29a0350d65eec4249d8b23e138765d30054b549abaf92002a52590031c81f0",
+   "objects": 142,
+   "actors": 53,
+   "models": 34,
+   "behaviors": 282,
+   "scripts": 281,
+   "nodes": 31805,
+   "unresolved": {
+    "target ffff": 1202
+   },
+   "unmapped": {},
+   "editions": [
+    "es"
+   ],
+   "level_directories": [
+    "working-media/discs/es/gamedata/world/Levels/1etage"
+   ]
+  },
+  {
+   "scene": "2etage",
+   "raymap": {
+    "level": "2etage",
+    "name": "(House) Second Floor"
+   },
+   "canonical": "a7798c656a82ed0a0030494f59ad9811129214dc4ab84fe38e098ddc01d6ee79",
+   "objects": 116,
+   "actors": 36,
+   "models": 27,
+   "behaviors": 219,
+   "scripts": 223,
+   "nodes": 16930,
+   "unresolved": {
+    "target ffff": 1012
+   },
+   "unmapped": {},
+   "editions": [
+    "es"
+   ],
+   "level_directories": [
+    "working-media/discs/es/gamedata/world/Levels/2etage"
+   ]
+  },
+  {
+   "scene": "conclusion",
+   "raymap": {
+    "level": "Conclusion",
+    "name": "Ending"
+   },
+   "canonical": "45ce01943aed30d49bd296ee847e3cb1b21fe259bbb668110a22c3626721ae24",
+   "objects": 203,
+   "actors": 12,
+   "models": 11,
+   "behaviors": 71,
+   "scripts": 75,
+   "nodes": 4460,
+   "unresolved": {
+    "target ffff": 792
+   },
+   "unmapped": {},
+   "editions": [
+    "es"
+   ],
+   "level_directories": [
+    "working-media/discs/es/gamedata/world/Levels/Conclusion"
+   ]
+  },
+  {
+   "scene": "course",
+   "raymap": {
+    "level": "Course",
+    "name": "Race"
+   },
+   "canonical": "d66b998e2f1225ca2a10b978d85ede968eafb6e586238e781237f75926164f44",
+   "objects": 226,
+   "actors": 43,
+   "models": 15,
+   "behaviors": 112,
+   "scripts": 137,
+   "nodes": 10597,
+   "unresolved": {
+    "target ffff": 964
+   },
+   "unmapped": {},
+   "editions": [
+    "es"
+   ],
+   "level_directories": [
+    "working-media/discs/es/gamedata/world/Levels/Course"
+   ]
+  },
+  {
+   "scene": "labyrinth",
+   "raymap": {
+    "level": "Labyrinth",
+    "name": "Maze"
+   },
+   "canonical": "ec92813512a401b10d2765253931d8b32508febf26c44c6d7b3604c377f9dccb",
+   "objects": 261,
+   "actors": 63,
+   "models": 23,
+   "behaviors": 149,
+   "scripts": 177,
+   "nodes": 18730,
+   "unresolved": {
+    "target ffff": 1072
+   },
+   "unmapped": {},
+   "editions": [
+    "es"
+   ],
+   "level_directories": [
+    "working-media/discs/es/gamedata/world/Levels/Labyrinth"
+   ]
+  },
+  {
+   "scene": "barn_test",
+   "raymap": {
+    "level": "barn_test",
+    "name": "Barn"
+   },
+   "canonical": "f13754532b00277d68fef7e969be8a60ee800d83c13f63eff3274a6cd6af57de",
+   "objects": 84,
+   "actors": 43,
+   "models": 28,
+   "behaviors": 264,
+   "scripts": 281,
+   "nodes": 24208,
+   "unresolved": {
+    "target ffff": 1179
+   },
+   "unmapped": {},
+   "editions": [
+    "es"
+   ],
+   "level_directories": [
+    "working-media/discs/es/gamedata/world/Levels/barn_test"
+   ]
+  },
+  {
+   "scene": "bkgd",
+   "raymap": {
+    "level": "bkgd",
+    "name": "Main Menu"
+   },
+   "canonical": "8203fa93b5cf98d80908b10f9dc8409fa7d1b861c5da8c7c12facead7360657d",
+   "objects": 16,
+   "actors": 10,
+   "models": 9,
+   "behaviors": 54,
+   "scripts": 65,
+   "nodes": 4089,
+   "unresolved": {
+    "target ffff": 751
+   },
+   "unmapped": {},
+   "editions": [
+    "es"
+   ],
+   "level_directories": [
+    "working-media/discs/es/gamedata/world/Levels/bkgd"
+   ]
+  },
+  {
+   "scene": "ecurie_int",
+   "raymap": {
+    "level": "ecurie_int",
+    "name": "Stable"
+   },
+   "canonical": "b39d569746f7734f2158480c6d5b78eabe165f9d77befceaa0f71de4cf6d2e54",
+   "objects": 54,
+   "actors": 23,
+   "models": 15,
+   "behaviors": 105,
+   "scripts": 118,
+   "nodes": 10017,
+   "unresolved": {
+    "target ffff": 897
+   },
+   "unmapped": {},
+   "editions": [
+    "es"
+   ],
+   "level_directories": [
+    "working-media/discs/es/gamedata/world/Levels/ecurie_int"
+   ]
+  },
+  {
+   "scene": "env_ecurie",
+   "raymap": {
+    "level": "env_ecurie",
+    "name": "Outside the Stable"
+   },
+   "canonical": "c340bdec518b2c91ec605e5c12c45f9753ab15799312a7f4f5d8f84456db49fa",
+   "objects": 129,
+   "actors": 60,
+   "models": 23,
+   "behaviors": 167,
+   "scripts": 175,
+   "nodes": 15725,
+   "unresolved": {
+    "target ffff": 1059
+   },
+   "unmapped": {},
+   "editions": [
+    "es"
+   ],
+   "level_directories": [
+    "working-media/discs/es/gamedata/world/Levels/env_ecurie"
+   ]
+  },
+  {
+   "scene": "env_etable",
+   "raymap": {
+    "level": "env_etable",
+    "name": "Outside the Barn"
+   },
+   "canonical": "844ba1715cb089054c54771836175da533ba0b2e95a8300c3f3d233ab5ccb38a",
+   "objects": 192,
+   "actors": 81,
+   "models": 30,
+   "behaviors": 181,
+   "scripts": 179,
+   "nodes": 17895,
+   "unresolved": {
+    "target ffff": 1160
+   },
+   "unmapped": {},
+   "editions": [
+    "es"
+   ],
+   "level_directories": [
+    "working-media/discs/es/gamedata/world/Levels/env_etable"
+   ]
+  },
+  {
+   "scene": "env_intro",
+   "raymap": {
+    "level": "env_intro",
+    "name": "Intro"
+   },
+   "canonical": "02538a1cc85b92bc5e0268b4fe47a94e683b513afefa3b328a70e74dcf4bc643",
+   "objects": 124,
+   "actors": 7,
+   "models": 6,
+   "behaviors": 58,
+   "scripts": 67,
+   "nodes": 4475,
+   "unresolved": {
+    "target ffff": 760
+   },
+   "unmapped": {},
+   "editions": [
+    "es"
+   ],
+   "level_directories": [
+    "working-media/discs/es/gamedata/world/Levels/env_intro"
+   ]
+  },
+  {
+   "scene": "env_poulailler",
+   "raymap": {
+    "level": "env_poulailler",
+    "name": "Henhouse"
+   },
+   "canonical": "b1274576ae067dad2cb8c3335c34c75118c08ab2bf6e2797742b62eb19d9cbb8",
+   "objects": 152,
+   "actors": 90,
+   "models": 40,
+   "behaviors": 277,
+   "scripts": 288,
+   "nodes": 23581,
+   "unresolved": {
+    "target ffff": 1313
+   },
+   "unmapped": {},
+   "editions": [
+    "es"
+   ],
+   "level_directories": [
+    "working-media/discs/es/gamedata/world/Levels/env_poulailler"
+   ]
+  },
+  {
+   "scene": "envir_maison_lac",
+   "raymap": {
+    "level": "envir_maison_lac",
+    "name": "Pond"
+   },
+   "canonical": "319865027367dd7e63204b39f94d58fefd48d9542c1fe088dd52d878414c01e9",
+   "objects": 221,
+   "actors": 78,
+   "models": 41,
+   "behaviors": 285,
+   "scripts": 293,
+   "nodes": 35610,
+   "unresolved": {
+    "target ffff": 1375
+   },
+   "unmapped": {},
+   "editions": [
+    "es"
+   ],
+   "level_directories": [
+    "working-media/discs/es/gamedata/world/Levels/envir_maison_lac"
+   ]
+  },
+  {
+   "scene": "jardin",
+   "raymap": {
+    "level": "jardin",
+    "name": "Garden"
+   },
+   "canonical": "79fce67f22ea038f6336601672e64f6871fc888df1b24c633ca6ad5ceb6cfd2d",
+   "objects": 280,
+   "actors": 36,
+   "models": 25,
+   "behaviors": 166,
+   "scripts": 170,
+   "nodes": 18318,
+   "unresolved": {
+    "target ffff": 1147
+   },
+   "unmapped": {},
+   "editions": [
+    "es"
+   ],
+   "level_directories": [
+    "working-media/discs/es/gamedata/world/Levels/jardin"
+   ]
+  },
+  {
+   "scene": "1etage",
+   "raymap": {
+    "level": "1etage",
+    "name": "(House) First Floor"
+   },
+   "canonical": "45f709749defc1a1b0f499943206db3f9cbaff1497f58a66d2642baf14d6ba23",
+   "objects": 142,
+   "actors": 53,
+   "models": 34,
+   "behaviors": 282,
+   "scripts": 281,
+   "nodes": 31805,
+   "unresolved": {
+    "target ffff": 1195
+   },
+   "unmapped": {},
+   "editions": [
+    "pt"
+   ],
+   "level_directories": [
+    "working-media/discs/pt/gamedata/world/Levels/1etage"
+   ]
+  },
+  {
+   "scene": "2etage",
+   "raymap": {
+    "level": "2etage",
+    "name": "(House) Second Floor"
+   },
+   "canonical": "fa1a261f42cf25d2b20f63ba0cfb76d7f0f6ed2c8321f1aeadd501303c1ba9a7",
+   "objects": 116,
+   "actors": 36,
+   "models": 27,
+   "behaviors": 219,
+   "scripts": 223,
+   "nodes": 16930,
+   "unresolved": {
+    "target ffff": 1009
+   },
+   "unmapped": {},
+   "editions": [
+    "pt"
+   ],
+   "level_directories": [
+    "working-media/discs/pt/gamedata/world/Levels/2etage"
+   ]
+  },
+  {
+   "scene": "conclusion",
+   "raymap": {
+    "level": "Conclusion",
+    "name": "Ending"
+   },
+   "canonical": "44ad78847f346a27652b3c43c8e4656cd164fc1514c57c0ef1fb278d6be99c44",
+   "objects": 203,
+   "actors": 12,
+   "models": 11,
+   "behaviors": 71,
+   "scripts": 75,
+   "nodes": 4460,
+   "unresolved": {
+    "target ffff": 792
+   },
+   "unmapped": {},
+   "editions": [
+    "pt"
+   ],
+   "level_directories": [
+    "working-media/discs/pt/gamedata/world/Levels/Conclusion"
+   ]
+  },
+  {
+   "scene": "course",
+   "raymap": {
+    "level": "Course",
+    "name": "Race"
+   },
+   "canonical": "437b9ec7799b569d63dc15e2217fc23b4b22b245312da7a1e98841359aafae6a",
+   "objects": 226,
+   "actors": 43,
+   "models": 15,
+   "behaviors": 112,
+   "scripts": 137,
+   "nodes": 10597,
+   "unresolved": {
+    "target ffff": 962
+   },
+   "unmapped": {},
+   "editions": [
+    "pt"
+   ],
+   "level_directories": [
+    "working-media/discs/pt/gamedata/world/Levels/Course"
+   ]
+  },
+  {
+   "scene": "labyrinth",
+   "raymap": {
+    "level": "Labyrinth",
+    "name": "Maze"
+   },
+   "canonical": "7b4948de6acb77167e7167faabf9eaaefaab08c59d4663365245cd628ed7851e",
+   "objects": 261,
+   "actors": 63,
+   "models": 23,
+   "behaviors": 149,
+   "scripts": 177,
+   "nodes": 18730,
+   "unresolved": {
+    "target ffff": 1062
+   },
+   "unmapped": {},
+   "editions": [
+    "pt"
+   ],
+   "level_directories": [
+    "working-media/discs/pt/gamedata/world/Levels/Labyrinth"
+   ]
+  },
+  {
+   "scene": "barn_test",
+   "raymap": {
+    "level": "barn_test",
+    "name": "Barn"
+   },
+   "canonical": "4515984a3c47314f307640e71df572ea9a6a3828ff8dac9ce967c9d3171f63e9",
+   "objects": 84,
+   "actors": 43,
+   "models": 28,
+   "behaviors": 264,
+   "scripts": 281,
+   "nodes": 24208,
+   "unresolved": {
+    "target ffff": 1172
+   },
+   "unmapped": {},
+   "editions": [
+    "pt"
+   ],
+   "level_directories": [
+    "working-media/discs/pt/gamedata/world/Levels/barn_test"
+   ]
+  },
+  {
+   "scene": "bkgd",
+   "raymap": {
+    "level": "bkgd",
+    "name": "Main Menu"
+   },
+   "canonical": "04db137b58a7da04e74a00c359b93de942f8f9758e6fe0d37a20e1bab8a822a8",
+   "objects": 16,
+   "actors": 10,
+   "models": 9,
+   "behaviors": 54,
+   "scripts": 65,
+   "nodes": 4089,
+   "unresolved": {
+    "target ffff": 751
+   },
+   "unmapped": {},
+   "editions": [
+    "pt"
+   ],
+   "level_directories": [
+    "working-media/discs/pt/gamedata/world/Levels/bkgd"
+   ]
+  },
+  {
+   "scene": "ecurie_int",
+   "raymap": {
+    "level": "ecurie_int",
+    "name": "Stable"
+   },
+   "canonical": "bb19d13d69dcbbc7c8dd652edba220d38fec4b2eb5aa9dbad607eac3f38bb2f2",
+   "objects": 54,
+   "actors": 23,
+   "models": 15,
+   "behaviors": 105,
+   "scripts": 118,
+   "nodes": 10017,
+   "unresolved": {
+    "target ffff": 891
+   },
+   "unmapped": {},
+   "editions": [
+    "pt"
+   ],
+   "level_directories": [
+    "working-media/discs/pt/gamedata/world/Levels/ecurie_int"
+   ]
+  },
+  {
+   "scene": "env_ecurie",
+   "raymap": {
+    "level": "env_ecurie",
+    "name": "Outside the Stable"
+   },
+   "canonical": "cf55033c67ece25ff1da63fc4a9c4b96c29536d4016712409159e4692bc2c2f0",
+   "objects": 129,
+   "actors": 60,
+   "models": 23,
+   "behaviors": 167,
+   "scripts": 175,
+   "nodes": 15725,
+   "unresolved": {
+    "target ffff": 1052
+   },
+   "unmapped": {},
+   "editions": [
+    "pt"
+   ],
+   "level_directories": [
+    "working-media/discs/pt/gamedata/world/Levels/env_ecurie"
+   ]
+  },
+  {
+   "scene": "env_etable",
+   "raymap": {
+    "level": "env_etable",
+    "name": "Outside the Barn"
+   },
+   "canonical": "3ddcae8e121c46103ececa20368edfa23b96ae1c6f7ad67434cc259df8131c9f",
+   "objects": 192,
+   "actors": 81,
+   "models": 30,
+   "behaviors": 181,
+   "scripts": 179,
+   "nodes": 17895,
+   "unresolved": {
+    "target ffff": 1150
+   },
+   "unmapped": {},
+   "editions": [
+    "pt"
+   ],
+   "level_directories": [
+    "working-media/discs/pt/gamedata/world/Levels/env_etable"
+   ]
+  },
+  {
+   "scene": "env_intro",
+   "raymap": {
+    "level": "env_intro",
+    "name": "Intro"
+   },
+   "canonical": "8a1d11dae635a17a5a2cf41ded4b4b028fb2d179e4ee13905499b3371194adb5",
+   "objects": 124,
+   "actors": 7,
+   "models": 6,
+   "behaviors": 58,
+   "scripts": 67,
+   "nodes": 4475,
+   "unresolved": {
+    "target ffff": 760
+   },
+   "unmapped": {},
+   "editions": [
+    "pt"
+   ],
+   "level_directories": [
+    "working-media/discs/pt/gamedata/world/Levels/env_intro"
+   ]
+  },
+  {
+   "scene": "env_poulailler",
+   "raymap": {
+    "level": "env_poulailler",
+    "name": "Henhouse"
+   },
+   "canonical": "5cf95f11067cfdd433184df7856758804ee1f5cc78b50094ba4a4f24f88e2f5f",
+   "objects": 152,
+   "actors": 90,
+   "models": 40,
+   "behaviors": 277,
+   "scripts": 288,
+   "nodes": 23581,
+   "unresolved": {
+    "target ffff": 1300
+   },
+   "unmapped": {},
+   "editions": [
+    "pt"
+   ],
+   "level_directories": [
+    "working-media/discs/pt/gamedata/world/Levels/env_poulailler"
+   ]
+  },
+  {
+   "scene": "envir_maison_lac",
+   "raymap": {
+    "level": "envir_maison_lac",
+    "name": "Pond"
+   },
+   "canonical": "c2980b33758b327ec098b1b61903a0c6eaea366eb73c5ec6960bd9a250875ae3",
+   "objects": 221,
+   "actors": 78,
+   "models": 41,
+   "behaviors": 285,
+   "scripts": 293,
+   "nodes": 35610,
+   "unresolved": {
+    "target ffff": 1358
+   },
+   "unmapped": {},
+   "editions": [
+    "pt"
+   ],
+   "level_directories": [
+    "working-media/discs/pt/gamedata/world/Levels/envir_maison_lac"
+   ]
+  },
+  {
+   "scene": "jardin",
+   "raymap": {
+    "level": "jardin",
+    "name": "Garden"
+   },
+   "canonical": "337f0bd803a70e50762f9e717a910e24537d6e45752af9b014e518fa15959252",
+   "objects": 280,
+   "actors": 36,
+   "models": 25,
+   "behaviors": 166,
+   "scripts": 170,
+   "nodes": 18318,
+   "unresolved": {
+    "target ffff": 1143
+   },
+   "unmapped": {},
+   "editions": [
+    "pt"
+   ],
+   "level_directories": [
+    "working-media/discs/pt/gamedata/world/Levels/jardin"
+   ]
+  }
+ ],
+ "localized_sound_event_counts": [
+  {
+   "edition": "en-fr-de",
+   "locale": "English",
+   "scene": "1etage",
+   "records": 290,
+   "script_sites": 57,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "en-fr-de",
+   "locale": "French",
+   "scene": "1etage",
+   "records": 290,
+   "script_sites": 57,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "en-fr-de",
+   "locale": "German",
+   "scene": "1etage",
+   "records": 290,
+   "script_sites": 57,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "en-fr-de",
+   "locale": "English",
+   "scene": "2etage",
+   "records": 184,
+   "script_sites": 56,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "en-fr-de",
+   "locale": "French",
+   "scene": "2etage",
+   "records": 184,
+   "script_sites": 56,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "en-fr-de",
+   "locale": "German",
+   "scene": "2etage",
+   "records": 184,
+   "script_sites": 56,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "en-fr-de",
+   "locale": "English",
+   "scene": "conclusion",
+   "records": 52,
+   "script_sites": 3,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "en-fr-de",
+   "locale": "French",
+   "scene": "conclusion",
+   "records": 52,
+   "script_sites": 3,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "en-fr-de",
+   "locale": "German",
+   "scene": "conclusion",
+   "records": 52,
+   "script_sites": 3,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "en-fr-de",
+   "locale": "English",
+   "scene": "course",
+   "records": 120,
+   "script_sites": 60,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "en-fr-de",
+   "locale": "French",
+   "scene": "course",
+   "records": 120,
+   "script_sites": 60,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "en-fr-de",
+   "locale": "German",
+   "scene": "course",
+   "records": 120,
+   "script_sites": 60,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "en-fr-de",
+   "locale": "English",
+   "scene": "labyrinth",
+   "records": 166,
+   "script_sites": 83,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "en-fr-de",
+   "locale": "French",
+   "scene": "labyrinth",
+   "records": 166,
+   "script_sites": 83,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "en-fr-de",
+   "locale": "German",
+   "scene": "labyrinth",
+   "records": 166,
+   "script_sites": 83,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "en-fr-de",
+   "locale": "English",
+   "scene": "barn_test",
+   "records": 331,
+   "script_sites": 57,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "en-fr-de",
+   "locale": "French",
+   "scene": "barn_test",
+   "records": 331,
+   "script_sites": 57,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "en-fr-de",
+   "locale": "German",
+   "scene": "barn_test",
+   "records": 331,
+   "script_sites": 57,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "en-fr-de",
+   "locale": "English",
+   "scene": "bkgd",
+   "records": 26,
+   "script_sites": 2,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "en-fr-de",
+   "locale": "French",
+   "scene": "bkgd",
+   "records": 26,
+   "script_sites": 2,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "en-fr-de",
+   "locale": "German",
+   "scene": "bkgd",
+   "records": 26,
+   "script_sites": 2,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "en-fr-de",
+   "locale": "English",
+   "scene": "ecurie_int",
+   "records": 102,
+   "script_sites": 22,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "en-fr-de",
+   "locale": "French",
+   "scene": "ecurie_int",
+   "records": 102,
+   "script_sites": 22,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "en-fr-de",
+   "locale": "German",
+   "scene": "ecurie_int",
+   "records": 102,
+   "script_sites": 22,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "en-fr-de",
+   "locale": "English",
+   "scene": "env_ecurie",
+   "records": 166,
+   "script_sites": 73,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "en-fr-de",
+   "locale": "French",
+   "scene": "env_ecurie",
+   "records": 166,
+   "script_sites": 73,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "en-fr-de",
+   "locale": "German",
+   "scene": "env_ecurie",
+   "records": 166,
+   "script_sites": 73,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "en-fr-de",
+   "locale": "English",
+   "scene": "env_etable",
+   "records": 205,
+   "script_sites": 121,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "en-fr-de",
+   "locale": "French",
+   "scene": "env_etable",
+   "records": 205,
+   "script_sites": 121,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "en-fr-de",
+   "locale": "German",
+   "scene": "env_etable",
+   "records": 205,
+   "script_sites": 121,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "en-fr-de",
+   "locale": "English",
+   "scene": "env_intro",
+   "records": 36,
+   "script_sites": 1,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "en-fr-de",
+   "locale": "French",
+   "scene": "env_intro",
+   "records": 36,
+   "script_sites": 1,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "en-fr-de",
+   "locale": "German",
+   "scene": "env_intro",
+   "records": 36,
+   "script_sites": 1,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "en-fr-de",
+   "locale": "English",
+   "scene": "env_poulailler",
+   "records": 313,
+   "script_sites": 120,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "en-fr-de",
+   "locale": "French",
+   "scene": "env_poulailler",
+   "records": 313,
+   "script_sites": 120,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "en-fr-de",
+   "locale": "German",
+   "scene": "env_poulailler",
+   "records": 313,
+   "script_sites": 120,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "en-fr-de",
+   "locale": "English",
+   "scene": "envir_maison_lac",
+   "records": 406,
+   "script_sites": 136,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "en-fr-de",
+   "locale": "French",
+   "scene": "envir_maison_lac",
+   "records": 406,
+   "script_sites": 136,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "en-fr-de",
+   "locale": "German",
+   "scene": "envir_maison_lac",
+   "records": 406,
+   "script_sites": 136,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "en-fr-de",
+   "locale": "English",
+   "scene": "jardin",
+   "records": 307,
+   "script_sites": 206,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "en-fr-de",
+   "locale": "English",
+   "scene": "fix",
+   "records": 153,
+   "script_sites": 0,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "en-fr-de",
+   "locale": "French",
+   "scene": "jardin",
+   "records": 307,
+   "script_sites": 206,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "en-fr-de",
+   "locale": "French",
+   "scene": "fix",
+   "records": 153,
+   "script_sites": 0,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "en-fr-de",
+   "locale": "German",
+   "scene": "jardin",
+   "records": 307,
+   "script_sites": 206,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "en-fr-de",
+   "locale": "German",
+   "scene": "fix",
+   "records": 153,
+   "script_sites": 0,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "nl",
+   "locale": "Dutch",
+   "scene": "1etage",
+   "records": 284,
+   "script_sites": 57,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "nl",
+   "locale": "Dutch",
+   "scene": "2etage",
+   "records": 184,
+   "script_sites": 56,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "nl",
+   "locale": "Dutch",
+   "scene": "conclusion",
+   "records": 52,
+   "script_sites": 3,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "nl",
+   "locale": "Dutch",
+   "scene": "course",
+   "records": 120,
+   "script_sites": 60,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "nl",
+   "locale": "Dutch",
+   "scene": "labyrinth",
+   "records": 166,
+   "script_sites": 83,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "nl",
+   "locale": "Dutch",
+   "scene": "barn_test",
+   "records": 331,
+   "script_sites": 57,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "nl",
+   "locale": "Dutch",
+   "scene": "bkgd",
+   "records": 26,
+   "script_sites": 2,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "nl",
+   "locale": "Dutch",
+   "scene": "ecurie_int",
+   "records": 102,
+   "script_sites": 22,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "nl",
+   "locale": "Dutch",
+   "scene": "env_ecurie",
+   "records": 166,
+   "script_sites": 73,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "nl",
+   "locale": "Dutch",
+   "scene": "env_etable",
+   "records": 205,
+   "script_sites": 121,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "nl",
+   "locale": "Dutch",
+   "scene": "env_intro",
+   "records": 36,
+   "script_sites": 1,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "nl",
+   "locale": "Dutch",
+   "scene": "env_poulailler",
+   "records": 313,
+   "script_sites": 120,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "nl",
+   "locale": "Dutch",
+   "scene": "envir_maison_lac",
+   "records": 406,
+   "script_sites": 136,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "nl",
+   "locale": "Dutch",
+   "scene": "jardin",
+   "records": 307,
+   "script_sites": 206,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "nl",
+   "locale": "Dutch",
+   "scene": "fix",
+   "records": 151,
+   "script_sites": 0,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "es",
+   "locale": "Italian",
+   "scene": "1etage",
+   "records": 284,
+   "script_sites": 57,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": [
+    2031616,
+    2031617,
+    2031618,
+    2097152,
+    2097153,
+    2162688,
+    2162689,
+    2162690,
+    2162691,
+    2162692,
+    2162693,
+    2162694,
+    2162695,
+    2162696,
+    2162697,
+    2162698,
+    2162699,
+    2162700,
+    2162701,
+    2162702,
+    2162703,
+    2162704,
+    2162705,
+    2162706,
+    2162707,
+    2162708,
+    2162709,
+    2162710,
+    2162711,
+    2162712,
+    2162713,
+    2162714,
+    2162715,
+    2162716,
+    2162717,
+    2162718,
+    2162719,
+    2162720,
+    2162721,
+    2162722,
+    2162723,
+    2162724,
+    2162725,
+    2162726,
+    2162727,
+    2162728,
+    2162729,
+    2162730,
+    2162731,
+    2162732,
+    2162733,
+    2162734,
+    2162735,
+    2162736,
+    2162737,
+    2162738,
+    2162739,
+    2162740,
+    2162741,
+    2162742,
+    2162743,
+    2162744,
+    2162745,
+    2162746,
+    2162747,
+    2162748,
+    2162749,
+    2162750,
+    2162751,
+    2162752,
+    2162753,
+    2162754,
+    2162755,
+    2162756,
+    2162757,
+    2162758,
+    2162759,
+    2162760,
+    2162761,
+    2162762,
+    2162763,
+    2162764,
+    2162765,
+    2162766,
+    2162767,
+    2162768,
+    2162769,
+    2162770,
+    2162771,
+    2162772,
+    2162773,
+    2162774,
+    2162775,
+    2162776,
+    2162777,
+    2228224,
+    2228225,
+    2228226,
+    2228227,
+    2228228,
+    2228229,
+    2228230,
+    2228231,
+    2228232,
+    2228233,
+    2228234,
+    2228235,
+    2293760,
+    2293761,
+    2293762,
+    2293763,
+    2293764,
+    2293765,
+    2293766
+   ]
+  },
+  {
+   "edition": "es",
+   "locale": "Spanish",
+   "scene": "1etage",
+   "records": 284,
+   "script_sites": 57,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "es",
+   "locale": "Italian",
+   "scene": "2etage",
+   "records": 184,
+   "script_sites": 56,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": [
+    2031616,
+    2031617,
+    2031618,
+    2228224,
+    2228225,
+    2228226,
+    2228227,
+    2228228,
+    2228229,
+    2228230,
+    2228231,
+    2228232,
+    2228233,
+    2228234,
+    2228235,
+    2293760,
+    2293761,
+    2293762,
+    2293763,
+    2293764,
+    2293765,
+    2293766,
+    2359296,
+    2359297,
+    2359298,
+    2359299,
+    2359300,
+    2359301,
+    2359302,
+    2359303,
+    2359304,
+    2359305,
+    2359306,
+    2359307,
+    2359308,
+    2359309,
+    2359310,
+    2359311,
+    2359312,
+    2359313,
+    2359314,
+    2359315,
+    2359316,
+    2359317,
+    2359318,
+    2359319,
+    2359320,
+    2359321,
+    2359322,
+    2359323,
+    2359324,
+    2359325,
+    2359326,
+    2359327,
+    2359328,
+    2359329,
+    2359330,
+    2359331,
+    2359332,
+    2359333,
+    2424832
+   ]
+  },
+  {
+   "edition": "es",
+   "locale": "Spanish",
+   "scene": "2etage",
+   "records": 184,
+   "script_sites": 56,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "es",
+   "locale": "Italian",
+   "scene": "conclusion",
+   "records": 52,
+   "script_sites": 3,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": [
+    1966146,
+    1966147,
+    1966148,
+    1966149,
+    1966150,
+    2752512,
+    2752513,
+    2752514,
+    2752515,
+    2752516,
+    2752517,
+    2752518
+   ]
+  },
+  {
+   "edition": "es",
+   "locale": "Spanish",
+   "scene": "conclusion",
+   "records": 52,
+   "script_sites": 3,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "es",
+   "locale": "Italian",
+   "scene": "course",
+   "records": 120,
+   "script_sites": 60,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": [
+    2293760,
+    2293761,
+    2293762,
+    2293763,
+    2293764,
+    2293765,
+    2293766,
+    2818048,
+    2818049,
+    2818050,
+    2818051,
+    2818052,
+    2818053,
+    2818054,
+    2818055,
+    2818056,
+    2818057,
+    2818058,
+    2818059,
+    2818060,
+    2818061,
+    2818062,
+    2818063,
+    2818064,
+    2818065,
+    2818066,
+    2818067,
+    2818068,
+    2818069,
+    2818070,
+    2818071,
+    2818072,
+    2818073,
+    2818074,
+    2818075,
+    2818076,
+    2883584
+   ]
+  },
+  {
+   "edition": "es",
+   "locale": "Spanish",
+   "scene": "course",
+   "records": 120,
+   "script_sites": 60,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "es",
+   "locale": "Italian",
+   "scene": "labyrinth",
+   "records": 166,
+   "script_sites": 83,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": [
+    2031616,
+    2031617,
+    2031618,
+    2293760,
+    2293761,
+    2293762,
+    2293763,
+    2293764,
+    2293765,
+    2293766,
+    2424832,
+    2883584,
+    3145728,
+    3145729,
+    3342336,
+    3407872,
+    3735552,
+    3735553,
+    3735554,
+    3735555,
+    3932160,
+    3932161,
+    3932162,
+    3932163,
+    3932164,
+    3932165,
+    3932166,
+    3932167,
+    3932168,
+    3932169,
+    3932170,
+    3932171,
+    3932172,
+    3932173,
+    3932174,
+    3932175,
+    3932176,
+    3932177,
+    3932178,
+    3932179,
+    3932180,
+    3932181,
+    3932182,
+    3932183,
+    3932184,
+    3932185,
+    3932186,
+    3932187,
+    3932188,
+    3932189,
+    3932190,
+    3932191,
+    3932192,
+    3932193
+   ]
+  },
+  {
+   "edition": "es",
+   "locale": "Spanish",
+   "scene": "labyrinth",
+   "records": 166,
+   "script_sites": 83,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "es",
+   "locale": "Italian",
+   "scene": "barn_test",
+   "records": 331,
+   "script_sites": 57,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": [
+    2031616,
+    2031617,
+    2031618,
+    2293760,
+    2293761,
+    2293762,
+    2293763,
+    2293764,
+    2293765,
+    2293766,
+    2490368,
+    2490369,
+    2490370,
+    2490371,
+    2490372,
+    2490373,
+    2490374,
+    2490375,
+    2490376,
+    2490377,
+    2490378,
+    2490379,
+    2490380,
+    2490381,
+    2490382,
+    2490383,
+    2490384,
+    2490385,
+    2490386,
+    2490387,
+    2490388,
+    2490389,
+    2490390,
+    2490391,
+    2490392,
+    2490393,
+    2490394,
+    2490395,
+    2490396,
+    2490397,
+    2490398,
+    2490399,
+    2490400,
+    2490401,
+    2490402,
+    2490403,
+    2490404,
+    2490405,
+    2490406,
+    2490407,
+    2490408,
+    2490409,
+    2490410,
+    2490411,
+    2490412,
+    2490413,
+    2490414,
+    2490415,
+    2490416,
+    2490417,
+    2490418,
+    2490419,
+    2490420,
+    2490421,
+    2490422,
+    2490423,
+    2490424,
+    2490425,
+    2490426,
+    2490427,
+    2490428,
+    2490429,
+    2490430,
+    2490431,
+    2555904,
+    2621440,
+    2686976
+   ]
+  },
+  {
+   "edition": "es",
+   "locale": "Spanish",
+   "scene": "barn_test",
+   "records": 331,
+   "script_sites": 57,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "es",
+   "locale": "Italian",
+   "scene": "bkgd",
+   "records": 26,
+   "script_sites": 2,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": [
+    1966082,
+    1966083,
+    1966084,
+    1966103,
+    1966104,
+    1966105,
+    1966106,
+    1966107,
+    1966146,
+    1966147,
+    1966148,
+    1966149,
+    1966150
+   ]
+  },
+  {
+   "edition": "es",
+   "locale": "Spanish",
+   "scene": "bkgd",
+   "records": 26,
+   "script_sites": 2,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "es",
+   "locale": "Italian",
+   "scene": "ecurie_int",
+   "records": 102,
+   "script_sites": 22,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": [
+    2031616,
+    2031617,
+    2031618,
+    2293760,
+    2293761,
+    2293762,
+    2293763,
+    2293764,
+    2293765,
+    2293766,
+    2555904,
+    2949120,
+    2949121,
+    2949122,
+    2949123,
+    2949124,
+    2949125,
+    2949126,
+    2949127,
+    2949128,
+    2949129,
+    2949130,
+    2949131,
+    2949132,
+    2949133,
+    2949134,
+    2949135,
+    2949136,
+    2949137,
+    2949138,
+    2949139,
+    3014656
+   ]
+  },
+  {
+   "edition": "es",
+   "locale": "Spanish",
+   "scene": "ecurie_int",
+   "records": 102,
+   "script_sites": 22,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "es",
+   "locale": "Italian",
+   "scene": "env_ecurie",
+   "records": 166,
+   "script_sites": 73,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": [
+    2031616,
+    2031617,
+    2031618,
+    2293760,
+    2293761,
+    2293762,
+    2293763,
+    2293764,
+    2293765,
+    2293766,
+    2883584,
+    3014656,
+    3473408,
+    3473409,
+    3473410,
+    3473411,
+    3473412,
+    3473413,
+    3473414,
+    3473415,
+    3473416,
+    3473417,
+    3473418,
+    3473419,
+    3473420,
+    3473421,
+    3473422,
+    3473423,
+    3473424,
+    3473425,
+    3473426,
+    3473427,
+    3473428,
+    3473429,
+    3473430,
+    3473431,
+    3473432,
+    3473433,
+    3473434,
+    3473435,
+    3473436,
+    3473437,
+    3473438,
+    3473439,
+    3473440,
+    3473441,
+    3473442,
+    3473443,
+    3473444,
+    3473445,
+    3473446,
+    3538944,
+    3538945,
+    3538946,
+    3538947,
+    3538948,
+    3538949,
+    3538950,
+    3538951,
+    3538952,
+    3538953,
+    3538954,
+    3538955,
+    3538956,
+    3538957,
+    3538958,
+    3538959,
+    3538960,
+    3538961,
+    3538962,
+    3538963,
+    3604480
+   ]
+  },
+  {
+   "edition": "es",
+   "locale": "Spanish",
+   "scene": "env_ecurie",
+   "records": 166,
+   "script_sites": 73,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "es",
+   "locale": "Italian",
+   "scene": "env_etable",
+   "records": 205,
+   "script_sites": 121,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": [
+    2031616,
+    2031617,
+    2031618,
+    2293760,
+    2293761,
+    2293762,
+    2293763,
+    2293764,
+    2293765,
+    2293766,
+    2883584,
+    3014656,
+    3342336,
+    3473408,
+    3473409,
+    3473410,
+    3473411,
+    3473412,
+    3473413,
+    3473414,
+    3473415,
+    3473416,
+    3473417,
+    3473418,
+    3473419,
+    3473420,
+    3473421,
+    3473422,
+    3473423,
+    3473424,
+    3473425,
+    3473426,
+    3473427,
+    3473428,
+    3473429,
+    3473430,
+    3473431,
+    3473432,
+    3473433,
+    3473434,
+    3473435,
+    3473436,
+    3473437,
+    3473438,
+    3473439,
+    3473440,
+    3473441,
+    3473442,
+    3473443,
+    3473444,
+    3473445,
+    3473446,
+    3604480,
+    3670016,
+    3670017,
+    3670018,
+    3670019,
+    3670020,
+    3670021,
+    3670022,
+    3670023,
+    3670024,
+    3670025,
+    3670026,
+    3670027,
+    3670028,
+    3670029,
+    3670030,
+    3670031,
+    3670032,
+    3670033,
+    3670034,
+    3670035,
+    3670036,
+    3670037,
+    3670038,
+    3670039,
+    3670040,
+    3670041,
+    3670042,
+    3670043,
+    3670044,
+    3670045,
+    3670046,
+    3670047,
+    3670048,
+    3670049,
+    3670050,
+    3670051,
+    3670052,
+    3670053,
+    3670054,
+    3670055,
+    3670056,
+    3670057,
+    3670058,
+    3670059,
+    3670060,
+    3670061,
+    3670062,
+    3670063,
+    3670064,
+    3670065,
+    3670066,
+    3735552,
+    3735553,
+    3735554,
+    3735555
+   ]
+  },
+  {
+   "edition": "es",
+   "locale": "Spanish",
+   "scene": "env_etable",
+   "records": 205,
+   "script_sites": 121,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "es",
+   "locale": "Italian",
+   "scene": "env_intro",
+   "records": 36,
+   "script_sites": 1,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": [
+    851968,
+    851969,
+    851970,
+    851971,
+    851972
+   ]
+  },
+  {
+   "edition": "es",
+   "locale": "Spanish",
+   "scene": "env_intro",
+   "records": 36,
+   "script_sites": 1,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "es",
+   "locale": "Italian",
+   "scene": "env_poulailler",
+   "records": 313,
+   "script_sites": 120,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": [
+    2031616,
+    2031617,
+    2031618,
+    2293760,
+    2293761,
+    2293762,
+    2293763,
+    2293764,
+    2293765,
+    2293766,
+    2621440,
+    2883584,
+    3211264,
+    3342336,
+    3407872,
+    3473408,
+    3473409,
+    3473410,
+    3473411,
+    3473412,
+    3473413,
+    3473414,
+    3473415,
+    3473416,
+    3473417,
+    3473418,
+    3473419,
+    3473420,
+    3473421,
+    3473422,
+    3473423,
+    3473424,
+    3473425,
+    3473426,
+    3473427,
+    3473428,
+    3473429,
+    3473430,
+    3473431,
+    3473432,
+    3473433,
+    3473434,
+    3473435,
+    3473436,
+    3473437,
+    3473438,
+    3473439,
+    3473440,
+    3473441,
+    3473442,
+    3473443,
+    3473444,
+    3473445,
+    3473446,
+    3801088,
+    3801089,
+    3801090,
+    3801091,
+    3801092,
+    3801093,
+    3801094,
+    3801095,
+    3801096,
+    3801097,
+    3801098,
+    3801099,
+    3801100,
+    3801101,
+    3801102,
+    3801103,
+    3801104,
+    3801105,
+    3801106,
+    3801107,
+    3801108,
+    3801109,
+    3801110,
+    3801111,
+    3801112,
+    3801113,
+    3801114,
+    3801115,
+    3801116,
+    3801117,
+    3801118,
+    3801119,
+    3801120,
+    3801121,
+    3801122,
+    3801123,
+    3801124,
+    3801125,
+    3801126,
+    3801127,
+    3801128,
+    3801129,
+    3801130,
+    3801131,
+    3801132,
+    3801133,
+    3801134,
+    3801135,
+    3801136,
+    3801137,
+    3801138,
+    3801139,
+    3801140,
+    3801141,
+    3801142,
+    3801143,
+    3801144
+   ]
+  },
+  {
+   "edition": "es",
+   "locale": "Spanish",
+   "scene": "env_poulailler",
+   "records": 313,
+   "script_sites": 120,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "es",
+   "locale": "Italian",
+   "scene": "envir_maison_lac",
+   "records": 404,
+   "script_sites": 136,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": [
+    2031616,
+    2031617,
+    2031618,
+    2097152,
+    2097153,
+    2293760,
+    2293761,
+    2293762,
+    2293763,
+    2293764,
+    2293765,
+    2293766,
+    2686976,
+    2883584,
+    3080192,
+    3080193,
+    3080194,
+    3080195,
+    3080196,
+    3080197,
+    3080198,
+    3080199,
+    3080200,
+    3080201,
+    3080202,
+    3080203,
+    3080204,
+    3080205,
+    3080206,
+    3080207,
+    3080208,
+    3080209,
+    3080210,
+    3080211,
+    3080212,
+    3080213,
+    3080214,
+    3080215,
+    3080216,
+    3080217,
+    3080218,
+    3080219,
+    3080220,
+    3080221,
+    3080222,
+    3080223,
+    3080224,
+    3080225,
+    3080226,
+    3080227,
+    3080228,
+    3080229,
+    3080230,
+    3080231,
+    3080232,
+    3080233,
+    3080234,
+    3080235,
+    3080236,
+    3080237,
+    3080238,
+    3080239,
+    3080240,
+    3080241,
+    3080242,
+    3080243,
+    3080244,
+    3080245,
+    3080246,
+    3080247,
+    3080248,
+    3080249,
+    3080250,
+    3080251,
+    3080252,
+    3080253,
+    3080254,
+    3080255,
+    3080256,
+    3080257,
+    3080258,
+    3080259,
+    3080260,
+    3080261,
+    3080262,
+    3080263,
+    3080264,
+    3080265,
+    3080266,
+    3080267,
+    3080268,
+    3080269,
+    3080270,
+    3080271,
+    3080272,
+    3080273,
+    3080274,
+    3080275,
+    3080276,
+    3080277,
+    3080278,
+    3080279,
+    3080280,
+    3080281,
+    3080282,
+    3080283,
+    3080284,
+    3080285,
+    3080286,
+    3080287,
+    3080288,
+    3080289,
+    3080290,
+    3080291,
+    3080292,
+    3080293,
+    3080294,
+    3080295,
+    3080296,
+    3080297,
+    3080298,
+    3080299,
+    3080300,
+    3080301,
+    3080302,
+    3080303,
+    3080304,
+    3080305,
+    3080306,
+    3080307,
+    3080308,
+    3080309,
+    3080310,
+    3080311,
+    3080312,
+    3080313,
+    3080314,
+    3080315,
+    3080316,
+    3080317,
+    3080318,
+    3080319,
+    3080320,
+    3080321,
+    3080322,
+    3080323,
+    3080324,
+    3080325,
+    3080326,
+    3080327,
+    3080328,
+    3080329,
+    3080330,
+    3080331,
+    3080332,
+    3080333,
+    3080334,
+    3080335,
+    3080336,
+    3080337,
+    3080338,
+    3080339,
+    3080340,
+    3080341,
+    3080342,
+    3080343,
+    3080344,
+    3145728,
+    3145729,
+    3211264,
+    3276800,
+    3276801,
+    3276802,
+    3276803,
+    3276804,
+    3342336,
+    3407872
+   ]
+  },
+  {
+   "edition": "es",
+   "locale": "Spanish",
+   "scene": "envir_maison_lac",
+   "records": 406,
+   "script_sites": 136,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "es",
+   "locale": "Italian",
+   "scene": "jardin",
+   "records": 307,
+   "script_sites": 206,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": [
+    2031616,
+    2031617,
+    2031618,
+    2293760,
+    2293761,
+    2293762,
+    2293763,
+    2293764,
+    2293765,
+    2293766,
+    3276800,
+    3276801,
+    3276802,
+    3276803,
+    3276804,
+    3866624,
+    3866625,
+    3866626,
+    3866627,
+    3866628,
+    3866629,
+    3866630,
+    3866631,
+    3866632,
+    3866633,
+    3866634,
+    3866635,
+    3866636,
+    3866637,
+    3866638,
+    3866639,
+    3866640,
+    3866641,
+    3866642,
+    3866643,
+    3866644,
+    3866645,
+    3866646,
+    3866647,
+    3866648,
+    3866649,
+    3866650,
+    3866651,
+    3866652,
+    3866653,
+    3866654,
+    3866655,
+    3866656,
+    3866657,
+    3866658,
+    3866659,
+    3866660,
+    3866661,
+    3866662,
+    3866663,
+    3866664,
+    3866665,
+    3866666,
+    3866667,
+    3866668,
+    3866669,
+    3866670,
+    3866671,
+    3866672,
+    3866673,
+    3866674,
+    3866675
+   ]
+  },
+  {
+   "edition": "es",
+   "locale": "Italian",
+   "scene": "fix",
+   "records": 151,
+   "script_sites": 0,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": [
+    1966080,
+    1966081,
+    1966085,
+    1966086,
+    1966087,
+    1966088,
+    1966089,
+    1966090,
+    1966091,
+    1966092,
+    1966093,
+    1966094,
+    1966095,
+    1966096,
+    1966097,
+    1966098,
+    1966099,
+    1966100,
+    1966101,
+    1966102,
+    1966108,
+    1966109,
+    1966110,
+    1966111,
+    1966112,
+    1966113,
+    1966114,
+    1966115,
+    1966116,
+    1966117,
+    1966118,
+    1966119,
+    1966120,
+    1966121,
+    1966122,
+    1966123,
+    1966124,
+    1966125,
+    1966126,
+    1966127,
+    1966128,
+    1966129,
+    1966130,
+    1966131,
+    1966132,
+    1966133,
+    1966134,
+    1966135,
+    1966136,
+    1966137,
+    1966138,
+    1966139,
+    1966140,
+    1966141,
+    1966142,
+    1966143,
+    1966144,
+    1966145
+   ]
+  },
+  {
+   "edition": "es",
+   "locale": "Spanish",
+   "scene": "jardin",
+   "records": 307,
+   "script_sites": 206,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "es",
+   "locale": "Spanish",
+   "scene": "fix",
+   "records": 151,
+   "script_sites": 0,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "pt",
+   "locale": "Brazil",
+   "scene": "1etage",
+   "records": 284,
+   "script_sites": 57,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "pt",
+   "locale": "Brazil",
+   "scene": "2etage",
+   "records": 184,
+   "script_sites": 56,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "pt",
+   "locale": "Brazil",
+   "scene": "conclusion",
+   "records": 52,
+   "script_sites": 3,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "pt",
+   "locale": "Brazil",
+   "scene": "course",
+   "records": 120,
+   "script_sites": 60,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "pt",
+   "locale": "Brazil",
+   "scene": "labyrinth",
+   "records": 166,
+   "script_sites": 83,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "pt",
+   "locale": "Brazil",
+   "scene": "barn_test",
+   "records": 331,
+   "script_sites": 57,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "pt",
+   "locale": "Brazil",
+   "scene": "bkgd",
+   "records": 26,
+   "script_sites": 2,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "pt",
+   "locale": "Brazil",
+   "scene": "ecurie_int",
+   "records": 102,
+   "script_sites": 22,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "pt",
+   "locale": "Brazil",
+   "scene": "env_ecurie",
+   "records": 166,
+   "script_sites": 73,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "pt",
+   "locale": "Brazil",
+   "scene": "env_etable",
+   "records": 205,
+   "script_sites": 121,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "pt",
+   "locale": "Brazil",
+   "scene": "env_intro",
+   "records": 36,
+   "script_sites": 1,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "pt",
+   "locale": "Brazil",
+   "scene": "env_poulailler",
+   "records": 313,
+   "script_sites": 120,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "pt",
+   "locale": "Brazil",
+   "scene": "envir_maison_lac",
+   "records": 406,
+   "script_sites": 136,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "pt",
+   "locale": "Brazil",
+   "scene": "jardin",
+   "records": 307,
+   "script_sites": 206,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  },
+  {
+   "edition": "pt",
+   "locale": "Brazil",
+   "scene": "fix",
+   "records": 151,
+   "script_sites": 0,
+   "unmatched_script_sites": 0,
+   "missing_bank_events": []
+  }
+ ]
+}

@@ -1,0 +1,392 @@
+[
+  {
+    "capture": "de",
+    "original_speech_id": "ALXXXX07",
+    "locale_comparison": {
+      "en": [
+        {
+          "window_seconds": 7.4251,
+          "estimated_onset_seconds": -0.7078,
+          "score": 0.2141
+        },
+        {
+          "window_seconds": 7.9462,
+          "estimated_onset_seconds": 4.4495,
+          "score": 0.1805
+        }
+      ],
+      "fr": [
+        {
+          "window_seconds": 3.8799,
+          "estimated_onset_seconds": 2.9888,
+          "score": 0.1957
+        },
+        {
+          "window_seconds": 6.9858,
+          "estimated_onset_seconds": 0.7621,
+          "score": 0.2879
+        }
+      ],
+      "de": [
+        {
+          "window_seconds": 1.4415,
+          "estimated_onset_seconds": 3.7495,
+          "score": 0.994
+        },
+        {
+          "window_seconds": 8.966,
+          "estimated_onset_seconds": 3.7356,
+          "score": 0.845
+        }
+      ],
+      "es": [
+        {
+          "window_seconds": 6.135,
+          "estimated_onset_seconds": 3.3088,
+          "score": 0.2927
+        },
+        {
+          "window_seconds": 6.8979,
+          "estimated_onset_seconds": -1.2953,
+          "score": 0.2769
+        }
+      ],
+      "pt-BR": [
+        {
+          "window_seconds": 3.6952,
+          "estimated_onset_seconds": -1.5318,
+          "score": 0.2182
+        },
+        {
+          "window_seconds": 12.758,
+          "estimated_onset_seconds": -10.7946,
+          "score": 0.3668
+        }
+      ],
+      "nl": [
+        {
+          "window_seconds": 2.7658,
+          "estimated_onset_seconds": 6.1582,
+          "score": 0.3094
+        },
+        {
+          "window_seconds": 10.2122,
+          "estimated_onset_seconds": 2.4359,
+          "score": 0.2579
+        }
+      ]
+    }
+  },
+  {
+    "capture": "en",
+    "original_speech_id": "ALXXXX07",
+    "locale_comparison": {
+      "en": [
+        {
+          "window_seconds": 7.4251,
+          "estimated_onset_seconds": 4.0346,
+          "score": 0.9836
+        },
+        {
+          "window_seconds": 7.9462,
+          "estimated_onset_seconds": 4.0325,
+          "score": 0.6871
+        }
+      ],
+      "fr": [
+        {
+          "window_seconds": 3.8799,
+          "estimated_onset_seconds": -2.6309,
+          "score": 0.2669
+        },
+        {
+          "window_seconds": 6.9858,
+          "estimated_onset_seconds": 0.9604,
+          "score": 0.289
+        }
+      ],
+      "de": [
+        {
+          "window_seconds": 1.4415,
+          "estimated_onset_seconds": 17.8572,
+          "score": 0.3051
+        },
+        {
+          "window_seconds": 8.966,
+          "estimated_onset_seconds": 7.3195,
+          "score": 0.3386
+        }
+      ],
+      "es": [
+        {
+          "window_seconds": 6.135,
+          "estimated_onset_seconds": 9.778,
+          "score": 0.181
+        },
+        {
+          "window_seconds": 6.8979,
+          "estimated_onset_seconds": 9.8362,
+          "score": 0.2593
+        }
+      ],
+      "pt-BR": [
+        {
+          "window_seconds": 3.6952,
+          "estimated_onset_seconds": 7.577,
+          "score": 0.2925
+        },
+        {
+          "window_seconds": 12.758,
+          "estimated_onset_seconds": -11.1228,
+          "score": 0.5717
+        }
+      ],
+      "nl": [
+        {
+          "window_seconds": 2.7658,
+          "estimated_onset_seconds": 8.5677,
+          "score": 0.3538
+        },
+        {
+          "window_seconds": 10.2122,
+          "estimated_onset_seconds": -8.1824,
+          "score": 0.2752
+        }
+      ]
+    }
+  },
+  {
+    "capture": "es",
+    "original_speech_id": "ALXXXX07",
+    "locale_comparison": {
+      "en": [
+        {
+          "window_seconds": 7.4251,
+          "estimated_onset_seconds": -1.7536,
+          "score": 0.3722
+        },
+        {
+          "window_seconds": 7.9462,
+          "estimated_onset_seconds": 5.7439,
+          "score": 0.2631
+        }
+      ],
+      "fr": [
+        {
+          "window_seconds": 3.8799,
+          "estimated_onset_seconds": 10.6742,
+          "score": 0.3708
+        },
+        {
+          "window_seconds": 6.9858,
+          "estimated_onset_seconds": 1.5481,
+          "score": 0.2256
+        }
+      ],
+      "de": [
+        {
+          "window_seconds": 1.4415,
+          "estimated_onset_seconds": -0.1251,
+          "score": 0.2246
+        },
+        {
+          "window_seconds": 8.966,
+          "estimated_onset_seconds": 6.4278,
+          "score": 0.3372
+        }
+      ],
+      "es": [
+        {
+          "window_seconds": 6.135,
+          "estimated_onset_seconds": 4.223,
+          "score": 0.6441
+        },
+        {
+          "window_seconds": 6.8979,
+          "estimated_onset_seconds": 4.2239,
+          "score": 0.9657
+        }
+      ],
+      "pt-BR": [
+        {
+          "window_seconds": 3.6952,
+          "estimated_onset_seconds": 0.4346,
+          "score": 0.2192
+        },
+        {
+          "window_seconds": 12.758,
+          "estimated_onset_seconds": -11.1674,
+          "score": 0.2863
+        }
+      ],
+      "nl": [
+        {
+          "window_seconds": 2.7658,
+          "estimated_onset_seconds": 1.4132,
+          "score": 0.4435
+        },
+        {
+          "window_seconds": 10.2122,
+          "estimated_onset_seconds": -1.4821,
+          "score": 0.3018
+        }
+      ]
+    }
+  },
+  {
+    "capture": "fr",
+    "original_speech_id": "ALXXXX07",
+    "locale_comparison": {
+      "en": [
+        {
+          "window_seconds": 7.4251,
+          "estimated_onset_seconds": 7.531,
+          "score": 0.2108
+        },
+        {
+          "window_seconds": 7.9462,
+          "estimated_onset_seconds": -0.4007,
+          "score": 0.2445
+        }
+      ],
+      "fr": [
+        {
+          "window_seconds": 3.8799,
+          "estimated_onset_seconds": 4.1533,
+          "score": 0.7562
+        },
+        {
+          "window_seconds": 6.9858,
+          "estimated_onset_seconds": 4.1465,
+          "score": 0.745
+        }
+      ],
+      "de": [
+        {
+          "window_seconds": 1.4415,
+          "estimated_onset_seconds": 16.3479,
+          "score": 0.414
+        },
+        {
+          "window_seconds": 8.966,
+          "estimated_onset_seconds": 8.8562,
+          "score": 0.3705
+        }
+      ],
+      "es": [
+        {
+          "window_seconds": 6.135,
+          "estimated_onset_seconds": 2.718,
+          "score": 0.2685
+        },
+        {
+          "window_seconds": 6.8979,
+          "estimated_onset_seconds": -2.4198,
+          "score": 0.2375
+        }
+      ],
+      "pt-BR": [
+        {
+          "window_seconds": 3.6952,
+          "estimated_onset_seconds": 1.5941,
+          "score": 0.2448
+        },
+        {
+          "window_seconds": 12.758,
+          "estimated_onset_seconds": -10.2853,
+          "score": 0.3481
+        }
+      ],
+      "nl": [
+        {
+          "window_seconds": 2.7658,
+          "estimated_onset_seconds": 2.5751,
+          "score": 0.3281
+        },
+        {
+          "window_seconds": 10.2122,
+          "estimated_onset_seconds": -4.9334,
+          "score": 0.2863
+        }
+      ]
+    }
+  },
+  {
+    "capture": "pt-BR",
+    "original_speech_id": "ALXXXX07",
+    "locale_comparison": {
+      "en": [
+        {
+          "window_seconds": 7.4251,
+          "estimated_onset_seconds": -1.6878,
+          "score": 0.258
+        },
+        {
+          "window_seconds": 7.9462,
+          "estimated_onset_seconds": 0.1085,
+          "score": 0.2205
+        }
+      ],
+      "fr": [
+        {
+          "window_seconds": 3.8799,
+          "estimated_onset_seconds": 12.6689,
+          "score": 0.3263
+        },
+        {
+          "window_seconds": 6.9858,
+          "estimated_onset_seconds": 7.866,
+          "score": 0.415
+        }
+      ],
+      "de": [
+        {
+          "window_seconds": 1.4415,
+          "estimated_onset_seconds": 13.049,
+          "score": 0.3088
+        },
+        {
+          "window_seconds": 8.966,
+          "estimated_onset_seconds": -2.7777,
+          "score": 0.3951
+        }
+      ],
+      "es": [
+        {
+          "window_seconds": 6.135,
+          "estimated_onset_seconds": 2.4824,
+          "score": 0.205
+        },
+        {
+          "window_seconds": 6.8979,
+          "estimated_onset_seconds": 2.1563,
+          "score": 0.3154
+        }
+      ],
+      "pt-BR": [
+        {
+          "window_seconds": 3.6952,
+          "estimated_onset_seconds": 4.2146,
+          "score": 0.6982
+        },
+        {
+          "window_seconds": 12.758,
+          "estimated_onset_seconds": 4.1934,
+          "score": 0.9815
+        }
+      ],
+      "nl": [
+        {
+          "window_seconds": 2.7658,
+          "estimated_onset_seconds": 5.1931,
+          "score": 0.4497
+        },
+        {
+          "window_seconds": 10.2122,
+          "estimated_onset_seconds": 1.0561,
+          "score": 0.3161
+        }
+      ]
+    }
+  }
+]

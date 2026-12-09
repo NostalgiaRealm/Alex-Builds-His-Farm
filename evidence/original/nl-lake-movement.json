@@ -1,0 +1,57 @@
+[
+  {
+    "action": "initial",
+    "scene": "envir_maison_lac",
+    "actor": "0x2e7fbf8",
+    "translation": [
+      54.01609802246094,
+      7.977456569671631,
+      -4.463357448577881
+    ],
+    "time": 23528.995311384
+  },
+  {
+    "action": "Left held",
+    "scene": "envir_maison_lac",
+    "actor": "0x2e7fbf8",
+    "translation": [
+      54.01609802246094,
+      7.977456569671631,
+      -4.463356971740723
+    ],
+    "time": 23529.796857035
+  },
+  {
+    "action": "Left released",
+    "scene": "envir_maison_lac",
+    "actor": "0x2e7fbf8",
+    "translation": [
+      54.01609802246094,
+      7.977456569671631,
+      -4.463357448577881
+    ],
+    "time": 23530.148517507
+  },
+  {
+    "action": "Up held",
+    "scene": "envir_maison_lac",
+    "actor": "0x2e7fbf8",
+    "translation": [
+      54.13614273071289,
+      6.80161714553833,
+      -4.134829998016357
+    ],
+    "time": 23530.950619146
+  },
+  {
+    "action": "Up released",
+    "scene": "envir_maison_lac",
+    "actor": "0x2e7fbf8",
+    "translation": [
+      54.18378448486328,
+      6.316030979156494,
+      -4.005325794219971
+    ],
+    "time": 23531.302623177
+  }
+]

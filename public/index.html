@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f5f2e7"><title>Alex Builds His Farm • Playmobil</title><link rel="icon" href="media/alex.png"><link rel="stylesheet" href="src/web/game.css"></head>
+<body>
+<main id="chooser">
+  <article class="card">
+    <div class="art"><img src="media/farm.webp" alt=""><span class="brand">playmobil</span></div>
+    <section class="languages" aria-labelledby="title">
+      <h1 id="title">Alex Builds His Farm</h1>
+      <fieldset><legend id="prompt">Choose your language</legend><div id="options"></div></fieldset>
+      <button id="play" class="primary">Play <span aria-hidden="true">→</span></button>
+    </section>
+  </article>
+</main>
+<main id="player" hidden>
+  <div id="stage"></div>
+  <video id="logo" playsinline preload="none" hidden></video>
+  <div id="status" role="status" hidden></div>
+  <nav id="toolbar"><button id="switch" aria-label="Languages">文 / A</button><button id="settings" aria-label="Display settings">⚙</button><button id="fullscreen" aria-label="Fullscreen">⛶</button></nav>
+  <button id="skip" hidden><span></span><i></i></button>
+  <div id="touch">
+    <div class="dpad"><button data-scan="200" class="up">▲</button><button data-scan="203" class="left">◀</button><button data-scan="208" class="down">▼</button><button data-scan="205" class="right">▶</button></div>
+    <div class="actions"><button data-scan="1">Esc</button><button data-scan="57" id="select"></button><button data-scan="28" id="use"></button><button id="keyboard" aria-label="Keyboard">⌨</button><button data-scan="15">Tab</button><button data-scan="42">⇧</button></div>
+  </div>
+  <input id="typing" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Name">
+  <dialog id="panel"><form method="dialog">
+    <h2 id="display-title"></h2>
+    <label><span id="resolution-label"></span><select id="resolution"><option value="auto"></option><option>640×480</option><option>1280×720</option><option>1920×1080</option><option>2560×1440</option></select></label>
+    <label><span id="scale-label"></span><select id="scale"></select></label>
+    <label><span>MSAA</span><select id="msaa"></select></label>
+    <output id="effective"></output>
+    <div class="footer"><button id="cancel" value="cancel"></button><button id="apply" value="apply" class="primary"></button></div>
+  </form></dialog>
+</main>
+<script type="module" src="src/web/main.js"></script>
+</body></html>

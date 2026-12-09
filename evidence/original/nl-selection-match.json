@@ -1,0 +1,25 @@
+{
+  "locale": "nl",
+  "recording": "evidence/original/nl-dog-sequence.flac",
+  "recording_seconds": 17.96,
+  "analysis_rate": 11025,
+  "rows": [
+    {
+      "asset": "working-media/discs/nl/gamedata/world/Sound/Dutch/ALXXXX07.MPU",
+      "sha256": "fd8ce5ed731976954c474db2ac2c2799475e702a3230e38abc2052a3579971ab",
+      "duration_seconds": 13.168,
+      "windows": [
+        {
+          "window_seconds": 2.7658,
+          "estimated_onset_seconds": 3.1766,
+          "score": 0.5967
+        },
+        {
+          "window_seconds": 10.2122,
+          "estimated_onset_seconds": 3.1659,
+          "score": 0.9716
+        }
+      ]
+    }
+  ]
+}

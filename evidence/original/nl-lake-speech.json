@@ -1,0 +1,91 @@
+{
+  "recording": "evidence/original/nl-lake-action.s16le",
+  "asset_folder": "work/wine/prefix/drive_c/UbiSoft/Alex op de Boerderij/Gamedata/World/Sound/Dutch",
+  "assets_compared": 907,
+  "strongest_results": [
+    {
+      "file": "Alxxxx04.MPU",
+      "sha256": "123072889bec246cf7ebcb8be56d4446516660d5dceca4d89d86d6b9fb2756cd",
+      "best_correlation": 0.98673,
+      "aligned_windows_over_0_4": 18,
+      "recording_offset_seconds": -12.5357
+    },
+    {
+      "file": "Alxxxx45.MPU",
+      "sha256": "6d992527ce6c8a5142214d91c996d74a336314b1bbec2a22dcb89b6527ece67a",
+      "best_correlation": 0.71977,
+      "aligned_windows_over_0_4": 1,
+      "recording_offset_seconds": -11.1929
+    },
+    {
+      "file": "ALJJTT04.mpu",
+      "sha256": "29f17f1dfdea976881b6f9907617f41719ab5a37df419d1a40b8b0fb48eb7785",
+      "best_correlation": 0.68893,
+      "aligned_windows_over_0_4": 1,
+      "recording_offset_seconds": -16.9794
+    },
+    {
+      "file": "ALAACN10.mpu",
+      "sha256": "76a8ed1a805af4376ad251516aeee098efcd14a46b1c7721f876a5b0273f3156",
+      "best_correlation": 0.68307,
+      "aligned_windows_over_0_4": 1,
+      "recording_offset_seconds": -19.9915
+    },
+    {
+      "file": "SAAAJP03.mpu",
+      "sha256": "332aba9804f9c9ba96b66deba0c3a1bf356a19ed0e2b9abe04132831d6884111",
+      "best_correlation": 0.67185,
+      "aligned_windows_over_0_4": 1,
+      "recording_offset_seconds": -14.3557
+    },
+    {
+      "file": "Alaalv31.apm",
+      "sha256": "f48f6b8ecf324230f75d1c8e4da732d40fd66e70e27079969b8ceaeebd28d8f5",
+      "best_correlation": 0.67045,
+      "aligned_windows_over_0_4": 2,
+      "recording_offset_seconds": 3.2648
+    },
+    {
+      "file": "Alxxxx38.MPU",
+      "sha256": "4ea124b2a678fded1ef41b03a22738356ad669aab7f6d6180f638a43342eecb7",
+      "best_correlation": 0.66584,
+      "aligned_windows_over_0_4": 1,
+      "recording_offset_seconds": 6.0359
+    },
+    {
+      "file": "ALJJCN37.mpu",
+      "sha256": "8fb2c23e8171904f0f2eefa861bd648a6de6b49203ee3465ff0c5097d0a78cf0",
+      "best_correlation": 0.6522,
+      "aligned_windows_over_0_4": 2,
+      "recording_offset_seconds": -7.992
+    },
+    {
+      "file": "Alxxxx20.MPU",
+      "sha256": "1915f79e0f08d32c6b1988d93516da8102cba560a04b0c93e82dd6550b66c529",
+      "best_correlation": 0.65094,
+      "aligned_windows_over_0_4": 1,
+      "recording_offset_seconds": 6.1992
+    },
+    {
+      "file": "Alxxxx41.MPU",
+      "sha256": "4eeae587ff9291beb8a57b3feea25b33cd45fc7599b5da10d1308062dbc0fb56",
+      "best_correlation": 0.63233,
+      "aligned_windows_over_0_4": 1,
+      "recording_offset_seconds": -17.0609
+    },
+    {
+      "file": "ALAAMA50.mpu",
+      "sha256": "f482b551b86da33e5121e47a6d6fc1ccc6a0c2d265349287c16b1dfc602d5e88",
+      "best_correlation": 0.62834,
+      "aligned_windows_over_0_4": 1,
+      "recording_offset_seconds": 2.0731
+    },
+    {
+      "file": "Gmxxxx01.MPU",
+      "sha256": "74ab15ed60e0af68885aa826580330732b098e40015319b019a2b3f9ecf5f29b",
+      "best_correlation": 0.62508,
+      "aligned_windows_over_0_4": 1,
+      "recording_offset_seconds": -11.9345
+    }
+  ]
+}

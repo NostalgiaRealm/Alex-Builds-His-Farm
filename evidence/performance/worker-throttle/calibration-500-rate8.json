@@ -1,0 +1,730 @@
+{
+  "version": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/158.0.8127.107",
+    "revision": "@03768130ff041b65ae5b9ec12e4f1902756ffb44",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "jsVersion": "15.8.62.84"
+  },
+  "selected": {
+    "pid": 314971,
+    "tid": 315001,
+    "comm": "DedicatedWorker"
+  },
+  "runMicroseconds": 500,
+  "controllerRate": 8,
+  "calibration": [],
+  "ratios": {
+    "js": 8.129511677636534,
+    "wasm": 8.318376068259559,
+    "wasm-short": 8.106382973107642,
+    "timer": 1,
+    "timer16": 1
+  },
+  "samples": [
+    {
+      "mode": "baseline",
+      "worker": [
+        {
+          "kind": "js",
+          "ms": 47.29999999701977,
+          "epochDelta": 48,
+          "x": -288021375
+        },
+        {
+          "kind": "js",
+          "ms": 45.600000001490116,
+          "epochDelta": 46,
+          "x": -288021375
+        },
+        {
+          "kind": "js",
+          "ms": 45,
+          "epochDelta": 45,
+          "x": -288021375
+        },
+        {
+          "kind": "js",
+          "ms": 47.100000001490116,
+          "epochDelta": 48,
+          "x": -288021375
+        },
+        {
+          "kind": "js",
+          "ms": 46.399999998509884,
+          "epochDelta": 46,
+          "x": -288021375
+        },
+        {
+          "kind": "wasm",
+          "ms": 50.399999998509884,
+          "epochDelta": 51,
+          "x": -288021375
+        },
+        {
+          "kind": "wasm",
+          "ms": 46.899999998509884,
+          "epochDelta": 47,
+          "x": -288021375
+        },
+        {
+          "kind": "wasm",
+          "ms": 47.400000002235174,
+          "epochDelta": 48,
+          "x": -288021375
+        },
+        {
+          "kind": "wasm",
+          "ms": 47.19999999925494,
+          "epochDelta": 47,
+          "x": -288021375
+        },
+        {
+          "kind": "wasm",
+          "ms": 46.900000002235174,
+          "epochDelta": 47,
+          "x": -288021375
+        },
+        {
+          "kind": "wasm-short",
+          "ms": 4.700000002980232,
+          "epochDelta": 5,
+          "x": -212796095
+        },
+        {
+          "kind": "wasm-short",
+          "ms": 4.800000000745058,
+          "epochDelta": 4,
+          "x": -212796095
+        },
+        {
+          "kind": "wasm-short",
+          "ms": 4.899999998509884,
+          "epochDelta": 5,
+          "x": -212796095
+        },
+        {
+          "kind": "wasm-short",
+          "ms": 4.900000002235174,
+          "epochDelta": 5,
+          "x": -212796095
+        },
+        {
+          "kind": "wasm-short",
+          "ms": 4.800000000745058,
+          "epochDelta": 4,
+          "x": -212796095
+        },
+        {
+          "kind": "timer",
+          "ms": 100.19999999925494,
+          "epochDelta": 100
+        },
+        {
+          "kind": "timer",
+          "ms": 100,
+          "epochDelta": 100
+        },
+        {
+          "kind": "timer",
+          "ms": 100,
+          "epochDelta": 100
+        },
+        {
+          "kind": "timer",
+          "ms": 100,
+          "epochDelta": 100
+        },
+        {
+          "kind": "timer",
+          "ms": 100.10000000149012,
+          "epochDelta": 100
+        },
+        {
+          "kind": "timer16",
+          "ms": 16.100000001490116,
+          "epochDelta": 16
+        },
+        {
+          "kind": "timer16",
+          "ms": 16.099999997764826,
+          "epochDelta": 16
+        },
+        {
+          "kind": "timer16",
+          "ms": 16,
+          "epochDelta": 16
+        },
+        {
+          "kind": "timer16",
+          "ms": 16.100000001490116,
+          "epochDelta": 16
+        },
+        {
+          "kind": "timer16",
+          "ms": 16.100000001490116,
+          "epochDelta": 17
+        }
+      ],
+      "main": [
+        {
+          "ms": 47.79999999701977,
+          "x": -288021375
+        },
+        {
+          "ms": 47.19999999925494,
+          "x": -288021375
+        },
+        {
+          "ms": 47.600000001490116,
+          "x": -288021375
+        },
+        {
+          "ms": 47.599999997764826,
+          "x": -288021375
+        }
+      ],
+      "controller": null
+    },
+    {
+      "mode": "page8",
+      "worker": [
+        {
+          "kind": "js",
+          "ms": 47,
+          "epochDelta": 47,
+          "x": -288021375
+        },
+        {
+          "kind": "js",
+          "ms": 46.80000000074506,
+          "epochDelta": 47,
+          "x": -288021375
+        },
+        {
+          "kind": "js",
+          "ms": 48.5,
+          "epochDelta": 48,
+          "x": -288021375
+        },
+        {
+          "kind": "js",
+          "ms": 47.19999999925494,
+          "epochDelta": 48,
+          "x": -288021375
+        },
+        {
+          "kind": "js",
+          "ms": 47.099999997764826,
+          "epochDelta": 47,
+          "x": -288021375
+        },
+        {
+          "kind": "wasm",
+          "ms": 46.80000000074506,
+          "epochDelta": 46,
+          "x": -288021375
+        },
+        {
+          "kind": "wasm",
+          "ms": 46.80000000074506,
+          "epochDelta": 47,
+          "x": -288021375
+        },
+        {
+          "kind": "wasm",
+          "ms": 46.80000000074506,
+          "epochDelta": 47,
+          "x": -288021375
+        },
+        {
+          "kind": "wasm",
+          "ms": 46.5,
+          "epochDelta": 46,
+          "x": -288021375
+        },
+        {
+          "kind": "wasm",
+          "ms": 49.80000000074506,
+          "epochDelta": 49,
+          "x": -288021375
+        },
+        {
+          "kind": "wasm-short",
+          "ms": 4.700000002980232,
+          "epochDelta": 4,
+          "x": -212796095
+        },
+        {
+          "kind": "wasm-short",
+          "ms": 4.899999998509884,
+          "epochDelta": 5,
+          "x": -212796095
+        },
+        {
+          "kind": "wasm-short",
+          "ms": 4.799999997019768,
+          "epochDelta": 5,
+          "x": -212796095
+        },
+        {
+          "kind": "wasm-short",
+          "ms": 4.5,
+          "epochDelta": 5,
+          "x": -212796095
+        },
+        {
+          "kind": "wasm-short",
+          "ms": 4.300000000745058,
+          "epochDelta": 4,
+          "x": -212796095
+        },
+        {
+          "kind": "timer",
+          "ms": 100.10000000149012,
+          "epochDelta": 100
+        },
+        {
+          "kind": "timer",
+          "ms": 100,
+          "epochDelta": 100
+        },
+        {
+          "kind": "timer",
+          "ms": 100,
+          "epochDelta": 100
+        },
+        {
+          "kind": "timer",
+          "ms": 100.09999999776483,
+          "epochDelta": 100
+        },
+        {
+          "kind": "timer",
+          "ms": 100.10000000149012,
+          "epochDelta": 100
+        },
+        {
+          "kind": "timer16",
+          "ms": 16.100000001490116,
+          "epochDelta": 16
+        },
+        {
+          "kind": "timer16",
+          "ms": 16.199999999254942,
+          "epochDelta": 16
+        },
+        {
+          "kind": "timer16",
+          "ms": 16.099999997764826,
+          "epochDelta": 16
+        },
+        {
+          "kind": "timer16",
+          "ms": 16.099999997764826,
+          "epochDelta": 16
+        },
+        {
+          "kind": "timer16",
+          "ms": 16,
+          "epochDelta": 16
+        }
+      ],
+      "main": [
+        {
+          "ms": 365.1000000014901,
+          "x": -288021375
+        },
+        {
+          "ms": 365.80000000074506,
+          "x": -288021375
+        },
+        {
+          "ms": 365.69999999925494,
+          "x": -288021375
+        },
+        {
+          "ms": 365.6000000014901,
+          "x": -288021375
+        }
+      ],
+      "controller": null
+    },
+    {
+      "mode": "page8-worker8",
+      "worker": [
+        {
+          "kind": "js",
+          "ms": 374.3999999985099,
+          "epochDelta": 375,
+          "x": -288021375
+        },
+        {
+          "kind": "js",
+          "ms": 373.69999999925494,
+          "epochDelta": 374,
+          "x": -288021375
+        },
+        {
+          "kind": "js",
+          "ms": 389.6000000014901,
+          "epochDelta": 390,
+          "x": -288021375
+        },
+        {
+          "kind": "js",
+          "ms": 382.8999999985099,
+          "epochDelta": 383,
+          "x": -288021375
+        },
+        {
+          "kind": "js",
+          "ms": 391.8999999985099,
+          "epochDelta": 392,
+          "x": -288021375
+        },
+        {
+          "kind": "wasm",
+          "ms": 388.69999999925494,
+          "epochDelta": 388,
+          "x": -288021375
+        },
+        {
+          "kind": "wasm",
+          "ms": 391.9000000022352,
+          "epochDelta": 392,
+          "x": -288021375
+        },
+        {
+          "kind": "wasm",
+          "ms": 381.69999999925494,
+          "epochDelta": 382,
+          "x": -288021375
+        },
+        {
+          "kind": "wasm",
+          "ms": 390.0999999977648,
+          "epochDelta": 390,
+          "x": -288021375
+        },
+        {
+          "kind": "wasm",
+          "ms": 389.30000000074506,
+          "epochDelta": 389,
+          "x": -288021375
+        },
+        {
+          "kind": "wasm-short",
+          "ms": 35.69999999925494,
+          "epochDelta": 36,
+          "x": -212796095
+        },
+        {
+          "kind": "wasm-short",
+          "ms": 38.099999997764826,
+          "epochDelta": 39,
+          "x": -212796095
+        },
+        {
+          "kind": "wasm-short",
+          "ms": 39.5,
+          "epochDelta": 39,
+          "x": -212796095
+        },
+        {
+          "kind": "wasm-short",
+          "ms": 37.400000002235174,
+          "epochDelta": 37,
+          "x": -212796095
+        },
+        {
+          "kind": "wasm-short",
+          "ms": 39.80000000074506,
+          "epochDelta": 39,
+          "x": -212796095
+        },
+        {
+          "kind": "timer",
+          "ms": 100.09999999776483,
+          "epochDelta": 100
+        },
+        {
+          "kind": "timer",
+          "ms": 100.09999999776483,
+          "epochDelta": 100
+        },
+        {
+          "kind": "timer",
+          "ms": 100,
+          "epochDelta": 100
+        },
+        {
+          "kind": "timer",
+          "ms": 100,
+          "epochDelta": 100
+        },
+        {
+          "kind": "timer",
+          "ms": 100.10000000149012,
+          "epochDelta": 100
+        },
+        {
+          "kind": "timer16",
+          "ms": 16.100000001490116,
+          "epochDelta": 16
+        },
+        {
+          "kind": "timer16",
+          "ms": 16,
+          "epochDelta": 16
+        },
+        {
+          "kind": "timer16",
+          "ms": 16,
+          "epochDelta": 17
+        },
+        {
+          "kind": "timer16",
+          "ms": 16.099999997764826,
+          "epochDelta": 16
+        },
+        {
+          "kind": "timer16",
+          "ms": 16.100000001490116,
+          "epochDelta": 17
+        }
+      ],
+      "main": [
+        {
+          "ms": 384.69999999925494,
+          "x": -288021375
+        },
+        {
+          "ms": 384.19999999925494,
+          "x": -288021375
+        },
+        {
+          "ms": 385.5,
+          "x": -288021375
+        },
+        {
+          "ms": 367.8999999985099,
+          "x": -288021375
+        }
+      ],
+      "controller": {
+        "ownership": {
+          "browser": {
+            "type": "browser",
+            "id": 314852,
+            "cpuTime": 0.43
+          },
+          "target": {
+            "targetId": "A22EBD44F7C30CC9532D3A179AB6BF02",
+            "type": "worker",
+            "title": "alex-cpu-calibration",
+            "url": "blob:null/6c07fd4f-84d5-4e38-b791-df37921bb742",
+            "attached": true,
+            "parentId": "7D254E068FD4C999F80B6CFF8AE7D312",
+            "canAccessOpener": false,
+            "parentFrameId": "7D254E068FD4C999F80B6CFF8AE7D312",
+            "browserContextId": "40093D70A23855B6D68EF7160F99B882"
+          },
+          "selected": {
+            "pid": 314971,
+            "tid": 315001,
+            "status": "Name:\tDedicatedWorker\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t314971\nNgid:\t0\nPid:\t315001\nPPid:\t314867\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t512\nGroups:\t10 952 965 979 1000 \nNStgid:\t314971\nNSpid:\t315001\nNSpgid:\t314852\nNSsid:\t314852\nKthread:\t0\nVmPeak:\t1521384536 kB\nVmSize:\t1521384536 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t  129972 kB\nVmRSS:\t  129972 kB\nRssAnon:\t   27552 kB\nRssFile:\t  101932 kB\nRssShmem:\t     488 kB\nVmData:\t  714164 kB\nVmStk:\t     152 kB\nVmExe:\t  235212 kB\nVmLib:\t   41084 kB\nVmPTE:\t     908 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffffff\nThreads:\t14\nSigQ:\t2/127500\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001002\nSigCgt:\t0000000101810cfc\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t0\nSeccomp_filters:\t0\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\talways enabled\nCpus_allowed:\tffffffff\nCpus_allowed_list:\t0-31\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t74\nnonvoluntary_ctxt_switches:\t244\nx86_Thread_features:\t\nx86_Thread_features_locked:\t\n"
+          },
+          "version": {
+            "protocolVersion": "1.3",
+            "product": "Chrome/158.0.8127.107",
+            "revision": "@03768130ff041b65ae5b9ec12e4f1902756ffb44",
+            "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+            "jsVersion": "15.8.62.84"
+          }
+        },
+        "rate": 8,
+        "runUs": 500,
+        "logs": [
+          {
+            "stdout": "{\"ready\":true,\"renderer_pid\":314971,\"worker_tid\":315001,\"rate\":8.000000,\"run_us\":500}\n"
+          },
+          {
+            "stdout": "{\"stopped\":true,\"cycles\":4676,\"elapsed_ms\":6212.973,\"running_ms\":2640.342,\"cpu_ms\":528.147,\"suspended_ms\":3562.975,\"failed\":false}\n"
+          },
+          {
+            "exit": 0,
+            "signal": null
+          }
+        ],
+        "exitCode": 0,
+        "detached": true
+      }
+    },
+    {
+      "mode": "baseline-final",
+      "worker": [
+        {
+          "kind": "js",
+          "ms": 45.599999997764826,
+          "epochDelta": 46,
+          "x": -288021375
+        },
+        {
+          "kind": "js",
+          "ms": 44.5,
+          "epochDelta": 45,
+          "x": -288021375
+        },
+        {
+          "kind": "js",
+          "ms": 44.900000002235174,
+          "epochDelta": 45,
+          "x": -288021375
+        },
+        {
+          "kind": "js",
+          "ms": 44.5,
+          "epochDelta": 44,
+          "x": -288021375
+        },
+        {
+          "kind": "js",
+          "ms": 45.399999998509884,
+          "epochDelta": 46,
+          "x": -288021375
+        },
+        {
+          "kind": "wasm",
+          "ms": 45.19999999925494,
+          "epochDelta": 45,
+          "x": -288021375
+        },
+        {
+          "kind": "wasm",
+          "ms": 45,
+          "epochDelta": 45,
+          "x": -288021375
+        },
+        {
+          "kind": "wasm",
+          "ms": 44.30000000074506,
+          "epochDelta": 45,
+          "x": -288021375
+        },
+        {
+          "kind": "wasm",
+          "ms": 45.600000001490116,
+          "epochDelta": 45,
+          "x": -288021375
+        },
+        {
+          "kind": "wasm",
+          "ms": 44.5,
+          "epochDelta": 45,
+          "x": -288021375
+        },
+        {
+          "kind": "wasm-short",
+          "ms": 4.5,
+          "epochDelta": 4,
+          "x": -212796095
+        },
+        {
+          "kind": "wasm-short",
+          "ms": 4.600000001490116,
+          "epochDelta": 4,
+          "x": -212796095
+        },
+        {
+          "kind": "wasm-short",
+          "ms": 4.5,
+          "epochDelta": 4,
+          "x": -212796095
+        },
+        {
+          "kind": "wasm-short",
+          "ms": 4.399999998509884,
+          "epochDelta": 4,
+          "x": -212796095
+        },
+        {
+          "kind": "wasm-short",
+          "ms": 4.299999997019768,
+          "epochDelta": 4,
+          "x": -212796095
+        },
+        {
+          "kind": "timer",
+          "ms": 100,
+          "epochDelta": 100
+        },
+        {
+          "kind": "timer",
+          "ms": 100.10000000149012,
+          "epochDelta": 100
+        },
+        {
+          "kind": "timer",
+          "ms": 100.10000000149012,
+          "epochDelta": 100
+        },
+        {
+          "kind": "timer",
+          "ms": 100.10000000149012,
+          "epochDelta": 100
+        },
+        {
+          "kind": "timer",
+          "ms": 100.10000000149012,
+          "epochDelta": 100
+        },
+        {
+          "kind": "timer16",
+          "ms": 16,
+          "epochDelta": 16
+        },
+        {
+          "kind": "timer16",
+          "ms": 16.099999997764826,
+          "epochDelta": 16
+        },
+        {
+          "kind": "timer16",
+          "ms": 16.100000001490116,
+          "epochDelta": 16
+        },
+        {
+          "kind": "timer16",
+          "ms": 16.100000001490116,
+          "epochDelta": 16
+        },
+        {
+          "kind": "timer16",
+          "ms": 16.100000001490116,
+          "epochDelta": 17
+        }
+      ],
+      "main": [
+        {
+          "ms": 45.099999997764826,
+          "x": -288021375
+        },
+        {
+          "ms": 45.400000002235174,
+          "x": -288021375
+        },
+        {
+          "ms": 45.69999999925494,
+          "x": -288021375
+        },
+        {
+          "ms": 44.100000001490116,
+          "x": -288021375
+        }
+      ],
+      "controller": null
+    }
+  ],
+  "verified": true
+}

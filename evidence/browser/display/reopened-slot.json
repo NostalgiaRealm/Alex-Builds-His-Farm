@@ -1,0 +1,57 @@
+{
+  "frame": {
+    "scene": "envir_maison_lac",
+    "state": 9,
+    "actor": 64363032,
+    "position": [
+      55.881771087646484,
+      15.222749710083008,
+      -7.230617046356201
+    ]
+  },
+  "display": {
+    "width": 1000,
+    "height": 450,
+    "modeWidth": 640,
+    "worldProjectionScale": 1.6666666666666667,
+    "modeHeight": 480,
+    "samples": 4,
+    "supportedSamples": [
+      0,
+      2,
+      4,
+      8
+    ],
+    "draws": 95067,
+    "vertices": 2350386,
+    "frames": 844
+  },
+  "slots": [
+    {
+      "name": "C:\\UbiSoft\\Alex\\GameData\\SaveGame\\alex#1\\alex#1.UBI",
+      "size": 10214
+    },
+    {
+      "name": "C:\\UbiSoft\\Alex\\GameData\\SaveGame\\alex#1\\env_intro.sav",
+      "size": 73
+    },
+    {
+      "name": "C:\\UbiSoft\\Alex\\GameData\\SaveGame\\alex#1\\envir_maison_lac.sav",
+      "size": 401
+    },
+    {
+      "name": "C:\\UbiSoft\\Alex\\GameData\\SaveGame\\alex#1\\General.sav",
+      "size": 8
+    },
+    {
+      "name": "C:\\UbiSoft\\Alex\\GameData\\SaveGame\\alex#1\\General000.sav",
+      "size": 43
+    },
+    {
+      "name": "C:\\UbiSoft\\Alex\\GameData\\SaveGame\\alex#1\\Level000.sav",
+      "size": 5318
+    }
+  ],
+  "browser": "158.0.8127.107",
+  "errors": []
+}

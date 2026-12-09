@@ -1,0 +1,187 @@
+{
+  "browser": "158.0.8127.107",
+  "touch": "Chromium CDP touch input on a mobile-emulated viewport",
+  "keyboard": "CDP Input.insertText through the focused mobile text input",
+  "controller": "Page-scoped navigator.getGamepads standard-mapping fixture",
+  "errors": [],
+  "chooser": {
+    "locale": "fr",
+    "selected": "fr",
+    "play": "Jouer →",
+    "coarse": true
+  },
+  "label": "Maintenir pour passer · E / 2 s",
+  "partial": 26,
+  "released": {
+    "scene": null,
+    "skip": true,
+    "progress": 0
+  },
+  "menu": {
+    "scene": "bkgd",
+    "frame": {
+      "kind": "trace",
+      "scene": "bkgd",
+      "state": 9,
+      "actor": 63794716,
+      "position": [
+        9.403288841247559,
+        10.249584197998047,
+        0.9276869893074036
+      ],
+      "frames": 126,
+      "lastFile": "C:\\UbiSoft\\Alex\\GameData\\World\\Sound\\Bnk_22.bnm",
+      "native": {
+        "4203312": 1,
+        "4846080": 60
+      }
+    },
+    "skip": false,
+    "progress": 100
+  },
+  "enumeratedGamepads": 1,
+  "nativeControllerReads": [
+    {
+      "returnTo": "49b813",
+      "button": 128,
+      "x": 49151,
+      "y": 32768
+    },
+    {
+      "returnTo": "49b813",
+      "button": 0,
+      "x": 32768,
+      "y": 32768
+    }
+  ],
+  "name": "rémi",
+  "controllerPartial": 34,
+  "latched": {
+    "scene": "envir_maison_lac",
+    "frame": {
+      "kind": "trace",
+      "scene": "env_intro",
+      "state": 9,
+      "actor": 65002592,
+      "position": [
+        -417.0143737792969,
+        120.77508544921875,
+        -11.54267692565918
+      ],
+      "frames": 436,
+      "lastFile": "C:\\UbiSoft\\Alex\\GameData\\World\\Sound\\Bnk_14.bnm",
+      "native": {
+        "4203312": 1,
+        "4846080": 332
+      }
+    },
+    "skip": false,
+    "progress": 100
+  },
+  "inputDuringTransition": {
+    "faceButton": false,
+    "enter": 0,
+    "space": 0,
+    "scene": "envir_maison_lac"
+  },
+  "events": [
+    {
+      "type": "pointerup",
+      "target": "skip",
+      "source": "touch",
+      "trusted": true,
+      "time": 1218.199999999255
+    },
+    {
+      "type": "lostpointercapture",
+      "target": "skip",
+      "source": "touch",
+      "trusted": true,
+      "time": 1218.2999999970198
+    },
+    {
+      "type": "pointerup",
+      "target": "skip",
+      "source": "touch",
+      "trusted": true,
+      "time": 3500.89999999851
+    },
+    {
+      "type": "lostpointercapture",
+      "target": "skip",
+      "source": "touch",
+      "trusted": true,
+      "time": 3500.89999999851
+    },
+    {
+      "type": "pointerdown",
+      "target": "use",
+      "source": "touch",
+      "trusted": true,
+      "time": 7350.79999999702
+    },
+    {
+      "type": "pointerup",
+      "target": "use",
+      "source": "touch",
+      "trusted": true,
+      "time": 7517.29999999702
+    },
+    {
+      "type": "lostpointercapture",
+      "target": "use",
+      "source": "touch",
+      "trusted": true,
+      "time": 7517.29999999702
+    },
+    {
+      "type": "pointerdown",
+      "target": "keyboard",
+      "source": "touch",
+      "trusted": true,
+      "time": 7567.5
+    },
+    {
+      "type": "pointerup",
+      "target": "keyboard",
+      "source": "touch",
+      "trusted": true,
+      "time": 7567.5
+    },
+    {
+      "type": "lostpointercapture",
+      "target": "keyboard",
+      "source": "touch",
+      "trusted": true,
+      "time": 7567.5
+    },
+    {
+      "type": "input",
+      "target": "typing",
+      "source": "insertText",
+      "trusted": true,
+      "time": 7571.89999999851
+    },
+    {
+      "type": "pointerdown",
+      "target": "use",
+      "source": "touch",
+      "trusted": true,
+      "time": 8467.5
+    },
+    {
+      "type": "pointerup",
+      "target": "use",
+      "source": "touch",
+      "trusted": true,
+      "time": 8633.89999999851
+    },
+    {
+      "type": "lostpointercapture",
+      "target": "use",
+      "source": "touch",
+      "trusted": true,
+      "time": 8634
+    }
+  ]
+}
