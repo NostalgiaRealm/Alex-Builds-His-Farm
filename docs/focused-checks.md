@@ -57,3 +57,9 @@ Chrome reproduced the failed worker download, interrupted save, fullscreen choos
 ## v1.0.4 keyboard skip
 
 The physical keyboard check entered `alex` in the native notebook. In v1.0.3, the first click on Skip sent zero requests. With the fix, the same click sent one request and the game reached the lake. Skipping the family scene at the lake then reached Oscar’s selection in 658 ms, with no intermediate pictures or audio. The public WebAssembly fallback also skipped the intro using E after the same name entry. [Recorded results](../evidence/browser/bugfixes/v1.0.4.json)
+
+## v1.0.5 menu and intro framing
+
+At 960 × 540 the intro previously displayed a 720 × 405 picture. The complete shot now occupies 960 × 540. At 1008 × 432 it occupies the centered 768 × 432 area, and at 432 × 720 it occupies 432 × 243. The title menu fills all three viewports around the original signs. At widths above 32:9 the menu centers the widest complete view of the farm. [Widescreen comparison](../evidence/browser/framing/widescreen.webp) · [Measured results](../evidence/browser/framing/v1.0.5.json)
+
+The browser check enters the original notebook, types a player name, opens the intro, resizes during playback and skips to the lake. It checks the native pointer mapping, sign and page positions, and Oscar’s voiced interaction. Separate runs played the English intro through to the lake at landscape and portrait sizes. All six editions displayed their menus and accepted name entry. [Run the framing check](../tools/checks/scene-framing.mjs)

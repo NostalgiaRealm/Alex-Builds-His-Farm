@@ -1,7 +1,7 @@
 {
   "url": "https://games.nostalgiarealm.com/playmobil_alex/",
-  "files_matched_on_server": 136,
-  "total_bytes": 927292864,
+  "files_matched_on_server": 138,
+  "total_bytes": 927301824,
   "public_files": {
     "index.html": {
       "sha256": "bc52680cf4f66757ba6b6f59a8720a24a123e42c3b3e50b4e55abdfaf376fdf8",
@@ -31,6 +31,26 @@
     "src/host/cutscenes.js": {
       "sha256": "d8aeba2172f3aee9ac5f33d10f21b71bee2f34a69608cd1b75579b26e7717cb6",
       "bytes": 12372,
+      "mime": "application/javascript"
+    },
+    "src/host/directx.js": {
+      "sha256": "7ddeda3ee06232b53cd863e2e15c3a6ec42767cb8affdf5d7174119f9d2eae60",
+      "bytes": 37840,
+      "mime": "application/javascript"
+    },
+    "src/render/d3d.js": {
+      "sha256": "144fcdfb4042013d53581f30b7d7de65493985d28893e925aa71cd662ad3b9e7",
+      "bytes": 30851,
+      "mime": "application/javascript"
+    },
+    "src/render/menu-sky.js": {
+      "sha256": "b4678f07c0d30336e52662854c6ef7e829f99488e12280e10c84e443d0787b1d",
+      "bytes": 3718,
+      "mime": "application/javascript"
+    },
+    "src/render/menu-paper.js": {
+      "sha256": "0be471dbdeb1f998981b0bab6d08374e8ac8969e64bb47b58f9bc7dedb495268",
+      "bytes": 3507,
       "mime": "application/javascript"
     },
     "src/web/main.js": {

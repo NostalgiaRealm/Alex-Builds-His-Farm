@@ -1,3 +1,6 @@
+import { drawMenuSky } from "./menu-sky.js";
+import { paintMenuGrass } from "./menu-paper.js";
+
 // Device3 FVF 0x1c4. The native GLI projects and clips before DrawPrimitive.
 const vertexSource = `#version 300 es
 layout(location=0) in vec4 pos;
@@ -93,20 +96,6 @@ function compileProgram(gl) {
   if (!gl.getProgramParameter(program, gl.LINK_STATUS))
     throw Error(gl.getProgramInfoLog(program));
   return program;
-}
-
-function viewFit(w, h, modeW, modeH, fill = false) {
-  const ratio = fill
-    ? Math.max(w / modeW, h / modeH)
-    : Math.min(w / modeW, h / modeH);
-  const width = Math.max(1, Math.round(modeW * ratio)),
-    height = Math.max(1, Math.round(modeH * ratio));
-  return {
-    x: Math.floor((w - width) / 2),
-    y: Math.floor((h - height) / 2),
-    width,
-    height,
-  };
 }
 
 // DirectDraw ARGB1555 and ARGB4444 order their bits differently from WebGL's
@@ -374,8 +363,23 @@ export class D3DRenderer {
       frames: this.frames,
     };
   }
+  worldWidth(width, height, menu) {
+    // The title scene's ground mesh ends beyond a 32:9 view.
+    return menu ? Math.min(width, Math.round(height * 32 / 9)) : width;
+  }
+  frameBox(w = this.width, h = this.height, world = false) {
+    // The story camera paints a 640 × 360 picture centered in the 640 × 480
+    // DirectDraw surface. Fit the picture while keeping the guest's coordinates.
+    const pictureHeight = this.intro ? this.modeH * 3 / 4 : this.modeH;
+    const ratio = world
+      ? Math.max(this.worldWidth(w, h, this.menu) / this.modeW, h / this.modeH)
+      : Math.min(w / this.modeW, h / pictureHeight);
+    const width = Math.max(1, Math.round(this.modeW * ratio));
+    const height = Math.max(1, Math.round(this.modeH * ratio));
+    return { x: Math.floor((w - width) / 2), y: Math.floor((h - height) / 2), width, height };
+  }
   toGame(x, y, width, height) {
-    const box = viewFit(width, height, this.modeW, this.modeH);
+    const box = this.frameBox(width, height);
     return {
       x: ((x - box.x) * this.modeW) / box.width,
       y: ((y - box.y) * this.modeH) / box.height,
@@ -620,13 +624,7 @@ export class D3DRenderer {
       this.layoutModeW !== this.modeW ||
       this.layoutModeH !== this.modeH
     ) {
-      const box = viewFit(
-        this.width,
-        this.height,
-        this.modeW,
-        this.modeH,
-        world,
-      );
+      const box = this.frameBox(this.width, this.height, world);
       gl.bindFramebuffer(gl.FRAMEBUFFER, this.target.draw);
       gl.viewport(
         box.x,
@@ -803,9 +801,12 @@ export class D3DRenderer {
     this.boundVersion = this.surface?.version;
     const gl = this.gl;
     gl.bindBuffer(gl.ARRAY_BUFFER, this.stream);
+    const vertices = bytes.subarray(ptr, ptr + count * 32);
+    if (this.menu && this.worldScale > 1 && primitive === 4)
+      drawMenuSky(this, bytes, vertices);
     gl.bufferData(
       gl.ARRAY_BUFFER,
-      this.sceneFade(bytes.subarray(ptr, ptr + count * 32)),
+      this.sceneFade(vertices),
       gl.STREAM_DRAW,
     );
     gl.drawArrays(
@@ -824,10 +825,9 @@ export class D3DRenderer {
     this.vertices += count;
     this.draws++;
   }
-  clearMargins() {
+  clearMargins(box = this.frameBox()) {
     if (!this.gl || this.lost) return;
-    const gl = this.gl,
-      box = viewFit(this.width, this.height, this.modeW, this.modeH);
+    const gl = this.gl;
     const x = box.x,
       y = this.height - box.y - box.height;
     const bars =
@@ -854,13 +854,7 @@ export class D3DRenderer {
     if (!this.gl || this.lost || this.acceleratedFramePending()) return;
     this.ensureSize();
     const gl = this.gl,
-      box = viewFit(
-        this.width,
-        this.height,
-        this.modeW,
-        this.modeH,
-        this.world && !this.painting,
-      );
+      box = this.frameBox(this.width, this.height, this.world && !this.painting);
     const [x, y, r, b] = rect || [0, 0, this.modeW, this.modeH];
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.target.draw);
     gl.enable(gl.SCISSOR_TEST);
@@ -934,7 +928,7 @@ export class D3DRenderer {
     if (!this.gl || this.lost) return null;
     this.resolve();
     const gl = this.gl;
-    const box = viewFit(this.width, this.height, this.modeW, this.modeH);
+    const box = this.frameBox();
     let read = this.readTarget;
     if (!read || read.w !== w || read.h !== h) {
       if (read) {
@@ -959,6 +953,12 @@ export class D3DRenderer {
       );
     }
     gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, read.fb);
+    // At widescreen sizes the intro's mattes extend outside the framebuffer.
+    // A clipped blit leaves those rows untouched in a reused guest readback.
+    if (box.y < 0 || box.y + box.height > this.height) {
+      gl.clearColor(0, 0, 0, 1);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+    }
     // Flip in the blit. Row zero of guest DirectDraw memory is the top scanline.
     gl.blitFramebuffer(
       box.x,
@@ -1029,6 +1029,8 @@ export class D3DRenderer {
     this.viewport = null;
     this.configure(bytes);
     gl.bindBuffer(gl.ARRAY_BUFFER, this.stream);
+    if (this.menuScene && this.motor === 20 && !alpha)
+      paintMenuGrass(this, bytes, rect, sourceRect, this.frameBox());
     gl.bufferData(gl.ARRAY_BUFFER, data, gl.STREAM_DRAW);
     gl.drawArrays(gl.TRIANGLES, 0, 6);
     this.states = state;

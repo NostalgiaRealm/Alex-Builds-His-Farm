@@ -1,0 +1,459 @@
+{
+  "release": "v1.0.5",
+  "browser": "158.0.8127.107",
+  "previous": [
+    {
+      "scene": "menu",
+      "viewport": [
+        800,
+        600
+      ],
+      "visiblePixelBounds": {
+        "left": 2,
+        "top": 2,
+        "right": 798,
+        "bottom": 598
+      },
+      "fractionBlackOutside4x3": null
+    },
+    {
+      "scene": "menu",
+      "viewport": [
+        960,
+        540
+      ],
+      "visiblePixelBounds": {
+        "left": 122,
+        "top": 2,
+        "right": 838,
+        "bottom": 538
+      },
+      "fractionBlackOutside4x3": 1
+    },
+    {
+      "scene": "menu",
+      "viewport": [
+        1008,
+        432
+      ],
+      "visiblePixelBounds": {
+        "left": 218,
+        "top": 2,
+        "right": 790,
+        "bottom": 430
+      },
+      "fractionBlackOutside4x3": 1
+    },
+    {
+      "scene": "menu",
+      "viewport": [
+        432,
+        720
+      ],
+      "visiblePixelBounds": {
+        "left": 2,
+        "top": 198,
+        "right": 430,
+        "bottom": 518
+      },
+      "fractionBlackOutside4x3": 1
+    },
+    {
+      "scene": "intro",
+      "viewport": [
+        800,
+        600
+      ],
+      "visiblePixelBounds": {
+        "left": 2,
+        "top": 78,
+        "right": 798,
+        "bottom": 522
+      },
+      "fractionBlackOutside4x3": null
+    },
+    {
+      "scene": "intro",
+      "viewport": [
+        960,
+        540
+      ],
+      "visiblePixelBounds": {
+        "left": 122,
+        "top": 70,
+        "right": 838,
+        "bottom": 470
+      },
+      "fractionBlackOutside4x3": 0.9996296296296296
+    },
+    {
+      "scene": "intro",
+      "viewport": [
+        1008,
+        432
+      ],
+      "visiblePixelBounds": {
+        "left": 218,
+        "top": 54,
+        "right": 790,
+        "bottom": 374
+      },
+      "fractionBlackOutside4x3": 0.9997427983539094
+    },
+    {
+      "scene": "intro",
+      "viewport": [
+        432,
+        720
+      ],
+      "visiblePixelBounds": {
+        "left": 2,
+        "top": 242,
+        "right": 430,
+        "bottom": 478
+      },
+      "fractionBlackOutside4x3": 0.9997194163860831
+    }
+  ],
+  "current": [
+    {
+      "scene": "menu",
+      "viewport": [
+        800,
+        600
+      ],
+      "visiblePixelBounds": {
+        "left": 2,
+        "top": 2,
+        "right": 798,
+        "bottom": 598
+      },
+      "fractionBlackOutside4x3": null
+    },
+    {
+      "scene": "menu",
+      "viewport": [
+        960,
+        540
+      ],
+      "visiblePixelBounds": {
+        "left": 2,
+        "top": 2,
+        "right": 958,
+        "bottom": 538
+      },
+      "fractionBlackOutside4x3": 0
+    },
+    {
+      "scene": "menu",
+      "viewport": [
+        1008,
+        432
+      ],
+      "visiblePixelBounds": {
+        "left": 2,
+        "top": 2,
+        "right": 1006,
+        "bottom": 430
+      },
+      "fractionBlackOutside4x3": 0
+    },
+    {
+      "scene": "menu",
+      "viewport": [
+        432,
+        720
+      ],
+      "visiblePixelBounds": {
+        "left": 2,
+        "top": 2,
+        "right": 430,
+        "bottom": 718
+      },
+      "fractionBlackOutside4x3": 0
+    },
+    {
+      "scene": "intro",
+      "viewport": [
+        800,
+        600
+      ],
+      "visiblePixelBounds": {
+        "left": 2,
+        "top": 78,
+        "right": 798,
+        "bottom": 522
+      },
+      "fractionBlackOutside4x3": null
+    },
+    {
+      "scene": "intro",
+      "viewport": [
+        960,
+        540
+      ],
+      "visiblePixelBounds": {
+        "left": 2,
+        "top": 2,
+        "right": 958,
+        "bottom": 538
+      },
+      "fractionBlackOutside4x3": 0
+    },
+    {
+      "scene": "intro",
+      "viewport": [
+        1008,
+        432
+      ],
+      "visiblePixelBounds": {
+        "left": 122,
+        "top": 2,
+        "right": 886,
+        "bottom": 430
+      },
+      "fractionBlackOutside4x3": 0.555298353909465
+    },
+    {
+      "scene": "intro",
+      "viewport": [
+        432,
+        720
+      ],
+      "visiblePixelBounds": {
+        "left": 2,
+        "top": 242,
+        "right": 430,
+        "bottom": 478
+      },
+      "fractionBlackOutside4x3": 0.9997194163860831
+    }
+  ],
+  "menuLanguages": [
+    {
+      "locale": "nl",
+      "scene": "bkgd",
+      "pcmFrames": 65120,
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "scene": "bkgd",
+      "pcmFrames": 60280,
+      "errors": []
+    },
+    {
+      "locale": "fr",
+      "scene": "bkgd",
+      "pcmFrames": 60280,
+      "errors": []
+    },
+    {
+      "locale": "de",
+      "scene": "bkgd",
+      "pcmFrames": 59400,
+      "errors": []
+    },
+    {
+      "locale": "es",
+      "scene": "bkgd",
+      "pcmFrames": 58960,
+      "errors": []
+    },
+    {
+      "locale": "pt-BR",
+      "scene": "bkgd",
+      "pcmFrames": 59840,
+      "errors": []
+    }
+  ],
+  "notebookComparison": {
+    "notebook-360x800": {
+      "size": [
+        360,
+        800
+      ],
+      "nativeFrame": [
+        0,
+        265,
+        360,
+        270
+      ],
+      "fractionCenterIdentical": 1.0,
+      "fractionOutsideIdentical": 0.008569910093449666,
+      "blackFractionOldOutside": 0.9913636564949732,
+      "blackFractionNewOutside": 0.0
+    },
+    "notebook-1250x350": {
+      "size": [
+        1250,
+        350
+      ],
+      "nativeFrame": [
+        391,
+        0,
+        467,
+        350
+      ],
+      "fractionCenterIdentical": 1.0,
+      "fractionOutsideIdentical": 0.007707990692809665,
+      "blackFractionOldOutside": 0.9922465344358463,
+      "blackFractionNewOutside": 0.0
+    },
+    "notebook-640x480": {
+      "size": [
+        640,
+        480
+      ],
+      "nativeFrame": [
+        0,
+        0,
+        640,
+        480
+      ],
+      "fractionCenterIdentical": 1.0,
+      "fractionOutsideIdentical": null,
+      "blackFractionOldOutside": null,
+      "blackFractionNewOutside": null
+    },
+    "options-360x800": {
+      "size": [
+        360,
+        800
+      ],
+      "nativeFrame": [
+        0,
+        265,
+        360,
+        270
+      ],
+      "fractionCenterIdentical": 1.0,
+      "fractionOutsideIdentical": 1.0,
+      "blackFractionOldOutside": 0.9913636564949732,
+      "blackFractionNewOutside": 0.9913636564949732
+    },
+    "options-1250x350": {
+      "size": [
+        1250,
+        350
+      ],
+      "nativeFrame": [
+        391,
+        0,
+        467,
+        350
+      ],
+      "fractionCenterIdentical": 1.0,
+      "fractionOutsideIdentical": 1.0,
+      "blackFractionOldOutside": 0.9922465344358463,
+      "blackFractionNewOutside": 0.9922465344358463
+    },
+    "paper-fixed": {
+      "entered": "alex",
+      "grassVertices": 120,
+      "outsidePixel": [
+        33,
+        101,
+        41
+      ]
+    },
+    "paper-fixed-nl": {
+      "entered": "alex",
+      "grassVertices": 120,
+      "outsidePixel": [
+        33,
+        101,
+        41
+      ]
+    },
+    "paper-fixed-es": {
+      "entered": "alex",
+      "grassVertices": 120,
+      "outsidePixel": [
+        33,
+        101,
+        41
+      ]
+    },
+    "paper-fixed-pt-BR": {
+      "entered": "alex",
+      "grassVertices": 120,
+      "outsidePixel": [
+        33,
+        101,
+        41
+      ]
+    },
+    "nonNotebookTransition": [
+      {
+        "code": "Escape",
+        "scene": "bkgd",
+        "state": 20,
+        "editing": false,
+        "name": "alex"
+      },
+      {
+        "code": "Escape",
+        "scene": "bkgd",
+        "state": 9
+      }
+    ],
+    "paper-fixed-fr": {
+      "entered": "alex",
+      "grassVertices": 120,
+      "outsidePixel": [
+        33,
+        101,
+        41
+      ]
+    },
+    "paper-fixed-de": {
+      "entered": "alex",
+      "grassVertices": 120,
+      "outsidePixel": [
+        33,
+        101,
+        41
+      ]
+    }
+  },
+  "naturalIntroCompletion": {
+    "wide": {
+      "viewport": [
+        854,
+        480
+      ],
+      "elapsedMs": 124844,
+      "destination": "envir_maison_lac"
+    },
+    "portrait": {
+      "viewport": [
+        420,
+        660
+      ],
+      "elapsedMs": 124755,
+      "destination": "envir_maison_lac"
+    }
+  },
+  "lakeVoiceFile": "alxxxx07.mpu",
+  "verifiedBuilds": {
+    "local": {
+      "captures": 23,
+      "passed": true
+    },
+    "web": {
+      "captures": 23,
+      "passed": true
+    },
+    "download": {
+      "captures": 23,
+      "passed": true
+    }
+  },
+  "menuLimit": {
+    "width": 1800,
+    "height": 320,
+    "sideMarginEach": 331,
+    "nonBlackPixelsInMarginsAfterNotebookReturn": 0
+  }
+}

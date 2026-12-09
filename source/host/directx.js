@@ -997,17 +997,30 @@ export function installDirectX(m, h) {
   const updateProjection = () => {
     const scene = m.cstr(0x71c341).toLowerCase();
     // The farm notebook and other native modal screens use the same level
-    // name as the world beneath them. Only motor state 9 owns gameplay.
-    const world = m.u8[0x71c340] === 9 && playableMaps.has(scene);
-    const aspect =
-      (renderer.width || mode.width) / (renderer.height || mode.height);
+    // name as the world beneath them. Motor state 9 draws the 3D scene.
+    const motor = m.u8[0x71c340];
+    const activeScene = motor === 9;
+    const menuScene = scene === "bkgd";
+    const menu = activeScene && menuScene;
+    const intro = activeScene && scene === "env_intro";
+    const world = menu || (activeScene && playableMaps.has(scene));
+    const width = renderer.width || mode.width, height = renderer.height || mode.height;
+    const worldWidth = renderer.worldWidth(width, height, menu);
+    const aspect = worldWidth / height;
     const original = mode.width / mode.height;
     const scale = world ? Math.max(aspect / original, original / aspect) : 1;
-    if (renderer.world === world && renderer.worldScale === scale) return;
+    if (renderer.world === world && renderer.worldScale === scale &&
+        renderer.intro === intro && renderer.menuScene === menuScene && renderer.motor === motor) return;
     const previous = renderer.worldScale;
+    const previousIntro = renderer.intro;
+    const leavingMenuPage = renderer.menuScene && (!menuScene || renderer.motor !== motor);
+    renderer.intro = intro;
+    renderer.menu = menu;
+    renderer.menuScene = menuScene;
+    renderer.motor = motor;
     renderer.world = world;
     renderer.worldScale = scale;
-    renderer.stateDirty = true;
+    renderer.layoutDirty = renderer.stateDirty = true;
     f32[0x1ff00 >>> 2] = scale;
     // The guest keeps its fixed-size DirectDraw buffers and projection center.
     // GLI rebuilds its perspective transform AND its native culling planes for
@@ -1024,8 +1037,12 @@ export function installDirectX(m, h) {
     ) {
       m.call(0x470ae0, [0, 0, camera]);
     }
-    // Remove any world content left outside a newly restored authored screen.
-    if (!world && previous > 1) renderer.clearMargins();
+    // Clear retained DirectDraw pixels outside a newly fitted scene.
+    if (menu && worldWidth < width) {
+      renderer.clearMargins(renderer.frameBox(width, height, true));
+    } else if (!world && (previous > 1 || previousIntro !== intro || leavingMenuPage)) {
+      renderer.clearMargins();
+    }
   };
   f32[0x1ff00 >>> 2] = 1;
   const deviceMethods = {
