@@ -81,9 +81,11 @@ export function installCutscenes(m, h) {
     const base = aiBlock();
     if (!base) return null;
     if (scene === 'env_intro') {
-      const current = word(base + 0x14b0 + 8) - base;
+      if (accepted && current?.scene === scene && current.base === base) return current;
+      const introBehavior = word(base + 0x14b0 + 8) - base;
       if (word(base + 0x3b8 + 8) !== base + 0x50 || m.u8[base + 0x3b8 + 0x21] ||
-          current < 0x694 || current >= 0x6d0 || !node(base + 0xb4, 1, 10, 2)) return null;
+          introBehavior < 0x694 || introBehavior >= 0x6d0 || !node(base + 0xb4, 1, 10, 2) ||
+          !node(base + 0xcc, 0, 0, 2) || !node(base + 0xd4, 1, 0x76, 3)) return null;
     } else {
       const cursor = word(base + 0x314 + 4) - base;
       if (word(base + 0x314 + 8) !== base + 0x224 ||
@@ -109,17 +111,53 @@ export function installCutscenes(m, h) {
   }
   // The native AI asks each meta-action's completion function once per tick.
   // Keep the initiator, interpreter stack, script PC and return path live.
-  // Only passive hold/animation checks of this sequence's actors can finish
-  // early. Movement, event delivery and player-dependent boolean waits use
-  // the original functions throughout.
+  // Only passive presentation waits finish unconditionally. The first lake
+  // approach has a known waypoint, and still uses its native arrival check.
+  // Event delivery and player-dependent boolean waits use the retail code.
   const waitChecks = new Map();
-  let activeActor = 0, participants = new Set();
+  let activeActor = 0, participants = new Set(), speechStart, waypointVectors;
+  function finishLakeApproach(object) {
+    if (current?.scene !== 'envir_maison_lac' || object !== word(0x71c328) ||
+        word(activeActor + 4) !== current.base + 0x13354) return;
+    const waypoint = h.runCallback(0x511ef0, [0, object]);
+    if (waypoint !== current.base + 0x14a4) return;
+    // GoToWPXY ignores the waypoint's height and keeps the actor on the
+    // ground. Move this specific approach to its endpoint before polling
+    // the original dynamics callback and its arrival handshake.
+    waypointVectors ??= m.lowAlloc(24);
+    const matrix = word(object + 0x24);
+    h.runCallback(0x4fd9e0, [waypoint, waypointVectors]);
+    h.runCallback(0x4b04f0, [matrix, waypointVectors + 12]);
+    setWord(waypointVectors + 8, word(waypointVectors + 20));
+    h.runCallback(0x4b04b0, [matrix, waypointVectors]);
+    h.runCallback(0x4eddd0, [object]);
+  }
   function installPresentationWaits(live) {
     activeActor = live.base + live.actor;
     const table = word(BLOCKS + 6 * 4);
     const soBase = table && word(table + 32);
     participants = new Set(speechActors[live.scene].map(offset => soBase + offset));
-    for (const action of [6, 7, 8, 9, 0x25, 0x44]) {
+    participants.add(word(0x71c328));
+    // StartSpeech normally parses one literal lip-sync reference, consumes
+    // the ultra-operator's target and starts sound event 0x726b84. A skipped
+    // line completes without opening the audio file. Dynamic operands still
+    // take the original interpreter path.
+    const speechSlot = 0x5d53b8 + 44;
+    if (!speechStart) {
+      const original = word(speechSlot);
+      const replacement = m.makeThunk('Cinematic speech', 0, esp => {
+        const self = word(esp + 4), operand = word(esp + 8);
+        const target = word(0x6e1768) || self;
+        if (participants.has(target) && m.u8[operand + 7] === 0x15) {
+          if (target !== self) setWord(0x6e1768, 0);
+          return operand + 8;
+        }
+        return m.withNativeContext(() => m.call(original, [self, operand]));
+      });
+      speechStart = {original, replacement};
+    }
+    setWord(speechSlot, speechStart.replacement);
+    for (const action of [6, 7, 8, 9, 26, 0x25, 0x44]) {
       const slot = 0x5da86c + action * 60;
       let check = waitChecks.get(slot);
       if (!check) {
@@ -129,7 +167,8 @@ export function installCutscenes(m, h) {
           const mind = brain && word(brain);
           const body = perso && word(perso);
           const speaking = participants.has(object) && body && word(body + 0x1a4);
-          if (speed > 1 && (speaking || object === word(0x71c328) || (mind && word(mind + 4) === activeActor))) return 4;
+          if (action === 26) finishLakeApproach(object);
+          else if (speed > 1 && (speaking || object === word(0x71c328) || (mind && word(mind + 4) === activeActor))) return 4;
           return m.withNativeContext(() => m.call(original, [object]));
         });
         check = {original, replacement};
@@ -140,7 +179,27 @@ export function installCutscenes(m, h) {
   }
   function restorePresentationWaits() {
     for (const [slot, check] of waitChecks) setWord(slot, check.original);
+    if (speechStart) setWord(0x5d53b8 + 44, speechStart.original);
     activeActor = 0; participants.clear();
+  }
+  function stopStorySpeech() {
+    // Proc_LSY_StopSpeech calls this routine with the speaker's super-object.
+    // It stops the retail sound event and clears the lip-sync record, so the
+    // speaker's own script acknowledges completion on its next update.
+    for (const object of participants) {
+      const perso = word(object + 4), body = perso && word(perso);
+      if (body && word(body + 0x1a4)) h.runCallback(0x431050, [object]);
+    }
+  }
+  function finishStoryFade() {
+    // Proc_ExecuteFade stores its target in 0x70b0cc. Apply the same alpha
+    // the retail fade update would reach, including transparent fade-outs.
+    const material = word(0x5e3c58);
+    if (!word(0x5e3c48) || !material) return;
+    const target = word(0x70b0cc);
+    h.runCallback(0x4849d0, [material, target]);
+    setWord(0x5e3c48, 0);
+    if (!target) setWord(0x5e3c4c, 0);
   }
   function finishEnding(base) {
     // The sound actor hands music back to iDummyDJ before going idle.
@@ -166,6 +225,10 @@ export function installCutscenes(m, h) {
   h.cutscenes = {
     get speed() { return speed; },
     poll() {
+      if (speed > 1 && current?.story && current.base === aiBlock()) {
+        stopStorySpeech();
+        finishStoryFade();
+      }
       const live = refresh();
       if (escape && (!live || live.token !== escape.token ||
           (word(FRAME) - escape.frame >>> 0) >= 4)) {
@@ -188,8 +251,15 @@ export function installCutscenes(m, h) {
       if (live.story) {installPresentationWaits(live); setSpeed(16);}
       else if (live.scene === 'conclusion') {
         if (!stopEndingSpeech(live.base)) finishEnding(live.base);
+        setSpeed(16);
+      } else if (live.scene === 'env_intro') {
+        // Enter the authored Escape branch at its new-game/replay decision.
+        // The script still restores the DJ, camera and save controls and selects
+        // the destination. No physical modifier or key edge is required.
+        setCursor(live.base + 0x3b8, live.base + 0xcc);
+        setSpeed(16);
       } else {
-        if (h.keys[ESC] || (live.scene === 'env_intro' && (h.keys[0x1d] || h.keys[0x9d]))) return false;
+        if (h.keys[ESC]) return false;
         escape = {token, frame: word(FRAME)};
         h.key(ESC, true);
       }

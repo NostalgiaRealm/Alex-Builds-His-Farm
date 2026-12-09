@@ -1,7 +1,9 @@
 import fs from "node:fs/promises";
 import { chromium } from "playwright";
-const out = "evidence/browser/mobile-input";
-const base = process.env.ALEX_URL || "http://127.0.0.1:4197/playmobil_alex/";
+const out = process.env.ALEX_CHECK_OUT || "evidence/browser/mobile-input";
+const base = new URL(process.env.ALEX_URL || "http://127.0.0.1:4197/playmobil_alex/");
+if (!base.pathname.endsWith("/")) base.pathname += "/";
+base.searchParams.set("debug","");
 const browser = await chromium.launch({
   executablePath: process.env.CHROME || "/usr/bin/google-chrome",
   args: [
@@ -48,6 +50,13 @@ try {
         touched: down,
       });
     window.inputEvents = [];
+    window.skipRequests = [];
+    const post = Worker.prototype.postMessage;
+    Worker.prototype.postMessage = function(message, ...rest) {
+      if (message.kind === "skip")
+        window.skipRequests.push({token:message.token, at:performance.now()});
+      return post.call(this, message, ...rest);
+    };
     for (const n of ["pointerdown", "pointerup", "lostpointercapture", "input"])
       document.addEventListener(
         n,
@@ -88,10 +97,6 @@ try {
       scene: alexDiagnostics.scene,
       frame: alexDiagnostics.traces.at(-1),
       skip: !document.querySelector("#skip").hidden,
-      progress:
-        parseInt(
-          document.querySelector("#skip").style.getPropertyValue("--held"),
-        ) || 0,
     }));
   async function press(id) {
     const box = await page.locator(id).boundingBox();
@@ -116,14 +121,9 @@ try {
       touchPoints: [],
     });
   }
-  const touch = async (id, holdMs = 150) => {
-    await press(id);
-    await page.waitForTimeout(holdMs);
-    await release();
-  };
   const wait = async (f, timeout = 90000) =>
     page.waitForFunction(f, undefined, { timeout });
-  await page.goto(base + "?debug");
+  await page.goto(base.href);
   await page.locator(".language").filter({ hasText: "Français" }).tap();
   result.chooser = await page.evaluate(() => ({
     locale: document.documentElement.lang,
@@ -137,29 +137,12 @@ try {
   );
   await snap("chooser");
   await page.locator("#play").tap();
-  await wait(() => document.querySelector("video").currentTime > 0.18);
+  await page.locator("#skip").waitFor({state:"visible"});
+  result.logoSecondsBeforeSkip=await page.locator("video").evaluate(video=>video.currentTime);
   result.label = await page.locator("#skip").textContent();
-  expect(result.label.includes("Maintenir pour passer"), "Localized Skip");
-  await press("#skip");
-  await page.waitForTimeout(520);
-  result.partial = (await state()).progress;
-  expect(
-    result.partial >= 10 && result.partial < 80,
-    "Partial touch hold " + result.partial,
-  );
-  await snap("partial-hold");
-  await release();
-  await page.waitForTimeout(110);
-  result.released = await state();
-  expect(
-    result.released.progress === 0 &&
-      result.released.skip &&
-      !result.released.scene,
-    "Touch release cancelled hold",
-  );
-  await press("#skip");
-  await page.waitForTimeout(2150);
-  await release();
+  expect(result.label.includes("Passer"), "Localized instant Skip");
+  await page.locator("#skip").tap();
+  await page.locator("video").waitFor({state:"hidden",timeout:1000});
   await wait(() =>
     alexDiagnostics.traces.some(
       (f) => f.scene === "bkgd" && f.state === 9 && f.native?.[4846080] > 30,
@@ -168,6 +151,20 @@ try {
   result.menu = await state();
   await snap("menu");
   const w = page.workers()[0];
+  // Gameplay buttons are sampled by the translated engine. Let it see the
+  // action for several native frames even on a software-rendered test machine.
+  const touchUse = async () => {
+    await press("#use");
+    try {
+      await w.evaluate(async () => {
+        const start = alex.h.frameNumber;
+        const deadline = performance.now() + 4000;
+        while (alex.h.frameNumber - start < 3 && performance.now() < deadline)
+          await new Promise(resolve => setTimeout(resolve, 25));
+        if (alex.h.frameNumber - start < 3) throw Error("Native input polling stalled");
+      });
+    } finally { await release(); }
+  };
   result.enumeratedGamepads = await w.evaluate(
     () =>
       [...alex.m.objects.values()].filter((o) => o.kind === "joystick").length,
@@ -203,15 +200,18 @@ try {
   await page.evaluate(() => {
     connectTestPad(true);
     testPad(7, true);
-    navigator.getGamepads()[0].axes[0] = 0.5;
+    // Sample an off-center value inside the menu's dead zone so the test
+    // leaves Jouer selected before the touchscreen opens the notebook.
+    navigator.getGamepads()[0].axes[0] = 1 / 32;
   });
   await page.waitForTimeout(500);
   await page.evaluate(() => connectTestPad(false));
   await page.waitForTimeout(500);
   result.nativeControllerReads = await w.evaluate(() => padReads);
   expect(
-    result.nativeControllerReads.some((r) => r.button === 128) &&
-      result.nativeControllerReads.at(-1)?.button === 0,
+    result.nativeControllerReads.some((r) => r.button === 128 && r.x > 32768) &&
+      result.nativeControllerReads.at(-1)?.button === 0 &&
+      result.nativeControllerReads.at(-1)?.x === 32768,
     "No native button press or release after disconnection: " +
       JSON.stringify(result.nativeControllerReads),
   );
@@ -220,7 +220,7 @@ try {
     connectTestPad(true);
     navigator.getGamepads()[0].axes[0] = 0;
   });
-  await touch("#use");
+  await touchUse();
   await wait(() => alexDiagnostics.traces.at(-1)?.editing === true, 12000);
   await page.locator("#keyboard").tap();
   expect(
@@ -233,18 +233,16 @@ try {
   await wait(() => alexDiagnostics.traces.at(-1)?.name === "rémi", 10000);
   result.name = (await state()).frame.name;
   await snap("notebook");
-  await touch("#use");
+  await touchUse();
   await wait(() => alexDiagnostics.scene === "env_intro");
   await wait(() => !document.querySelector("#skip").hidden);
-  await page.evaluate(() => testPad(2, true));
-  await page.waitForTimeout(700);
-  result.controllerPartial = (await state()).progress;
-  expect(
-    result.controllerPartial > 10 && result.controllerPartial < 85,
-    "Controller X/Square progress",
-  );
-  await snap("controller-hold");
-  await page.waitForTimeout(1600);
+  const pressedAt = await page.evaluate(() => {
+    testPad(2, true);
+    return performance.now();
+  });
+  await wait(() => window.skipRequests.length > 0, 1000);
+  result.controllerResponseMs = await page.evaluate(at =>
+    Math.round(window.skipRequests[0].at-at), pressedAt);
   await wait(() => alexDiagnostics.scene === "envir_maison_lac");
   result.latched = await state();
   result.inputDuringTransition = await w.evaluate(() => ({
@@ -259,9 +257,17 @@ try {
       !result.inputDuringTransition.space,
     "Held skip leaked into play",
   );
+  // Keep the same physical press through the transition. When the family
+  // conversation becomes skippable it must still be waiting for another press.
+  await wait(() => !document.querySelector("#skip").hidden);
+  await page.waitForTimeout(220);
+  expect(await page.evaluate(()=>window.skipRequests.length===1), "Gamepad skipped two scenes with one press");
   await page.evaluate(() => testPad(2, false));
-  await page.waitForTimeout(800);
-  expect((await state()).progress === 0, "New scene inherited held progress");
+  await page.waitForTimeout(100);
+  await page.evaluate(() => testPad(2, true));
+  await wait(() => window.skipRequests.length === 2, 1000);
+  await page.evaluate(() => testPad(2, false));
+  result.skipRequests = await page.evaluate(() => window.skipRequests);
   result.events = await page.evaluate(() => window.inputEvents);
   expect(
     result.events

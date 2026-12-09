@@ -4,11 +4,11 @@ Play the original Playmobil farm adventure in a desktop or mobile browser. Choos
 
 ## Download and play locally
 
-Download `Alex-Builds-His-Farm-v1.0.0-browser.zip` from either release page and extract it. With Node.js installed, run `node serve.mjs` from the extracted directory and open the [local game](http://127.0.0.1:4197/playmobil_alex). The archive includes the game content for all six languages. [GitHub release](https://github.com/NostalgiaRealm/Alex-Builds-His-Farm/releases/tag/v1.0.0) · [GitLab release](https://gitlab.com/Nostalgia_Realm/Alex-Builds-His-Farm/-/releases/v1.0.0)
+Download `Alex-Builds-His-Farm-v1.0.1-browser.zip` from either release page and extract it. With Node.js installed, run `node serve.mjs` from the extracted directory and open the [local game](http://127.0.0.1:4197/playmobil_alex). The archive includes the game content for all six languages. [GitHub release](https://github.com/NostalgiaRealm/Alex-Builds-His-Farm/releases/tag/v1.0.1) · [GitLab release](https://gitlab.com/Nostalgia_Realm/Alex-Builds-His-Farm/-/releases/v1.0.1)
 
 ## Controls
 
-Use the arrow keys to walk or navigate, Space to select, Enter to act, Tab for the farm book and Escape for the pause menu. Hold E for two seconds to skip a cinematic. Touchscreens have on-screen controls and a keyboard button for entering a name. The language button returns to the chooser.
+Use the arrow keys to walk or navigate, Space to select, Enter to act, Tab for the farm book and Escape for the pause menu. To skip a cinematic on its first or any later viewing, click or tap Skip, press E, or press X/Square on a controller. Release the control before skipping the next scene. Touchscreens have on-screen controls and a keyboard button for entering a name. The language button returns to the chooser.
 
 Return to the main menu from the pause menu to save. Saves stay in the current browser profile, separately for each language.
 

@@ -26,7 +26,7 @@ try{
   await page.goto(base+(process.env.ALEX_ASYNCIFY==='1'?'?debug&asyncify':'?debug'));
   await page.locator('input[value="'+lang+'"]').check({force:true});await page.locator('#play').click();
   await page.waitForFunction(()=>document.querySelector('video').currentTime>.25);
-  await tap('e',2150);
+  await page.keyboard.press('e');
   try{
     await ready(d=>d.scene==='bkgd'&&d.frames>15);
     await ready(d=>d.tr?.state===9 && d.tr?.native?.[4846080]>30);await page.waitForTimeout(400);await page.screenshot({path:out+'/menu.png'});
@@ -38,7 +38,7 @@ try{
       for(const k of 'alex')await tap(k,220);await ready(d=>d.tr?.name==='alex');await tap('Enter',310);
       await ready(d=>d.scene?.toLowerCase()==='env_intro');
       await page.waitForTimeout(1500);await page.screenshot({path:out+'/intro.png'});
-      if(process.env.ALEX_SKIP==='1'){await page.locator('#skip').waitFor({state:'visible',timeout:60000});await tap('e',2250);}
+      if(process.env.ALEX_SKIP==='1'){await page.locator('#skip').waitFor({state:'visible',timeout:60000});await page.keyboard.press('e');}
       await ready(d=>d.scene?.toLowerCase()==='envir_maison_lac',180000);
       await ready(d=>d.tr?.scene?.toLowerCase()==='envir_maison_lac' && d.tr?.state===9);
       if(process.env.ALEX_TRANSITION==='1'){

@@ -4,12 +4,15 @@ import {chromium} from 'playwright';
 
 const mode = process.argv[2] || 'lake';
 assert.ok(['lake','ending','ending-natural'].includes(mode));
-const out = 'evidence/browser/cinematics';
-const base = process.env.ALEX_URL || 'http://127.0.0.1:4197/playmobil_alex/';
+const locale = mode==='lake' ? (process.env.ALEX_LOCALE || 'en') : 'en';
+const out = process.env.ALEX_CHECK_OUT || 'evidence/browser/cinematics';
+const base = new URL(process.env.ALEX_URL || 'http://127.0.0.1:4197/playmobil_alex/');
+if (!base.pathname.endsWith('/')) base.pathname+='/';
+base.searchParams.set('debug','');
 await fs.mkdir(out, {recursive:true});
 const browser = await chromium.launch({executablePath:process.env.CHROME || '/usr/bin/google-chrome',
-  args:['--autoplay-policy=no-user-gesture-required','--ignore-gpu-blocklist','--enable-unsafe-swiftshader']});
-const report = {mode, browser:await browser.version(), fixture:null, samples:[], errors:[]};
+  args:['--autoplay-policy=no-user-gesture-required','--ignore-gpu-blocklist','--enable-gpu','--use-angle=gl','--ozone-platform=x11']});
+const report = {mode, locale, browser:await browser.version(), fixture:null, samples:[], errors:[]};
 try {
   const page = await browser.newPage({viewport:{width:800,height:600}});
   page.on('pageerror', e => report.errors.push(String(e)));
@@ -19,7 +22,9 @@ try {
     await page.keyboard.up(key);
     await page.waitForTimeout(140);
   };
-  await page.goto(base+'?debug');
+  await page.goto(base.href);
+  report.priorDatabases=await page.evaluate(async ()=>(await indexedDB.databases()).map(db=>db.name));
+  assert.deepEqual(report.priorDatabases,[]);
   if (mode.startsWith('ending')) {
     const data = await fs.readFile('working-media/discs/en-fr-de/gamedata/gamedsc.bin');
     const original = Buffer.from('\x0aEnv_intro\0','latin1');
@@ -34,10 +39,12 @@ try {
       await vfs.close();
     }, Array.from(changed));
   }
-  await page.locator('input[value="en"]').check({force:true});
+  await page.locator('input[value="'+locale+'"]').check({force:true});
   await page.locator('#play').click();
-  await page.waitForFunction(()=>document.querySelector('video').currentTime > .25);
-  await tap('e',2200);
+  await page.locator('#skip').waitFor({state:'visible'});
+  report.logoSecondsBeforeSkip=await page.locator('video').evaluate(video=>video.currentTime);
+  await page.keyboard.press('e');
+  await page.locator('video').waitFor({state:'hidden',timeout:1000});
   await page.waitForFunction(()=>alexDiagnostics.traces.some(f=>f.scene==='bkgd' && f.state===9 && f.native[4846080]>30),{},{timeout:120000});
   const worker = page.workers()[0];
   const sample = async () => {
@@ -77,13 +84,56 @@ try {
   if (mode==='lake') {
     await wait(s=>s.scene==='env_intro' && s.motor===9);
     await page.locator('#skip').waitFor({state:'visible'});
-    await tap('e',2200);
-    await wait(s=>s.scene==='envir_maison_lac' && s.motor===9);
+    await page.keyboard.down('Control');
+    try {
+      await page.locator('#skip').click();
+      await wait(s=>s.scene==='envir_maison_lac' && s.motor===9,20000);
+      report.introSkippedWithControl=true;
+    } finally { await page.keyboard.up('Control'); }
     await page.locator('#skip').waitFor({state:'visible'});
-    await tap('e',2210);
-    const fast = await wait(s=>s.speed>1);
+    // Measure output while the original world actor advances to its first
+    // player-input instruction. Observe the actual worker boundaries so even
+    // a skip that finishes between two Playwright polls is included.
+    await worker.evaluate(() => {
+      const {h,m}=alex, word=p=>m.u32[p>>>2], base=word(word(0x7f8560+17*4)+16);
+      const waitingForOscar=()=>word(base+0x17da0+4)===base+0x13f28 &&
+        word(base+0x17da0+8)===base+0x5630 && Boolean(m.u8[base+0x17da0+0x21]);
+      const record=self.lakeSkip={requests:0,intermediateFrames:0,intermediateAudioBuffers:0};
+      const request=h.cutscenes.request, present=h.onPresent, audio=h.audio, frame=h.frameBoundary;
+      const observing=()=>record.started!==undefined && record.ended===undefined && !waitingForOscar();
+      h.cutscenes.request=function(token) {
+        record.requests++;
+        record.started=performance.now();
+        record.accepted=request.call(this,token);
+        return record.accepted;
+      };
+      h.onPresent=function(...args) {
+        if(observing())record.intermediateFrames++;
+        return present.apply(this,args);
+      };
+      h.audio=function(...args) {
+        if(observing())record.intermediateAudioBuffers++;
+        return audio.apply(this,args);
+      };
+      h.frameBoundary=function(...args) {
+        const result=frame.apply(this,args);
+        if(record.started!==undefined && record.ended===undefined && waitingForOscar())
+          record.ended=performance.now();
+        return result;
+      };
+    });
+    await page.locator('#skip').click();
     const ready = await wait(s=>s.scene==='envir_maison_lac' && s.resumePC===0x13f28 && s.speed===1);
-    report.elapsedFromFirstFastSampleMs=ready.wallMs-fast.wallMs;
+    report.firstViewSkip = await worker.evaluate(()=>({...lakeSkip,
+      elapsedMs:Math.round(lakeSkip.ended-lakeSkip.started),
+      heldScans:[...alex.h.keys].flatMap((key,i)=>key?[i]:[])}));
+    assert.equal(report.firstViewSkip.requests,1);
+    assert.equal(report.firstViewSkip.accepted,true);
+    assert.equal(report.firstViewSkip.intermediateFrames,0,'Skipped pictures reached the display');
+    assert.equal(report.firstViewSkip.intermediateAudioBuffers,0,'Skipped audio reached the speakers');
+    assert.ok(report.firstViewSkip.elapsedMs < 1500,'First-view story skip took '+report.firstViewSkip.elapsedMs+' ms');
+    assert.deepEqual(report.firstViewSkip.heldScans,[]);
+    assert.equal(ready.behavior,0x5630);
     assert.equal(await page.locator('#skip').isVisible(), false);
     await page.screenshot({path:out+'/lake-awaiting-oscar.png'});
     await page.waitForTimeout(500);
@@ -94,7 +144,8 @@ try {
     await page.waitForFunction(()=>alexDiagnostics.reads.some(r=>r.path.toLowerCase().includes('alxxxx07')));
     await wait(s=>s.resumePC===0x141a8 && s.behavior===0x5630);
     await page.screenshot({path:out+'/lake-after-space.png'});
-    await page.waitForTimeout(5000);
+    // Include both halves of Oscar's localized line for waveform comparison.
+    await page.waitForTimeout(17000);
     const audio = await page.evaluate(()=>alexRecording.stop());
     await fs.writeFile(out+'/lake-after-space.webm', Buffer.from(audio));
   } else {
@@ -102,13 +153,13 @@ try {
     await page.locator('#skip').waitFor({state:'visible'});
     if (mode==='ending') {
       await wait(s=>s.endingPC>=0x270 && s.soundBehavior===0x1a14);
-      await page.screenshot({path:out+'/ending-before-hold.png'});
-      await tap('e',2210);
+      await page.screenshot({path:out+'/ending-before-skip.png'});
+      await page.keyboard.press('e');
     }
     await wait(s=>s.motor===0x17,120000);
     await page.screenshot({path:out+'/'+mode+'-credits.png'});
     await page.locator('#skip').waitFor({state:'visible'});
-    await tap('e',2210);
+    await page.keyboard.press('e');
     await wait(s=>s.scene==='bkgd' && s.motor===9);
   }
   report.reads=await page.evaluate(()=>alexDiagnostics.reads.filter(r=>r.path.toLowerCase().endsWith('.mpu')));

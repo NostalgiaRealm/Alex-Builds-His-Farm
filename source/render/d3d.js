@@ -790,7 +790,7 @@ export class D3DRenderer {
     return dest;
   }
   acceleratedFramePending() {
-    return this.omitFrame && this.host.cutscenes?.speed > 1;
+    return this.host.cutscenes?.speed > 1;
   }
   draw(bytes, primitive, fvf, ptr, count) {
     if (!count || this.lost || this.acceleratedFramePending()) return;
@@ -907,20 +907,9 @@ export class D3DRenderer {
     this.stateDirty = true;
   }
   present() {
-    if (!this.gl || this.lost) return;
-    // During an accepted story skip the guest advances faster than wall time.
-    // Present complete intermediate frames at up to 30 Hz, keeping the native
-    // CPU-side scene, animations, texture edits and input polling on every tick.
-    const accelerated = this.host.cutscenes?.speed > 1;
-    const omit = accelerated && this.omitFrame;
-    if (accelerated) {
-      const now = performance.now();
-      if (!omit) this.lastSkipPresent = now;
-      this.omitFrame = now - this.lastSkipPresent < 1000 / 30;
-    } else {
-      this.omitFrame = false;
-    }
-    if (omit) return;
+    // Keep the last complete frame on screen until the original script has
+    // reached its next interactive boundary.
+    if (!this.gl || this.lost || this.acceleratedFramePending()) return;
     this.ensureSize();
     this.resolve();
     const gl = this.gl;

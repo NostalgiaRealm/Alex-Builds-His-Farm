@@ -53,8 +53,8 @@ try {
   await page.locator('input[value="en"]').check({force:true});
   await page.locator('#play').click();
   await page.waitForFunction(()=>document.querySelector('video').currentTime>.25);
-  console.log('Original video playing, sending two-second hold');
-  await page.keyboard.down('e'); await page.waitForTimeout(2170); await page.keyboard.up('e');
+  console.log('Skipping the original logo');
+  await page.keyboard.press('e');
   console.log('Waiting for original bkgd');
   await page.waitForFunction(()=>window.alexDiagnostics.errors.length ||
     (window.alexDiagnostics.scene==='bkgd' && window.alexDiagnostics.frames>15),{},{timeout:90000});
@@ -89,7 +89,7 @@ try {
       console.log('Intro running');
       if(process.env.ALEX_SKIP==='1'){
         await page.locator('#skip').waitFor({state:'visible',timeout:60000});
-        await tap('e',2250);
+        await page.keyboard.press('e');
       }
     }
     await state(()=>window.alexDiagnostics.scene?.toLowerCase()==='envir_maison_lac'||window.alexDiagnostics.errors.length,240000);

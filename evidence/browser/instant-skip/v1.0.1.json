@@ -1,0 +1,239 @@
+{
+  "release": "v1.0.1",
+  "lake": {
+    "de": {
+      "elapsedMs": 647,
+      "requests": 1,
+      "intermediateFrames": 0,
+      "intermediateAudioBuffers": 0,
+      "heldScans": [],
+      "priorDatabases": [],
+      "logoSecondsBeforeSkip": 0,
+      "introSkippedWithControl": true,
+      "nextSpeech": "Alxxxx07.MPU",
+      "nextSpeechSha256": "0fc63e015b620fe78b159db21da48150f12bf7673c2151a855302b222b6d14cc",
+      "waveformMatches": [
+        {
+          "window_seconds": 1.4415,
+          "estimated_onset_seconds": 1.9882,
+          "score": 0.997
+        },
+        {
+          "window_seconds": 8.966,
+          "estimated_onset_seconds": 1.9896,
+          "score": 0.9903
+        }
+      ],
+      "errors": []
+    },
+    "en": {
+      "elapsedMs": 637,
+      "requests": 1,
+      "intermediateFrames": 0,
+      "intermediateAudioBuffers": 0,
+      "heldScans": [],
+      "priorDatabases": [],
+      "logoSecondsBeforeSkip": 0.002562,
+      "introSkippedWithControl": true,
+      "nextSpeech": "Alxxxx07.MPU",
+      "nextSpeechSha256": "52b0c0a907ab9c3c076c6eae1c5a15eee6cf670ea7c82446abc2d611cf3f88a4",
+      "waveformMatches": [
+        {
+          "window_seconds": 7.4251,
+          "estimated_onset_seconds": 2.3269,
+          "score": 0.9942
+        },
+        {
+          "window_seconds": 7.9462,
+          "estimated_onset_seconds": 2.3269,
+          "score": 0.9915
+        }
+      ],
+      "errors": []
+    },
+    "es": {
+      "elapsedMs": 665,
+      "requests": 1,
+      "intermediateFrames": 0,
+      "intermediateAudioBuffers": 0,
+      "heldScans": [],
+      "priorDatabases": [],
+      "logoSecondsBeforeSkip": 0,
+      "introSkippedWithControl": true,
+      "nextSpeech": "ALXXXX07.MPU",
+      "nextSpeechSha256": "d63e6ea319519f6016165e9ffb5e4bcbff8ec49f26f7e201b521cc923924aaeb",
+      "waveformMatches": [
+        {
+          "window_seconds": 6.135,
+          "estimated_onset_seconds": 2.4746,
+          "score": 0.9952
+        },
+        {
+          "window_seconds": 6.8979,
+          "estimated_onset_seconds": 2.4746,
+          "score": 0.99
+        }
+      ],
+      "errors": []
+    },
+    "fr": {
+      "elapsedMs": 707,
+      "requests": 1,
+      "intermediateFrames": 0,
+      "intermediateAudioBuffers": 0,
+      "heldScans": [],
+      "priorDatabases": [],
+      "logoSecondsBeforeSkip": 0,
+      "introSkippedWithControl": true,
+      "nextSpeech": "Alxxxx07.MPU",
+      "nextSpeechSha256": "1eb7765c7e1e5021ed7a81f2d69c623a8627b8c9faf17195c1d3aae827e5df01",
+      "waveformMatches": [
+        {
+          "window_seconds": 3.8799,
+          "estimated_onset_seconds": 2.3826,
+          "score": 0.7886
+        },
+        {
+          "window_seconds": 6.9858,
+          "estimated_onset_seconds": 2.3833,
+          "score": 0.987
+        }
+      ],
+      "errors": []
+    },
+    "nl": {
+      "elapsedMs": 705,
+      "requests": 1,
+      "intermediateFrames": 0,
+      "intermediateAudioBuffers": 0,
+      "heldScans": [],
+      "priorDatabases": [],
+      "logoSecondsBeforeSkip": 0,
+      "introSkippedWithControl": true,
+      "nextSpeech": "ALXXXX07.MPU",
+      "nextSpeechSha256": "fd8ce5ed731976954c474db2ac2c2799475e702a3230e38abc2052a3579971ab",
+      "waveformMatches": [
+        {
+          "window_seconds": 2.7658,
+          "estimated_onset_seconds": 2.1118,
+          "score": 0.987
+        },
+        {
+          "window_seconds": 10.2122,
+          "estimated_onset_seconds": 2.1126,
+          "score": 0.979
+        }
+      ],
+      "errors": []
+    },
+    "pt-BR": {
+      "elapsedMs": 677,
+      "requests": 1,
+      "intermediateFrames": 0,
+      "intermediateAudioBuffers": 0,
+      "heldScans": [],
+      "priorDatabases": [],
+      "logoSecondsBeforeSkip": 0,
+      "introSkippedWithControl": true,
+      "nextSpeech": "ALXXXX07.mpu",
+      "nextSpeechSha256": "949ae34e68783b0ec9c6f7f585e1f471ebc270d14f340baee9f3e2b0bf0bfe4a",
+      "waveformMatches": [
+        {
+          "window_seconds": 3.6952,
+          "estimated_onset_seconds": 2.5085,
+          "score": 0.9566
+        },
+        {
+          "window_seconds": 12.758,
+          "estimated_onset_seconds": 2.5092,
+          "score": 0.9787
+        }
+      ],
+      "errors": []
+    }
+  },
+  "browser": "158.0.8127.107",
+  "stableExterior": {
+    "locale": "en",
+    "firstMapFixture": "Env_Ecurie",
+    "naturalMs": 28600,
+    "firstViewSkipMs": 1214,
+    "naturalBoundary": {
+      "behavior": 42348,
+      "cursor": null,
+      "pending": 0,
+      "escapeGate": 1,
+      "saveGate": 1,
+      "speed": 1
+    },
+    "skipBoundary": {
+      "behavior": 42348,
+      "cursor": null,
+      "pending": 0,
+      "escapeGate": 1,
+      "saveGate": 1,
+      "speed": 1
+    },
+    "skipRequests": [
+      {
+        "token": "env_ecurie-1",
+        "accepted": true
+      }
+    ],
+    "interimPresent": 0,
+    "interimAudio": 0
+  },
+  "mobile": {
+    "browser": "158.0.8127.107",
+    "touch": "Chromium CDP touch input on a mobile-emulated viewport",
+    "controller": "Page-scoped navigator.getGamepads standard-mapping fixture",
+    "label": "Passer · E",
+    "logoSecondsBeforeSkip": 0.000914,
+    "controllerResponseMs": 13,
+    "inputDuringTransition": {
+      "faceButton": false,
+      "enter": 0,
+      "space": 0,
+      "scene": "envir_maison_lac"
+    },
+    "skipRequests": [
+      {
+        "token": "env_intro-1",
+        "at": 7463.20000000298
+      },
+      {
+        "token": "envir_maison_lac-2",
+        "at": 8747.20000000298
+      }
+    ],
+    "errors": []
+  },
+  "conclusion": {
+    "naturalCreditsAndMenu": true,
+    "skippedCreditsAndMenu": true
+  },
+  "download": {
+    "zipSha256": "4362e2b47265ca9760d8716443dea67eb58ae086e4d65dfaa231bec46de68a2c",
+    "englishFirstViewSkip": 699
+  },
+  "publicWeb": {
+    "url": "https://games.nostalgiarealm.com/playmobil_alex",
+    "locale": "fr",
+    "firstViewSkipMs": 730,
+    "intermediateFrames": 0,
+    "intermediateAudioBuffers": 0,
+    "postSelectionSpeech": [
+      {
+        "window_seconds": 3.8799,
+        "estimated_onset_seconds": 2.4094,
+        "score": 0.9487
+      },
+      {
+        "window_seconds": 6.9858,
+        "estimated_onset_seconds": 2.4094,
+        "score": 0.9325
+      }
+    ],
+    "errors": []
+  }
+}

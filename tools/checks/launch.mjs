@@ -37,14 +37,14 @@ try {
   for(const [lang,play] of [['fr',true],['nl',false]]){
     await page.locator('input[value="'+lang+'"]').check({force:true});await page.locator('#play').click();
     await page.waitForFunction(()=>document.querySelector('video').currentTime>.2);
-    await tap('e',2250);
+    await page.keyboard.press('e');
     await page.waitForFunction(()=>window.observed.scene==='bkgd'&&window.observed.frames>40,null,{timeout:160000});
     await page.waitForTimeout(900);await page.screenshot({path:out+'/menu-'+lang+'.png'});
     if(play){
       await tap('Enter');await page.waitForTimeout(1350);
       for(const char of 'alex')await tap(char);
       await tap('Enter');await page.waitForFunction(()=>window.observed.scene.toLowerCase()==='env_intro',null,{timeout:90000});
-      await page.locator('#skip').waitFor({state:'visible',timeout:45000});await tap('e',2250);
+      await page.locator('#skip').waitFor({state:'visible',timeout:45000});await page.keyboard.press('e');
       await page.waitForFunction(()=>window.observed.scene.toLowerCase()==='envir_maison_lac',null,{timeout:90000});
       // Let the family's original dialogue and the approach run. A wrong
       // arrow during the Oscar input lesson plays the short blue-key hint.

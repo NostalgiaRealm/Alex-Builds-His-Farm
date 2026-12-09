@@ -78,6 +78,10 @@ def main():
         if not path.is_file(): raise SystemExit('Missing build input '+str(path))
     copy_tree(ROOT/'public',OUT)
     copy_tree(ROOT/'source',OUT/'src')
+    # A renamed runtime module must also disappear from incremental releases.
+    for path in (OUT/'src').rglob('*'):
+        if path.is_file() and not (ROOT/'source'/path.relative_to(OUT/'src')).is_file():
+            path.unlink()
     copy_tree(ROOT/'build/assets',OUT/'assets')
 
 if __name__=='__main__':main()
