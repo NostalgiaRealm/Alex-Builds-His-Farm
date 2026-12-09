@@ -1,0 +1,391 @@
+{
+  "release": "v1.0.7",
+  "website": "https://games.nostalgiarealm.com/playmobil_alex/",
+  "chromiumMobileEmulation": "158.0.8127.107",
+  "touchControls": {
+    "v1.0.6": {
+      "taps": {
+        "sent": 8,
+        "nativePresses": 0,
+        "lastState": 0
+      },
+      "secondFingerSkip": false,
+      "notebookOpened": false,
+      "twoFingerSteering": {
+        "up": 128,
+        "right": 0,
+        "shift": 0
+      },
+      "physicalShiftStillHeld": 0,
+      "stageDrag": {
+        "pressed": 1,
+        "inDialog": 1,
+        "afterDialog": 1,
+        "freshPress": 1,
+        "released": 0
+      }
+    },
+    "published": {
+      "taps": {
+        "sent": 8,
+        "nativePresses": 8,
+        "lastState": 0
+      },
+      "secondFingerSkip": true,
+      "notebookOpened": true,
+      "twoFingerSteering": {
+        "up": 128,
+        "right": 128,
+        "shift": 0
+      },
+      "physicalShiftStillHeld": 128,
+      "stageDrag": {
+        "pressed": 1,
+        "inDialog": 0,
+        "afterDialog": 0,
+        "freshPress": 1,
+        "released": 0
+      },
+      "errors": []
+    }
+  },
+  "frenchNotebook": {
+    "v1.0.6": {
+      "fieldAfterTyping": "",
+      "afterDelete": "rémi",
+      "afterReplacement": "rémilucie",
+      "acceptedName": "rémilucien#1"
+    },
+    "published": {
+      "provisionalName": "",
+      "name": "rémi",
+      "mobileNameAfterDelete": "rém",
+      "mobileNameAfterReplacement": "lucie",
+      "acceptedName": "nathalie#1",
+      "oscarSelection": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\french\\alxxxx07.mpu",
+      "errors": []
+    }
+  },
+  "layout": {
+    "v1.0.6": {
+      "portugueseSelectOn280pxScreen": {
+        "width": 60.5,
+        "height": 40,
+        "textFits": false
+      },
+      "germanPlayBottomOn320pxTallScreen": 349.6,
+      "fullscreenPolicy": {
+        "enabled": false,
+        "visible": true
+      }
+    },
+    "published": {
+      "portugueseSelectOn280pxScreen": {
+        "width": 95.203125,
+        "height": 44,
+        "textFits": true
+      },
+      "germanPlayBottomOn320pxTallScreen": 283.1,
+      "fullscreenPolicy": {
+        "enabled": false,
+        "visible": false
+      }
+    },
+    "locales": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "nl",
+      "pt-BR"
+    ],
+    "cssViewports": [
+      [
+        320,
+        568
+      ],
+      [
+        280,
+        653
+      ],
+      [
+        568,
+        320
+      ],
+      [
+        640,
+        280
+      ],
+      [
+        844,
+        390
+      ],
+      [
+        390,
+        844
+      ]
+    ],
+    "chooserChecks": 36,
+    "passed": true
+  },
+  "audioAfterThreeSecondInterruption": {
+    "v1.0.6": {
+      "buffersDuringInterruption": 301,
+      "outputStateAfterTap": "suspended"
+    },
+    "published": {
+      "buffersDuringInterruption": 0,
+      "queuedWhileSuspended": 0,
+      "outputStateAfterTap": "running",
+      "peakAfterTap": 0.0356,
+      "secondsScheduledAhead": 0.021,
+      "passed": true
+    }
+  },
+  "windowRendering": {
+    "chromiumWithoutTransferableCanvas": {
+      "browser": "158.0.8127.107",
+      "runs": [
+        {
+          "locale": "nl",
+          "bytes": 131072,
+          "matched": true,
+          "saved": null,
+          "size": [
+            786,
+            1704
+          ],
+          "presents": 127
+        },
+        {
+          "locale": "en",
+          "bytes": 131072,
+          "matched": true,
+          "saved": null,
+          "size": [
+            786,
+            1704
+          ],
+          "presents": 127
+        },
+        {
+          "locale": "nl",
+          "bytes": 131072,
+          "matched": true,
+          "saved": [
+            12,
+            85,
+            191
+          ],
+          "size": [
+            786,
+            1704
+          ],
+          "presents": 127
+        }
+      ],
+      "errors": [],
+      "passed": true
+    },
+    "webkitGTK": {
+      "version": "2.54.3",
+      "url": "https://games.nostalgiarealm.com/playmobil_alex/?debug",
+      "checkpoints": [
+        {
+          "label": "chooser portrait",
+          "viewport": [
+            393,
+            852
+          ],
+          "locale": "en",
+          "scene": null,
+          "pc": null,
+          "pcm": 0
+        },
+        {
+          "label": "English menu",
+          "viewport": [
+            393,
+            852
+          ],
+          "locale": "en",
+          "scene": "bkgd",
+          "pc": null,
+          "pcm": 71280
+        },
+        {
+          "label": "native notebook",
+          "viewport": [
+            393,
+            852
+          ],
+          "locale": "en",
+          "scene": "bkgd",
+          "pc": null,
+          "pcm": 75900
+        },
+        {
+          "label": "name entered",
+          "viewport": [
+            393,
+            852
+          ],
+          "locale": "en",
+          "scene": "bkgd",
+          "pc": null,
+          "pcm": 99440
+        },
+        {
+          "label": "intro skip",
+          "viewport": [
+            393,
+            852
+          ],
+          "locale": "en",
+          "scene": "env_intro",
+          "pc": null,
+          "pcm": 110000
+        },
+        {
+          "label": "lake skip",
+          "viewport": [
+            393,
+            852
+          ],
+          "locale": "en",
+          "scene": "envir_maison_lac",
+          "pc": 77820,
+          "pcm": 119900
+        },
+        {
+          "label": "Oscar prompt in portrait",
+          "viewport": [
+            393,
+            852
+          ],
+          "locale": "en",
+          "scene": "envir_maison_lac",
+          "pc": 81704,
+          "pcm": 121220
+        },
+        {
+          "label": "Oscar prompt in landscape",
+          "viewport": [
+            852,
+            393
+          ],
+          "locale": "en",
+          "scene": "envir_maison_lac",
+          "pc": 81704,
+          "pcm": 125620
+        },
+        {
+          "label": "Oscar interaction after Space",
+          "viewport": [
+            852,
+            393
+          ],
+          "locale": "en",
+          "scene": "envir_maison_lac",
+          "pc": 82344,
+          "pcm": 193380
+        },
+        {
+          "label": "returned to chooser",
+          "viewport": [
+            852,
+            393
+          ],
+          "locale": "en",
+          "scene": "envir_maison_lac",
+          "pc": null,
+          "pcm": 195580
+        },
+        {
+          "label": "French menu after language switch",
+          "viewport": [
+            852,
+            393
+          ],
+          "locale": "fr",
+          "scene": "bkgd",
+          "pc": null,
+          "pcm": 63580
+        },
+        {
+          "label": "French menu dialogue loaded",
+          "viewport": [
+            852,
+            393
+          ],
+          "locale": "fr",
+          "scene": "bkgd",
+          "pc": null,
+          "pcm": 68200
+        }
+      ],
+      "passed": true
+    }
+  },
+  "mobilePerformance": {
+    "test": "Published English native save, repeated walk and turn sequence",
+    "browser": "158.0.8127.107",
+    "framebuffer": [
+      1600,
+      720
+    ],
+    "nominalCPUThrottle": 8,
+    "throttle": "CDP page and calibrated dedicated-worker CPU time controller",
+    "walking": {
+      "frames": 1335,
+      "durationMs": 27381.60000000149,
+      "fps": 48.7553685686712,
+      "oneSecondWindows": {
+        "minimum": 45,
+        "windows": 1286
+      },
+      "p50Ms": 20.300000000745058,
+      "p95Ms": 23.899999998509884,
+      "p99Ms": 26.200000002980232,
+      "startPosition": [
+        54.3172607421875,
+        14.440356254577637,
+        -6.754175186157227
+      ],
+      "endPosition": [
+        62.501930236816406,
+        -3.3286263942718506,
+        -2.140697717666626
+      ]
+    },
+    "selection": {
+      "frames": 162,
+      "durationMs": 3310.10000000149,
+      "fps": 48.94111960361532,
+      "oneSecondWindows": {
+        "minimum": 48,
+        "windows": 113
+      },
+      "p50Ms": 20.399999998509884,
+      "p95Ms": 23.899999998509884,
+      "p99Ms": 26.899999998509884,
+      "startPosition": [
+        62.54412078857422,
+        -3.3481106758117676,
+        -2.144289255142212
+      ],
+      "endPosition": [
+        62.81708908081055,
+        -3.501352310180664,
+        -2.224233388900757
+      ]
+    }
+  },
+  "download": {
+    "archiveSHA256": "44bfdff3033a5103525015fd12d6d6486e5d635572b56c5cca1c93c6667bfb1c",
+    "sampledTouchPresses": 8,
+    "acceptedName": "nathalie#1",
+    "oscarLine": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\french\\alxxxx07.mpu",
+    "browserErrors": []
+  }
+}

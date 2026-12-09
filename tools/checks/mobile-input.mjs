@@ -273,8 +273,27 @@ try {
   await wait(() => alexDiagnostics.traces.at(-1)?.name === "rémi", 10000);
   result.name = (await state()).frame.name;
   await snap("notebook");
-  await touchUse();
+  // Android IMEs can delete through a browser editing command with key 229,
+  // without dispatching a key named Backspace. Keep the real caret at the end.
+  result.mobileNameCaret=await page.locator("#typing").evaluate(el=>[el.value,el.selectionStart,el.selectionEnd]);
+  expect(JSON.stringify(result.mobileNameCaret)===JSON.stringify(["rémi",4,4]),"Mobile editor lost the native name or caret");
+  await cdp.send("Input.dispatchKeyEvent",{type:"rawKeyDown",key:"Unidentified",windowsVirtualKeyCode:229,commands:["deleteBackward"]});
+  await cdp.send("Input.dispatchKeyEvent",{type:"keyUp",key:"Unidentified",windowsVirtualKeyCode:229});
+  await wait(()=>alexDiagnostics.traces.at(-1)?.name==="rém",10000);
+  result.mobileNameAfterDelete=await page.locator("#typing").inputValue();
+  expect(result.mobileNameAfterDelete==="rém","Software Backspace failed to update the notebook");
+  await page.locator("#typing").evaluate(el=>el.select());
+  await cdp.send("Input.insertText",{text:"lucie"});
+  await wait(()=>alexDiagnostics.traces.at(-1)?.name==="lucie",10000);
+  result.mobileNameAfterReplacement=await page.locator("#typing").inputValue();
+  await page.locator("#typing").evaluate(el=>el.select());
+  await cdp.send("Input.insertText",{text:"nathalie"});
+  await page.locator("#use").tap();
   await wait(() => alexDiagnostics.scene === "env_intro");
+  result.acceptedName=await w.evaluate(()=>alex.m.cstr(0x5e1c48));
+  expect(result.acceptedName==="nathalie#1","Use accepted a partial software-keyboard name");
+  expect(await page.locator("#typing").evaluate(el=>el!==document.activeElement),
+    "Leaving the notebook kept the software keyboard open");
   await wait(() => !document.querySelector("#skip").hidden);
   const pressedAt = await page.evaluate(() => {
     testPad(2, true);
@@ -307,6 +326,21 @@ try {
   await page.evaluate(() => testPad(2, true));
   await wait(() => window.skipRequests.length === 2, 1000);
   await page.evaluate(() => testPad(2, false));
+  // The family sequence ends at the original Oscar selection. A short
+  // touch on Select must reach that input wait and start his next line.
+  await w.evaluate(async () => {
+    const word = p => alex.m.u32[p >>> 2];
+    const base = word(word(0x7f8560 + 17 * 4) + 16), director = base + 0x17da0;
+    const until = performance.now() + 15000;
+    while (word(director + 4) !== base + 0x13f28 || !alex.m.u8[director + 0x21]) {
+      if (performance.now() > until) throw Error("The native game did not reach Oscar's prompt");
+      await new Promise(resolve => setTimeout(resolve, 16));
+    }
+  });
+  await page.locator("#select").tap();
+  await wait(() => alexDiagnostics.reads.some(read => read.path.toLowerCase().includes("alxxxx07.mpu")), 10000);
+  result.oscarSelection = await page.evaluate(() =>
+    alexDiagnostics.reads.find(read => read.path.toLowerCase().includes("alxxxx07.mpu")).path);
   result.skipRequests = await page.evaluate(() => window.skipRequests);
   result.events = await page.evaluate(() => window.inputEvents);
   expect(

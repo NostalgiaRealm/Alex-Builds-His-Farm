@@ -1,11 +1,11 @@
 {
   "url": "https://games.nostalgiarealm.com/playmobil_alex/",
-  "files_matched_on_server": 138,
-  "total_bytes": 927301950,
+  "files_matched_on_server": 139,
+  "total_bytes": 927311392,
   "public_files": {
     "index.html": {
-      "sha256": "bc52680cf4f66757ba6b6f59a8720a24a123e42c3b3e50b4e55abdfaf376fdf8",
-      "bytes": 3948,
+      "sha256": "bf199db77602bb2a2daf74697b7a0a4f86cc601e3465a0a26743d238e5f756dc",
+      "bytes": 3991,
       "mime": "text/html"
     },
     "game/alex.wasm": {
@@ -34,13 +34,13 @@
       "mime": "application/javascript"
     },
     "src/host/directx.js": {
-      "sha256": "7ddeda3ee06232b53cd863e2e15c3a6ec42767cb8affdf5d7174119f9d2eae60",
-      "bytes": 37840,
+      "sha256": "d510ec158b6b5f3aecd873eb35366bff8a9d5e1e60a9173e0376277ed4729c72",
+      "bytes": 38202,
       "mime": "application/javascript"
     },
     "src/render/d3d.js": {
-      "sha256": "144fcdfb4042013d53581f30b7d7de65493985d28893e925aa71cd662ad3b9e7",
-      "bytes": 30851,
+      "sha256": "21ae45dccdad9ab7c7dcf8fc54553ad530138e6e1bf78bc07d9b5f971e2436f4",
+      "bytes": 30912,
       "mime": "application/javascript"
     },
     "src/render/menu-sky.js": {
@@ -54,13 +54,13 @@
       "mime": "application/javascript"
     },
     "src/web/main.js": {
-      "sha256": "f85eba118c52c9222048b36e6ccebcf74ea03802e5806fac4e404fbbd0251372",
-      "bytes": 14543,
+      "sha256": "158941857baf3739c537ce84930c3353a1e24f3f63bb807563a488bceebcdfe8",
+      "bytes": 19300,
       "mime": "application/javascript"
     },
     "src/web/worker.js": {
-      "sha256": "695110f4ece9b45d0a8df8b0351ea5f18449d643ac4a1f62ad2fc16ffc93994c",
-      "bytes": 5000,
+      "sha256": "74e2d379314512eb5e9cb650515899f7f3bf14c9a33f8f988a39b2285ccd9e13",
+      "bytes": 7150,
       "mime": "application/javascript"
     },
     "media/logo.mp4": {
@@ -89,5 +89,5 @@
       "sha256": "0b3f72779937b257e7161f2dc7399a945a22480796cff099b7248e1aff2f84a6"
     }
   ],
-  "index_on_disk_sha256": "a35e525dd9b9798317e3d4e6c2b5c118d0b3d1d4498d14b7be01c9efd93272b2"
+  "index_on_disk_sha256": "967d2d871e37551b9f66b269e02dd93277d7a3dc09e04a0d66bfe20cf9cedd87"
 }

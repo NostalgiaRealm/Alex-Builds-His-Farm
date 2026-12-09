@@ -19,9 +19,9 @@
   <button id="skip" type="button" aria-keyshortcuts="E" hidden></button>
   <div id="touch">
     <div class="dpad"><button data-scan="200" class="up">▲</button><button data-scan="203" class="left">◀</button><button data-scan="208" class="down">▼</button><button data-scan="205" class="right">▶</button></div>
-    <div class="actions"><button data-scan="1">Esc</button><button data-scan="57" id="select"></button><button data-scan="28" id="use"></button><button id="keyboard" aria-label="Keyboard">⌨</button><button data-scan="15">Tab</button><button data-scan="42">⇧</button></div>
+    <div class="actions"><button data-scan="1">Esc</button><button data-scan="57" id="select"></button><button data-scan="28" id="use"></button><button id="keyboard" aria-label="Keyboard" disabled>⌨</button><button data-scan="15">Tab</button><button data-scan="42">⇧</button></div>
   </div>
-  <input id="typing" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Name">
+  <input id="typing" enterkeyhint="done" tabindex="-1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Name">
   <dialog id="panel"><form method="dialog">
     <h2 id="display-title"></h2>
     <label><span id="resolution-label"></span><select id="resolution"><option value="auto"></option><option>640×480</option><option>1280×720</option><option>1920×1080</option><option>2560×1440</option></select></label>

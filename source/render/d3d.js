@@ -208,6 +208,18 @@ export function pixelsRGBA(surface, bytes, useKey = true) {
   return result;
 }
 
+export function openD3DContext(canvas) {
+  return canvas.getContext("webgl2", {
+    alpha: false,
+    antialias: false,
+    depth: false,
+    stencil: false,
+    // DirectDraw retains its front buffer between native presents, including
+    // frames in which the guest only updates a texture or the depth surface.
+    preserveDrawingBuffer: true,
+  });
+}
+
 export class D3DRenderer {
   constructor(canvas, host) {
     this.canvas = canvas;
@@ -249,15 +261,7 @@ export class D3DRenderer {
     this.textures = new WeakMap();
     this.stateDirty = true;
     if (!canvas) return;
-    this.gl = canvas.getContext("webgl2", {
-      alpha: false,
-      antialias: false,
-      depth: false,
-      stencil: false,
-      // DirectDraw retains its front buffer between native presents, including
-      // frames in which the guest only updates a texture or the depth surface.
-      preserveDrawingBuffer: true,
-    });
+    this.gl = openD3DContext(canvas);
     if (!this.gl) throw Error("WebGL 2 is required for Direct3D");
     this.initialize();
     canvas.addEventListener?.("webglcontextlost", (event) => {

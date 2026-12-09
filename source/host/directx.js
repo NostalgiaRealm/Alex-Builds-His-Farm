@@ -1200,6 +1200,13 @@ export function installDirectX(m, h) {
       const keys = h.keys || [];
       for (let j = 0; j < Math.min(n, keys.length); j++)
         if (keys[j]) u8[p + j] = 128;
+      // A quick touchscreen tap can begin and end between native polls.
+      // Deliver each transition in order, then resume the current held state.
+      if (h.touchKeyEdges) for (const [scan, edges] of h.touchKeyEdges) {
+        if (scan >= n) continue;
+        u8[p + scan] = edges.shift();
+        if (!edges.length) h.touchKeyEdges.delete(scan);
+      }
     } else if (s.kind === "mouse") {
       const mouse = h.mouse || {};
       if (n >= 12) {

@@ -53,14 +53,40 @@ localized();
 function status(msg){$('status').textContent=msg;$('status').hidden=!msg;}
 function send(kind,data={}){worker?.postMessage({kind,...data});}
 let rearmPad=false;
-const heldGameKeys=new Set();
+const gameKeySources=new Map();
+const steeringPointers=new Set();
+let stagePointer=null;
+function setGameKey(source,scan,letter,cancel=false){
+  const previous=gameKeySources.get(source);
+  if(previous===scan)return;
+  const touch=typeof source==='number';
+  if(previous){
+    gameKeySources.delete(source);
+    if(!Array.from(gameKeySources.values()).includes(previous))
+      send('key',{scan:previous,down:false,touch,cancel});
+  }
+  if(scan){
+    const alreadyHeld=Array.from(gameKeySources.values()).includes(scan);
+    gameKeySources.set(source,scan);
+    if(!alreadyHeld)send('key',{scan,down:true,letter,touch});
+  }
+}
 function release(){
-  heldGameKeys.clear();
+  gameKeySources.clear();
+  steeringPointers.clear();
+  stagePointer=null;
   send('release');
   if(tick.lastPad!=null){send('gamepad',{axes:[],buttons:[]});tick.lastPad=null;}
   rearmPad=true;
 }
-function showScene(token){scene=token||'';$('skip').hidden=!scene;$('player').classList.toggle('cinematic',Boolean(scene));}
+function showScene(token){
+  scene=token||'';$('skip').hidden=!scene;$('player').classList.toggle('cinematic',Boolean(scene));
+  if(scene){
+    steeringPointers.clear();
+    for(const source of gameKeySources.keys())
+      if(typeof source==='number')setGameKey(source,undefined,undefined,true);
+  }
+}
 function size(){
   const cw=$('stage').clientWidth||innerWidth,ch=$('stage').clientHeight||innerHeight;
   const n=settings.resolution==='auto'?ch*devicePixelRatio:Number(settings.resolution.split('×')[1]);
@@ -78,8 +104,19 @@ function stopSound(){
   // time from the AudioContext that will play it, including after a switch.
   nextAudio=0;
 }
+function resumeSound(){
+  if(document.hidden || $('player').hidden || $('switch').disabled || !context)return;
+  if(context.state==='suspended' || context.state==='interrupted'){
+    // Some devices allow resume on return, others require a fresh gesture.
+    context.resume().catch(()=>{});
+  }
+}
+document.addEventListener('visibilitychange',resumeSound);
+window.addEventListener('pageshow',resumeSound);
+document.addEventListener('pointerup',resumeSound,true);
+document.addEventListener('keydown',resumeSound,true);
 function audio({bytes,rate,channels,bits}){
-  if(!context||context.state==='closed')return;
+  if(context?.state!=='running')return;
   const samples=bits===16?new Int16Array(bytes.buffer,bytes.byteOffset,bytes.byteLength/2):bytes;
   const frames=Math.floor(samples.length/channels);if(!frames)return;
   diagnostics.pcmFrames+=frames;
@@ -106,6 +143,7 @@ function got(d){
     case 'clearAudio':stopSound();break;
     case 'present':diagnostics.frames=d.frames;diagnostics.intervals.push(...d.intervals);if(diagnostics.intervals.length>18000)diagnostics.intervals.splice(0,9000);if(!saveFailed)status('');break;
     case 'scene':diagnostics.scene=d.scene;break;
+    case 'notebook':notebook(d);break;
     case 'cinematic':showScene(d.token);break;
     case 'graphics':
       diagnostics.graphics=d.dimensions;
@@ -117,14 +155,27 @@ function got(d){
     case 'log':console.debug(d.message);break;
   }
 }
-function engine(id){
+function windowEngine(canvas){
+  const frame=document.createElement('iframe');
+  frame.hidden=true;
+  const channel=new MessageChannel(), target=channel.port1;
+  target.terminate=()=>{target.close();channel.port2.close();frame.remove();};
+  frame.onload=()=>{
+    try {frame.contentWindow.connectGameFrame(canvas,channel.port2);}
+    catch(error){target.onerror?.(error);}
+  };
+  frame.src=new URL('engine-frame.html',base);
+  $('player').append(frame);
+  return target;
+}
+function engine(id,requireWindow=false){
   if(id!==session||worker)return;
   const video=$('logo');video.onended=null;video.onerror=null;video.pause();video.hidden=true;showScene(null);
   status(languages[lang].loading);$('player').classList.add('playing');
   const c=document.createElement('canvas');c.tabIndex=0;$('stage').replaceChildren(c);
   try{
-    const surface=c.transferControlToOffscreen();
-    const target=new Worker(new URL('./worker.js',import.meta.url),{type:'module'});
+    const surface=!requireWindow && c.transferControlToOffscreen?.();
+    const target=surface ? new Worker(new URL('./worker.js',import.meta.url),{type:'module'}) : windowEngine(c);
     worker=target;workerReady=false;
     target.onerror=e=>{
       if(worker!==target||session!==id)return;
@@ -133,8 +184,14 @@ function engine(id){
     };
     target.onmessage=({data})=>{
       if(worker!==target||session!==id)return;
+      if(data.kind==='windowCanvasRequired' && surface){
+        if(closeOK)return;
+        target.terminate();worker=null;workerReady=false;
+        engine(id,true);
+        return;
+      }
       if(data.kind==='ready'){
-        target.postMessage({kind:'open',gamepadSupported:typeof navigator.getGamepads==='function',locale:lang,canvas:surface,base:base.href,debug,forceFallback:debug&&params.has('asyncify'),traceCalls:params.has('calls'),...size()},[surface]);
+        target.postMessage({kind:'open',gamepadSupported:typeof navigator.getGamepads==='function',locale:lang,canvas:surface,base:base.href,debug,forceFallback:debug&&params.has('asyncify'),traceCalls:params.has('calls'),...size()},surface?[surface]:[]);
         workerReady=true;
       }else got(data);
     };
@@ -147,7 +204,12 @@ async function start(){
   Object.assign(diagnostics,{frames:0,intervals:[],requests:[],reads:[],traces:[],errors:[],pcmFrames:0,scene:null,graphics:null});
   tick.lastPad=null;const id=++session;save('language',lang);$('chooser').hidden=true;$('player').hidden=false;
   try{
-    context=new AudioContext();await context.resume();
+    const output=new AudioContext();
+    context=output;
+    output.onstatechange=()=>{
+      if(context===output && output.state!=='running')stopSound();
+    };
+    await output.resume();
     if(id!==session)return;
     const video=$('logo');video.src=new URL('media/logo.mp4',base);video.hidden=false;showScene('logo');
     video.onended=()=>engine(id);video.onerror=()=>report(video.error?.message||'Video');
@@ -168,13 +230,27 @@ async function chooser(){
     }
   }
   ++session;worker?.terminate();worker=null;workerReady=false;saveFailed=false;
+  notebook({name:null});
   showScene(null);$('panel').close();
   const video=$('logo');video.onended=null;video.onerror=null;video.pause();video.removeAttribute('src');video.load();
   await context?.close();context=null;audioTap=null;recording=null;$('stage').replaceChildren();$('player').classList.remove('playing');$('player').hidden=true;$('chooser').hidden=false;status('');$('play').focus();
   $('switch').disabled=false;
 }
 $('switch').onclick=chooser;$('play').onclick=start;
-$('fullscreen').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
+const fullscreenButton=$('fullscreen');
+const fullscreenRoot=document.documentElement;
+const requestFullscreen=fullscreenRoot.requestFullscreen || fullscreenRoot.webkitRequestFullscreen;
+const exitFullscreen=document.exitFullscreen || document.webkitExitFullscreen;
+fullscreenButton.hidden=!(document.fullscreenEnabled ?? document.webkitFullscreenEnabled) ||
+  !requestFullscreen || !exitFullscreen;
+fullscreenButton.onclick=async()=>{
+  try {
+    if(document.fullscreenElement || document.webkitFullscreenElement) await exitFullscreen.call(document);
+    else await requestFullscreen.call(fullscreenRoot);
+  } catch(error) {
+    console.warn('Fullscreen change failed',error);
+  }
+};
 function updateDisplayPanel(){
   const actual=diagnostics.graphics,field=$('msaa');
   field.disabled=!actual;
@@ -196,8 +272,8 @@ document.addEventListener('keydown',e=>key(e,true));document.addEventListener('k
 function key(e,down){
   if(!down){
     const releasedSkip=skipInput.update(e.code,false,null);
-    const releasedGameKey=heldGameKeys.delete(e.code);
-    if(releasedGameKey)send('key',{scan:scanCodes[e.code],down:false});
+    const releasedGameKey=gameKeySources.has(e.code);
+    if(releasedGameKey)setGameKey(e.code);
     if(releasedSkip||releasedGameKey)e.preventDefault();
     return;
   }
@@ -211,15 +287,28 @@ function key(e,down){
   if(!active||activatesButton||(scene&&e.code==='Tab'))return;
   if(!worker||!scanCodes[e.code])return;
   e.preventDefault();
-  if(!e.repeat){heldGameKeys.add(e.code);send('key',{scan:scanCodes[e.code],down:true,letter:e.key.length===1?e.key:undefined});}
+  if(!e.repeat)setGameKey(e.code,scanCodes[e.code],e.key.length===1?e.key:undefined);
 }
 for(const el of document.querySelectorAll('[data-scan]')){
-  el.onpointerdown=e=>{e.preventDefault();el.setPointerCapture(e.pointerId);send('key',{scan:+el.dataset.scan,down:true});};
-  el.onlostpointercapture=()=>send('key',{scan:+el.dataset.scan,down:false});
+  el.onpointerdown=e=>{
+    if(e.button!==0)return;
+    e.preventDefault();el.setPointerCapture(e.pointerId);
+    if(el.closest('.dpad'))steeringPointers.add(e.pointerId);
+    setGameKey(e.pointerId,+el.dataset.scan);
+  };
+  el.onpointermove=e=>{
+    if(!steeringPointers.has(e.pointerId))return;
+    const direction=document.elementFromPoint(e.clientX,e.clientY)?.closest('.dpad [data-scan]');
+    setGameKey(e.pointerId,direction?+direction.dataset.scan:undefined);
+  };
+  for(const type of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(type,e=>{
+    steeringPointers.delete(e.pointerId);
+    setGameKey(e.pointerId,undefined,undefined,type!=='pointerup');
+  });
 }
 const skipButton=$('skip');
 skipButton.onpointerdown=e=>{
-  if(!e.isPrimary||e.button!==0)return;
+  if(e.button!==0||(!e.isPrimary&&e.pointerType!=='touch'))return;
   e.preventDefault();skipButton.setPointerCapture(e.pointerId);
   skipInput.update('pointer'+e.pointerId,true,scene);
 };
@@ -230,20 +319,60 @@ for(const type of ['pointerup','pointercancel']){
 skipButton.onclick=e=>{if(e.detail===0)skipInput.click(scene);};
 const stage=$('stage');
 function mouse(e){
-  if(!worker||!e.isPrimary)return;
-  if(e.type==='pointerdown')stage.setPointerCapture(e.pointerId);
+  if(!worker||$('panel').open)return;
+  if(e.type==='pointerdown'){
+    if(stagePointer!==null && stagePointer!==e.pointerId)return;
+    stagePointer=e.pointerId;stage.setPointerCapture(e.pointerId);
+  }else if(stagePointer!==e.pointerId){
+    // Hover from a mouse or pen is valid. A drag cleared by focus loss or
+    // a dialog needs a new press before it can affect the game again.
+    if(stagePointer!==null||e.pointerType==='touch'||e.type!=='pointermove'||e.buttons)return;
+  }
+  const ended=e.type==='pointerup'||e.type==='pointercancel'||e.type==='lostpointercapture';
+  if(ended)stagePointer=null;
   const r=stage.getBoundingClientRect();
-  send('mouse',{x:e.clientX-r.left,y:e.clientY-r.top,viewportWidth:r.width,viewportHeight:r.height,buttons:e.type==='pointercancel'?0:e.buttons});
+  send('mouse',{x:e.clientX-r.left,y:e.clientY-r.top,viewportWidth:r.width,viewportHeight:r.height,buttons:ended?0:e.buttons});
 }
-for(const n of ['pointermove','pointerdown','pointerup','pointercancel'])stage.addEventListener(n,mouse);
-$('keyboard').onclick=()=>$('typing').focus();
-function commitText(e){
-  if(e.isComposing||!e.target.value)return;
-  const value=e.target.value;e.target.value='';send('type',{value});
+for(const n of ['pointermove','pointerdown','pointerup','pointercancel','lostpointercapture'])stage.addEventListener(n,mouse);
+const typing=$('typing');
+let nativeName=null, nameEditId=0, pendingNameId=null, composing=false;
+function notebook({name,id}){
+  nativeName=name;
+  $('keyboard').disabled=name===null;
+  if(name===null){
+    pendingNameId=null;composing=false;typing.blur();typing.value='';
+  }else if(pendingNameId===null || pendingNameId===id){
+    pendingNameId=null;
+    if(!composing && typing.value!==name)typing.value=name;
+  }
 }
-$('typing').oninput=commitText;
-$('typing').addEventListener('compositionend',commitText);
-$('typing').onkeydown=e=>{if(!e.isComposing&&(e.key==='Enter'||e.key==='Backspace')){send('type',{value:e.key==='Enter'?'\n':'\b'});if(e.key==='Enter')e.target.blur();}};
+$('keyboard').onclick=()=>typing.focus({preventScroll:true});
+function setName(submit=false){
+  if(nativeName===null)return;
+  pendingNameId=++nameEditId;
+  send('name',{value:typing.value,id:pendingNameId,submit});
+}
+typing.addEventListener('compositionstart',()=>{composing=true;});
+typing.addEventListener('compositionend',()=>{composing=false;setName();});
+typing.oninput=e=>{if(!composing&&!e.isComposing)setName();};
+function submitName(){
+  typing.blur();
+  setName(true);
+}
+typing.onbeforeinput=e=>{
+  if(!composing && !e.isComposing && (e.inputType==='insertLineBreak'||e.inputType==='insertParagraph')){
+    e.preventDefault();submitName();
+  }
+};
+typing.onkeydown=e=>{
+  if(!composing && !e.isComposing && e.key==='Enter'){
+    e.preventDefault();submitName();
+  }
+};
+$('use').addEventListener('pointerdown',e=>{
+  if(e.button!==0 || nativeName===null || (document.activeElement!==typing && pendingNameId===null))return;
+  e.preventDefault();e.stopImmediatePropagation();submitName();
+},true);
 function blur(){release();skipInput.blur();}
 window.addEventListener('blur',blur);document.addEventListener('visibilitychange',()=>{if(document.hidden)blur();});
 const currentPad=()=>Array.from(navigator.getGamepads?.()||[]).find(Boolean);

@@ -1,5 +1,6 @@
 // The translated engine performs synchronous Win32 and CRT I/O. Run the
-// browser instance in a worker. CD and installed paths have separate roots.
+// browser instance in a worker when worker WebGL 2 is available. CD and
+// installed paths have separate roots.
 const GAME = 'C:\\UbiSoft\\Alex';
 const PAGE = 128 * 1024;
 const CACHE_BYTES = 48 * 1024 * 1024;
@@ -38,13 +39,22 @@ function wildcard(pattern) {
 function browserRange(url, offset, length) {
   const request = new XMLHttpRequest();
   request.open('GET', url, false);
-  request.responseType = 'arraybuffer';
+  const inWindow = typeof document !== 'undefined';
+  // Window contexts only allow the text response type for synchronous XHR.
+  // x-user-defined preserves each original octet in the low eight bits.
+  if (inWindow) request.overrideMimeType('text/plain; charset=x-user-defined');
+  else request.responseType = 'arraybuffer';
   request.setRequestHeader('Range', 'bytes=' + offset + '-' + (offset + length - 1));
   request.send();
   if (request.status !== 206 && request.status !== 200) {
     throw new Error('Cannot read ' + url + ' (HTTP ' + request.status + ')');
   }
-  const data = new Uint8Array(request.response);
+  let data;
+  if (inWindow) {
+    const text = request.responseText;
+    data = new Uint8Array(text.length);
+    for (let i=0; i<data.length; i++) data[i]=text.charCodeAt(i);
+  } else data = new Uint8Array(request.response);
   return request.status === 206 ? data : data.slice(offset, offset + length);
 }
 

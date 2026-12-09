@@ -2,18 +2,30 @@ import {makeGame} from '../host/runtime.js';
 import {scanCodes} from '../host/window.js';
 import {createVFS} from '../host/vfs.js';
 import {GameExit} from '../host/machine.js';
+import {openD3DContext} from '../render/d3d.js';
 let game,frames=0,lastScene='',lastReport=0,stopped=false,intervals=[],lastFrame=0;
-let typing=Promise.resolve(),pendingPad=null;
+let pendingPad=null;
+let reportedName=null, requestedName=null, nameKeyDown=0, nameCharacters;
 let pendingSize=null;
-const send=(kind,data={})=>postMessage({kind,...data});
+const inWorker=typeof document==='undefined';
+let transport=self, pageCanvas;
+const send=(kind,data={},transfer=[])=>transport.postMessage({kind,...data},transfer);
 const error=err=>{
   if(stopped)return;
   stopped=true;
   if(err instanceof GameExit && err.code===0)send('quit');
-  else send('error',{message:err?.stack||String(err),calls:game?.recent});
+  else {
+    const summary=String(err), stack=err?.stack;
+    send('error',{message:stack && !stack.includes(summary) ? summary+'\n'+stack : stack || summary,calls:game?.recent});
+  }
 };
 self.addEventListener('unhandledrejection',e=>{error(e.reason);});
 async function open(data){
+  if(inWorker && !openD3DContext(data.canvas)){
+    send('windowCanvasRequired');
+    return;
+  }
+  if(!inWorker)data.canvas=pageCanvas;
   pendingSize=data;
   const base=new URL(data.base);
   const fetchOK=async path=>{const r=await fetch(new URL(path,base));if(!r.ok)throw Error(path+' '+r.status);return r;};
@@ -38,18 +50,22 @@ async function open(data){
     error,cinematic:token=>send('cinematic',{token}),log:message=>{if(data.debug)send('log',{message});},
     fileOpen:path=>{lastFile=path;if(data.debug)send('file',{path});},
     clearAudio:()=>send('clearAudio'),
-    audio:(bytes,rate,channels,bits)=>{if(!stopped)postMessage({kind:'audio',bytes,rate,channels,bits},[bytes.buffer]);},
+    audio:(bytes,rate,channels,bits)=>{if(!stopped)send('audio',{bytes,rate,channels,bits},[bytes.buffer]);},
     present:info=>{
       const now=performance.now();if(lastFrame)intervals.push(now-lastFrame);lastFrame=now;frames++;
       if(now-lastReport>1000){lastReport=now;send('present',{frames,info,intervals});intervals=[];}
     },
     frame:f=>{
+      updateNotebook(f);
       if(f.scene!==lastScene){lastScene=f.scene;send('scene',{...f});}
       if(data.debug && (game.h.frameNumber||0)%30===0)send('trace',{...f,frames,lastFile,native:game.h.trace});
       game.h.frameNumber=(game.h.frameNumber||0)+1;
     }
   };
   game=await makeGame({...data,wasm,map,meta,vfs,events});
+  // The retail notebook passes this character list to IPT_fn_cGetValidAsciiKey.
+  nameCharacters=new Set(game.m.cstr(0x5b9630));
+  game.h.touchKeyEdges=new Map();
   // The retail executable enumerates DirectInput devices once. Expose a
   // centered virtual pad immediately, including when a physical pad connects later.
   if(data.gamepadSupported)game.h.gamepad=pendingPad||{axes:[],buttons:[]};
@@ -58,13 +74,49 @@ async function open(data){
   pendingSize=null;
   game.start();
 }
+// The notebook accepts one keyboard edge per native update. Keep the latest
+// edit and let its original insert, Backspace and Enter routines handle it.
+function updateNotebook(frame){
+  const name=frame.editing ? frame.name : null;
+  if(nameKeyDown){
+    game.h.key(nameKeyDown,false);
+    nameKeyDown=0;
+    if(name!==null)return;
+  }
+  if(name===null){
+    requestedName=null;
+  }else if(requestedName){
+    let letter;
+    // A replacement removes the old suffix through Backspace, then appends
+    // the new one. The native editor declines letters when its line is full.
+    if(requestedName.value!==name && requestedName.before!==name){
+      letter=requestedName.value.startsWith(name)?requestedName.value[name.length]:'\b';
+      requestedName.before=name;
+    }else if(requestedName.submit){
+      letter='\n';
+      requestedName.submit=false;
+    }
+    if(letter){
+      const code=letter==='\n'?'Enter':letter==='\b'?'Backspace':letter===' '?'Space':
+        /[0-9]/.test(letter)?'Digit'+letter:'Key'+letter.normalize('NFD')[0].toUpperCase();
+      nameKeyDown=scanCodes[code]||scanCodes.Quote;
+      game.h.key(nameKeyDown,true,letter>=' '?letter:undefined);
+      return;
+    }
+  }
+  if(name!==reportedName || requestedName){
+    send('notebook',{name,id:requestedName?.id});
+    reportedName=name;
+  }
+  requestedName=null;
+}
 function resize(d){
   if(!game){pendingSize=d;return;}
   const {h}=game;h.width=d.width;h.height=d.height;
   h.graphics.resize(d.width,d.height,d.msaa||0);
   send('graphics',{dimensions:h.graphics.dimensions(),samples:h.graphics.supportedSamples});
 }
-self.onmessage=async e=>{
+async function receive(e){
   const d=e.data;
   try{
     if(d.kind==='open'){await open(d);return;}
@@ -73,7 +125,7 @@ self.onmessage=async e=>{
       stopped=true;
       try{await game?.h.vfs.close();}
       catch(err){stopped=alreadyStopped;send('closeFailed',{message:String(err)});return;}
-      send('closed');close();
+      send('closed');transport.close();
       return;
     }
     if(d.kind==='gamepad'&&!stopped){
@@ -85,22 +137,23 @@ self.onmessage=async e=>{
     if(!game||stopped)return;
     const {h}=game;
     switch(d.kind){
-      case 'key':h.key(d.scan,d.down,d.letter);break;
+      case 'key': {
+        const edges=h.touchKeyEdges;
+        if(d.cancel)edges.delete(d.scan);
+        else if((d.touch||edges.has(d.scan)) && Boolean(h.keys[d.scan])!==d.down){
+          if(!edges.has(d.scan))edges.set(d.scan,[]);
+          edges.get(d.scan).push(d.down?128:0);
+        }
+        h.key(d.scan,d.down,d.letter);break;
+      }
       case 'skip':h.cutscenes.request(d.token);break;
-      case 'type': {
-        typing=typing.then(async()=>{for(const letter of d.value){
-          if(stopped)return;
-          const code = letter==='\n'?'Enter':letter==='\b'?'Backspace':letter===' '?'Space':/\d/.test(letter)?'Digit'+letter:'Key'+letter.normalize('NFD')[0].toUpperCase();
-          const scan=scanCodes[code]||scanCodes.Quote;
-          h.key(scan,true,letter>=' '?letter:undefined);
-          await new Promise(resolve=>setTimeout(resolve,110));
-          h.key(scan,false);
-          await new Promise(resolve=>setTimeout(resolve,80));
-        }});
-        await typing;
+      case 'name': {
+        if(!h.lastFrame?.editing)break;
+        const value=Array.from(d.value.normalize('NFC')).filter(c=>c>=' ' && nameCharacters.has(c)).join('').trimStart();
+        requestedName={value,id:d.id,submit:d.submit};
         break;
       }
-      case 'release':for(let i=0;i<256;i++)if(h.keys[i])h.key(i,false);h.mouse.buttons=0;break;
+      case 'release':h.touchKeyEdges.clear();for(let i=0;i<256;i++)if(h.keys[i])h.key(i,false);h.mouse.buttons=0;break;
       case 'mouse': {
         const p=h.graphics.toGame(d.x,d.y,d.viewportWidth,d.viewportHeight);
         h.mouse.dx+=p.x-(h.mouse.x??p.x);h.mouse.dy+=p.y-(h.mouse.y??p.y);
@@ -108,7 +161,17 @@ self.onmessage=async e=>{
       }
     }
   }catch(err){error(err);}
-};
-// The page can discard a worker whose module never finished loading.
-// Only start the game after it knows the close handler is installed.
-send('ready');
+}
+// Each play session owns either a dedicated worker or a same-origin frame.
+// Removing that realm also stops all its guest threads, timers and requests.
+if(inWorker){
+  self.onmessage=receive;
+  send('ready');
+}else{
+  window.connectGameFrame=(canvas,port)=>{
+    pageCanvas=canvas;
+    transport=port;
+    port.onmessage=receive;
+    send('ready');
+  };
+}
