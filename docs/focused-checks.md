@@ -44,3 +44,12 @@ At 800×360 CSS pixels, DPR 2, native 1600×720 and 100% render scale, the unloc
 ## Public launch
 
 The finished HTTPS build passed the fresh launch, reload, voiced French interaction and switch to the Dutch game. Its measured walking and turning run averaged 48.79 FPS at the specified 8× throttle and native 1600×720. [Public launch](../evidence/public/result.json) · [Hosted file checks](../evidence/public/hosted.json) · [Published-build performance](mobile-performance.md#deployed-build)
+
+## v1.0.3 bug fixes
+
+Chrome reproduced the failed worker download, interrupted save, fullscreen chooser, startup resize and input problems against v1.0.2. The release checks used fresh browser profiles. The native notebook saved a 5,319-byte level record and a 10,214-byte preview, then reopened the slot at the lake after a page reload. [Recorded results](../evidence/browser/bugfixes/v1.0.3.json)
+
+- The startup recovery check interrupts the engine download, returns to the chooser and launches again. It also checks a visible save error, a retry and recovery of the original bytes. [Session recovery check](../tools/checks/session-recovery.mjs)
+- The storage check aborts an IndexedDB transaction while replacing a slot and its preview, reads the previous pair, retries the write and checks language isolation. [Save persistence check](../tools/checks/save-persistence.mjs)
+- The display check switches languages in fullscreen, resizes during engine startup and verifies the settings panel before and after the renderer starts. [Display check](../tools/checks/display-settings.mjs)
+- The French touch and controller check covers mouse release over the toolbar, keyboard focus changes, neutral controller input during settings, and composed name entry. [Input check](../tools/checks/mobile-input.mjs)

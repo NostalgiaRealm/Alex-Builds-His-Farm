@@ -60,7 +60,8 @@ export class GameVFS {
     this.files = new Map();
     this.cache = new Map();
     this.cacheBytes = 0;
-    this.pending = Promise.resolve();
+    this.dirty = new Map();
+    this.pending = null;
     this.storageError = null;
     this.directory('C:\\');
     this.directory('D:\\');
@@ -145,16 +146,44 @@ export class GameVFS {
 
   persist(key, record) {
     if (!this.storage) return;
-    this.pending = this.pending.then(() => this.storage.put(key, record)).catch(error => {
-      this.storageError = error;
-    });
+    this.dirty.set(key, record);
+    this.queueCommit();
+  }
+  queueCommit() {
+    if (!this.pending) {
+      // The original save writer truncates and rewrites its slot and preview
+      // within a guest turn. Persist their final bytes in one transaction.
+      this.storageError = null;
+      this.pending = Promise.resolve().then(async () => {
+        try {
+          while (this.dirty.size) {
+            const batch = new Map(this.dirty);
+            if (this.storage.putMany) await this.storage.putMany(batch);
+            else for (const [key, record] of batch) await this.storage.put(key, record);
+            for (const [key, record] of batch) {
+              if (this.dirty.get(key) === record) this.dirty.delete(key);
+            }
+          }
+        } catch (error) {
+          this.storageError = error || new Error('Save transaction failed');
+        } finally {
+          this.pending = null;
+        }
+      });
+    }
+    return this.pending;
   }
   async flush() {
-    await this.pending;
-    if (this.storageError) throw this.storageError;
+    while (this.dirty.size) {
+      await this.queueCommit();
+      if (this.storageError) throw this.storageError;
+    }
   }
   async close() {
-    try { await this.flush(); } finally { this.storage?.close?.(); this.cache.clear(); this.cacheBytes = 0; }
+    await this.flush();
+    this.storage?.close?.();
+    this.cache.clear();
+    this.cacheBytes = 0;
   }
   write(path, bytes) {
     const name = this.resolve(path);
@@ -240,10 +269,17 @@ async function browserStorage(locale) {
       req.onsuccess=()=>{const c=req.result;if(c){ rows.push([c.key,c.value]); c.continue(); }};
       tx.oncomplete=()=>ok(rows);tx.onerror=()=>fail(tx.error);tx.onabort=()=>fail(tx.error);
     }),
-    put:(key,value)=>new Promise((ok,fail)=>{
+    putMany:records=>new Promise((ok,fail)=>{
       const tx=db.transaction('files','readwrite');
-      tx.objectStore('files').put(value,key);
-      tx.oncomplete=()=>ok();tx.onerror=()=>fail(tx.error);tx.onabort=()=>fail(tx.error);
+      tx.oncomplete=()=>ok();
+      tx.onabort=()=>fail(tx.error || new Error('Save transaction was aborted'));
+      const store=tx.objectStore('files');
+      try {
+        for (const [key,value] of records) store.put(value,key);
+      } catch (error) {
+        tx.abort();
+        fail(error);
+      }
     }),
     close:()=>db.close()
   };

@@ -151,6 +151,14 @@ try {
   result.menu = await state();
   await snap("menu");
   const w = page.workers()[0];
+  const settings = await page.locator("#settings").boundingBox();
+  await page.mouse.move(400,180);await page.mouse.down();
+  result.mouseDrag = {pressed:await w.evaluate(()=>alex.h.mouse.buttons)};
+  await page.mouse.move(settings.x+settings.width/2,settings.y+settings.height/2,{steps:10});
+  await page.mouse.up();
+  result.mouseDrag.released = await w.evaluate(()=>alex.h.mouse.buttons);
+  expect(result.mouseDrag.pressed===1 && result.mouseDrag.released===0,
+    "Mouse drag stayed pressed after releasing over the toolbar");
   // Gameplay buttons are sampled by the translated engine. Let it see the
   // action for several native frames even on a software-rendered test machine.
   const touchUse = async () => {
@@ -220,16 +228,48 @@ try {
     connectTestPad(true);
     navigator.getGamepads()[0].axes[0] = 0;
   });
+  await page.locator("#settings").tap();
+  await page.evaluate(()=>{testPad(7,true);navigator.getGamepads()[0].axes[0]=1/32;});
+  await page.waitForTimeout(300);
+  result.controllerWithSettings = await w.evaluate(()=>padReads.at(-1));
+  expect(result.controllerWithSettings.button===0 && result.controllerWithSettings.x===32768,
+    "Settings passed controller input to the native menu");
+  await page.locator("#cancel").tap();
+  await page.waitForTimeout(200);
+  result.controllerAfterSettings = await w.evaluate(()=>padReads.at(-1));
+  expect(result.controllerAfterSettings.button===0 && result.controllerAfterSettings.x>32768,
+    "Controller resumed with the button held through the dialog");
+  await page.evaluate(()=>{testPad(7,false);navigator.getGamepads()[0].axes[0]=0;});
+  expect(await page.locator("#settings").evaluate(el=>el===document.activeElement),
+    "Closing Settings did not return focus to its toolbar button");
+  await page.keyboard.press("Enter");
+  await page.locator("#panel").waitFor({state:"visible",timeout:2000});
+  await page.keyboard.press("Escape");
+  await page.locator("#panel").waitFor({state:"hidden",timeout:2000});
+  await page.keyboard.press("Space");
+  await page.locator("#panel").waitFor({state:"visible",timeout:2000});
+  await page.locator("#cancel").tap();
   await touchUse();
   await wait(() => alexDiagnostics.traces.at(-1)?.editing === true, 12000);
+  await page.keyboard.down("ArrowLeft");
   await page.locator("#keyboard").tap();
+  await page.keyboard.up("ArrowLeft");
+  result.leftKeyAfterFocusChange=await w.evaluate(()=>alex.h.keys[203]);
+  expect(result.leftKeyAfterFocusChange===0,"Opening the name field swallowed the native key release");
   expect(
     await page
       .locator("#typing")
       .evaluate((el) => el === document.activeElement),
     "Mobile name field did not focus",
   );
-  await cdp.send("Input.insertText", { text: "rémi" });
+  await cdp.send("Input.imeSetComposition",{text:"re",selectionStart:2,selectionEnd:2});
+  await page.waitForTimeout(650);
+  result.provisionalName = await w.evaluate(()=>alex.m.cstr(0x5e1c48));
+  expect(result.provisionalName==="" && await page.locator("#typing").inputValue()==="re",
+    "The notebook stored provisional keyboard composition");
+  await cdp.send("Input.insertText", { text: "ré" });
+  await wait(() => alexDiagnostics.traces.at(-1)?.name === "ré",10000);
+  await cdp.send("Input.insertText", { text: "mi" });
   await wait(() => alexDiagnostics.traces.at(-1)?.name === "rémi", 10000);
   result.name = (await state()).frame.name;
   await snap("notebook");

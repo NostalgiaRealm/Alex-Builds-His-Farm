@@ -9,5 +9,5 @@
   "devDependencies": {
     "playwright": "^1.58.2"
   },
-  "version": "1.0.2"
+  "version": "1.0.3"
 }

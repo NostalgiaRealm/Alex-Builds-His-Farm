@@ -4,6 +4,7 @@ import {createVFS} from '../host/vfs.js';
 import {GameExit} from '../host/machine.js';
 let game,frames=0,lastScene='',lastReport=0,stopped=false,intervals=[],lastFrame=0;
 let typing=Promise.resolve(),pendingPad=null;
+let pendingSize=null;
 const send=(kind,data={})=>postMessage({kind,...data});
 const error=err=>{
   if(stopped)return;
@@ -13,6 +14,7 @@ const error=err=>{
 };
 self.addEventListener('unhandledrejection',e=>{error(e.reason);});
 async function open(data){
+  pendingSize=data;
   const base=new URL(data.base);
   const fetchOK=async path=>{const r=await fetch(new URL(path,base));if(!r.ok)throw Error(path+' '+r.status);return r;};
   const [meta,wasm,map,vfs]=await Promise.all([
@@ -52,11 +54,13 @@ async function open(data){
   // centered virtual pad immediately, including when a physical pad connects later.
   if(data.gamepadSupported)game.h.gamepad=pendingPad||{axes:[],buttons:[]};
   if(data.debug)self.alex=game;
-  resize(data);
+  resize(pendingSize);
+  pendingSize=null;
   game.start();
 }
 function resize(d){
-  if(!game)return;const {h}=game;h.width=d.width;h.height=d.height;
+  if(!game){pendingSize=d;return;}
+  const {h}=game;h.width=d.width;h.height=d.height;
   h.graphics.resize(d.width,d.height,d.msaa||0);
   send('graphics',{dimensions:h.graphics.dimensions(),samples:h.graphics.supportedSamples});
 }
@@ -65,10 +69,11 @@ self.onmessage=async e=>{
   try{
     if(d.kind==='open'){await open(d);return;}
     if(d.kind==='close'){
+      const alreadyStopped=stopped;
       stopped=true;
-      try{await game?.h.vfs.close();send('closed');}
-      catch(err){send('closed',{error:String(err)});}
-      finally{close();}
+      try{await game?.h.vfs.close();}
+      catch(err){stopped=alreadyStopped;send('closeFailed',{message:String(err)});return;}
+      send('closed');close();
       return;
     }
     if(d.kind==='gamepad'&&!stopped){
@@ -76,10 +81,10 @@ self.onmessage=async e=>{
       if(game)game.h.gamepad=pendingPad;
       return;
     }
+    if(d.kind==='resize'&&!stopped){resize(d);return;}
     if(!game||stopped)return;
     const {h}=game;
     switch(d.kind){
-      case 'resize':resize(d);break;
       case 'key':h.key(d.scan,d.down,d.letter);break;
       case 'skip':h.cutscenes.request(d.token);break;
       case 'type': {
@@ -104,3 +109,6 @@ self.onmessage=async e=>{
     }
   }catch(err){error(err);}
 };
+// The page can discard a worker whose module never finished loading.
+// Only start the game after it knows the close handler is installed.
+send('ready');

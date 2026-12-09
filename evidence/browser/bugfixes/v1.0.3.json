@@ -1,0 +1,237 @@
+{
+  "release": "v1.0.3",
+  "browser": "158.0.8127.107",
+  "display": {
+    "v1.0.2": {
+      "fullscreenChooserHit": "",
+      "fullscreenChooserClickable": false,
+      "startupViewport": [
+        840,
+        500
+      ],
+      "startupFramebuffer": [
+        720,
+        450
+      ],
+      "effectiveSizeAfterResize": "720 × 450 · MSAA Off",
+      "effectiveDuringNextLogo": "930 × 540 · MSAA 4×",
+      "savedBeforeRenderer": {
+        "resolution": "auto",
+        "scale": 75,
+        "msaa": 0
+      }
+    },
+    "fixed": {
+      "fullscreenChooserHit": "play",
+      "fullscreenChooserClickable": true,
+      "startupViewport": [
+        840,
+        500
+      ],
+      "startupFramebuffer": [
+        840,
+        500
+      ],
+      "effectiveSizeAfterResize": "930 × 540 · MSAA Off",
+      "effectiveDuringNextLogo": "",
+      "savedBeforeRenderer": {
+        "resolution": "auto",
+        "scale": 75,
+        "msaa": 4
+      }
+    }
+  },
+  "input": {
+    "mouseDrag": {
+      "pressed": 1,
+      "released": 0
+    },
+    "controllerWithSettings": {
+      "returnTo": "49b813",
+      "button": 0,
+      "x": 32768,
+      "y": 32768
+    },
+    "controllerAfterSettings": {
+      "returnTo": "49b813",
+      "button": 0,
+      "x": 33791,
+      "y": 32768
+    },
+    "leftKeyAfterFocusChange": 0,
+    "provisionalName": "",
+    "name": "rémi",
+    "errors": []
+  },
+  "interruptedSave": {
+    "v1.0.2": {
+      "retryError": null,
+      "previous": {
+        "slot": [],
+        "preview": [
+          9,
+          10
+        ]
+      },
+      "retried": {
+        "slot": [],
+        "preview": [
+          9,
+          10
+        ]
+      },
+      "otherLanguage": {
+        "slot": [],
+        "preview": []
+      }
+    },
+    "fixed": {
+      "flushError": "Error",
+      "closeError": "Error",
+      "retryError": null,
+      "previous": {
+        "slot": [
+          1,
+          2,
+          3
+        ],
+        "preview": [
+          4,
+          5
+        ]
+      },
+      "retried": {
+        "slot": [
+          6,
+          7,
+          8
+        ],
+        "preview": [
+          9,
+          10
+        ]
+      },
+      "otherLanguage": {
+        "slot": [],
+        "preview": []
+      }
+    }
+  },
+  "nativeSave": {
+    "writes": [
+      [
+        "C:\\UbiSoft\\Alex\\GameData\\SaveGame\\alex#1\\General.sav",
+        0
+      ],
+      [
+        "C:\\UbiSoft\\Alex\\GameData\\SaveGame\\alex#1\\General.sav",
+        8
+      ],
+      [
+        "C:\\UbiSoft\\Alex\\GameData\\SaveGame\\alex#1\\General000.sav",
+        0
+      ],
+      [
+        "C:\\UbiSoft\\Alex\\GameData\\SaveGame\\alex#1\\General000.sav",
+        43
+      ],
+      [
+        "C:\\UbiSoft\\Alex\\GameData\\SaveGame\\alex#1\\Level000.sav",
+        0
+      ],
+      [
+        "C:\\UbiSoft\\Alex\\GameData\\SaveGame\\alex#1\\Level000.sav",
+        5319
+      ],
+      [
+        "C:\\UbiSoft\\Alex\\GameData\\SaveGame\\alex#1\\alex#1.UBI",
+        0
+      ],
+      [
+        "C:\\UbiSoft\\Alex\\GameData\\SaveGame\\alex#1\\alex#1.UBI",
+        10214
+      ]
+    ],
+    "reopened": {
+      "frame": {
+        "scene": "envir_maison_lac",
+        "state": 9,
+        "actor": 64363032,
+        "position": [
+          55.88139724731445,
+          15.222053527832031,
+          -7.230352878570557
+        ]
+      },
+      "slots": [
+        [
+          "C:\\UbiSoft\\Alex\\GameData\\SaveGame\\alex#1\\alex#1.UBI",
+          10214
+        ],
+        [
+          "C:\\UbiSoft\\Alex\\GameData\\SaveGame\\alex#1\\env_intro.sav",
+          73
+        ],
+        [
+          "C:\\UbiSoft\\Alex\\GameData\\SaveGame\\alex#1\\envir_maison_lac.sav",
+          401
+        ],
+        [
+          "C:\\UbiSoft\\Alex\\GameData\\SaveGame\\alex#1\\General.sav",
+          8
+        ],
+        [
+          "C:\\UbiSoft\\Alex\\GameData\\SaveGame\\alex#1\\General000.sav",
+          43
+        ],
+        [
+          "C:\\UbiSoft\\Alex\\GameData\\SaveGame\\alex#1\\Level000.sav",
+          5319
+        ]
+      ]
+    }
+  },
+  "firstViewSkip": {
+    "requests": 1,
+    "intermediateFrames": 0,
+    "intermediateAudioBuffers": 0,
+    "started": 6089.70000000298,
+    "accepted": true,
+    "ended": 6728.5,
+    "elapsedMs": 639,
+    "heldScans": []
+  },
+  "languageSwitchAudio": [
+    {
+      "language": "nl",
+      "nativeSceneBeforeSwitch": "envir_maison_lac",
+      "firstBufferLeadMs": 12,
+      "audibleSamplesAtMenu": 279
+    },
+    {
+      "language": "en",
+      "nativeSceneBeforeSwitch": "bkgd",
+      "firstBufferLeadMs": 12,
+      "audibleSamplesAtMenu": 211
+    },
+    {
+      "language": "fr",
+      "nativeSceneBeforeSwitch": "bkgd",
+      "firstBufferLeadMs": 12,
+      "audibleSamplesAtMenu": 211
+    }
+  ],
+  "interruptedNativeOverwrite": {
+    "previousSlotBytesPreserved": true,
+    "reopenedScene": "envir_maison_lac",
+    "reopenedState": 9,
+    "recoveredFileSizes": {
+      "alex#1.UBI": 10214,
+      "env_intro.sav": 73,
+      "envir_maison_lac.sav": 401,
+      "General.sav": 8,
+      "General000.sav": 43,
+      "Level000.sav": 5320
+    }
+  }
+}
