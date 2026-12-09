@@ -75,7 +75,10 @@ export function installThreads(m,h) {
   api('TerminateThread',2,id=>{const t=get(id);if(!t)return 0; t.dead=true;signal();return 1;});
   api('SuspendThread',1,id=>{const t=get(id);return t ? t.suspended++ : bad(6,-1);});
   api('ResumeThread',1,id=>{const t=get(id);if(!t)return bad(6,-1);const prev=t.suspended;t.suspended=Math.max(0,prev-1);wake();return prev;});
-  api('Sleep',1,ms=>wait(()=>null,Math.max(1,ms),0));
+  api('Sleep',1,ms=>{
+    const rate = ms !== 0xffffffff && h.cutscenes?.steppingStory ? h.cutscenes.speed : 1;
+    return wait(()=>null,Math.max(1,ms / rate),0);
+  });
   function create(type,p,fields) {
     const name=p?m.cstr(p):null, old=name&&named.get(name);
     if(old && old.type!==type) return bad();
@@ -93,6 +96,19 @@ export function installThreads(m,h) {
   for(const [fn,set] of [['SetEvent',true],['ResetEvent',false],['PulseEvent',true]]) api(fn,1,id=>{const o=get(id);if(o?.type!=='event')return bad();o.set=set;signal();if(fn==='PulseEvent')o.set=false;return 1;});
   function can(o,tid){switch(o.type){case 'thread':return o.dead;case 'mutex':return !o.owner||o.owner===tid;case 'sem':return o.count>0;case 'event':return o.set;default:return false;}}
   function consume(o,tid){if(o.type==='mutex'){o.owner=tid;o.depth++;}if(o.type==='event'&&!o.manual)o.set=false;if(o.type==='sem')o.count--;}
+  let storyFrames;
+  const pendingFrames = [];
+  function scheduleFrame(callback, delay) {
+    if (!h.cutscenes?.steppingStory) {setTimeout(callback, delay);return;}
+    // Queue an offscreen motor tick as a browser task. This also yields to
+    // audio callbacks, other native threads and worker messages between ticks.
+    if (!storyFrames) {
+      storyFrames = new MessageChannel();
+      storyFrames.port1.onmessage = () => pendingFrames.shift()();
+    }
+    pendingFrames.push(callback);
+    storyFrames.port2.postMessage(null);
+  }
   function objects(ids,all,timeout) {
     const os=ids.map(get),tid=active.id;
     if(os.some(o=>!o))return bad(6,-1);
@@ -105,7 +121,7 @@ export function installThreads(m,h) {
       h.frameBoundary?.();
       const elapsed=performance.now()-(h.frameTime||0), delay=Math.max(1,h.frameInterval-elapsed);
       const thread=park();
-      return new Promise(resolve=>setTimeout(()=>{
+      return new Promise(resolve=>scheduleFrame(()=>{
         enqueue(thread,()=>{
           h.frameTime=performance.now();
           resolve(wait(test,timeout));

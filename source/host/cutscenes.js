@@ -6,6 +6,7 @@ const MOTOR = 0x71c340;
 const BLOCKS = 0x7f8560;
 const FRAME = 0x846a54;
 const ESC = 1;
+const STORY_TICK_MS = 25;
 // Resume points immediately after the six input waits in IMaison_Ext's
 // tutorial schedules. iVerificationTouches remains live even between waits.
 const LAKE_INPUT = new Set([0x13f28, 0x143b8, 0x1561c, 0x15a74, 0x15f1c, 0x17b38]);
@@ -28,20 +29,22 @@ export function installCutscenes(m, h) {
   const sequences = ['en','fr','de'].includes(h.locale) ?
     {...storySequences,...multilingualOverrides} : storySequences;
   const wallTime = h.nowMs;
-  let speed = 1, elapsedOffset = 0, speedStart = 0, previousInterval;
-  // Changing the playback rate preserves elapsed guest time at both edges.
+  let speed = 1, steppingStory = false, previousInterval;
+  let wallStart = wallTime(), guestStart = wallStart;
+  function guestTime(wall) {
+    const elapsed = wall - wallStart;
+    return guestStart + (steppingStory ? Math.min(elapsed, STORY_TICK_MS) : elapsed * speed);
+  }
   function setSpeed(next) {
     if (next === speed) return;
     const now = wallTime();
-    elapsedOffset += (now - speedStart) * (speed - 1);
-    speedStart = now;
+    guestStart = guestTime(now);
+    wallStart = now;
+    steppingStory = next > 1 && Boolean(current?.story);
     if (next > 1) previousInterval = h.frameInterval;
     h.frameInterval = next > 1 ? 1 : previousInterval;
     speed = next;
-    h.nowMs = () => {
-      const wall = wallTime();
-      return wall + elapsedOffset + (wall - speedStart) * (speed - 1);
-    };
+    h.nowMs = () => guestTime(wallTime());
     h.clearAudio?.();
     h.setPCMPlaybackRate?.(speed);
   }
@@ -111,27 +114,11 @@ export function installCutscenes(m, h) {
   }
   // The native AI asks each meta-action's completion function once per tick.
   // Keep the initiator, interpreter stack, script PC and return path live.
-  // Only passive presentation waits finish unconditionally. The first lake
-  // approach has a known waypoint, and still uses its native arrival check.
-  // Event delivery and player-dependent boolean waits use the retail code.
+  // Only passive presentation waits finish unconditionally. Waypoint movement
+  // keeps running offscreen so native dynamics and collision establish both
+  // the character's position and the arrival signal used by the next script.
   const waitChecks = new Map();
-  let activeActor = 0, participants = new Set(), speechStart, waypointVectors;
-  function finishLakeApproach(object) {
-    if (current?.scene !== 'envir_maison_lac' || object !== word(0x71c328) ||
-        word(activeActor + 4) !== current.base + 0x13354) return;
-    const waypoint = h.runCallback(0x511ef0, [0, object]);
-    if (waypoint !== current.base + 0x14a4) return;
-    // GoToWPXY ignores the waypoint's height and keeps the actor on the
-    // ground. Move this specific approach to its endpoint before polling
-    // the original dynamics callback and its arrival handshake.
-    waypointVectors ??= m.lowAlloc(24);
-    const matrix = word(object + 0x24);
-    h.runCallback(0x4fd9e0, [waypoint, waypointVectors]);
-    h.runCallback(0x4b04f0, [matrix, waypointVectors + 12]);
-    setWord(waypointVectors + 8, word(waypointVectors + 20));
-    h.runCallback(0x4b04b0, [matrix, waypointVectors]);
-    h.runCallback(0x4eddd0, [object]);
-  }
+  let activeActor = 0, participants = new Set(), speechStart;
   function installPresentationWaits(live) {
     activeActor = live.base + live.actor;
     const table = word(BLOCKS + 6 * 4);
@@ -157,7 +144,7 @@ export function installCutscenes(m, h) {
       speechStart = {original, replacement};
     }
     setWord(speechSlot, speechStart.replacement);
-    for (const action of [6, 7, 8, 9, 26, 0x25, 0x44]) {
+    for (const action of [6, 7, 8, 9, 0x25, 0x44]) {
       const slot = 0x5da86c + action * 60;
       let check = waitChecks.get(slot);
       if (!check) {
@@ -167,8 +154,7 @@ export function installCutscenes(m, h) {
           const mind = brain && word(brain);
           const body = perso && word(perso);
           const speaking = participants.has(object) && body && word(body + 0x1a4);
-          if (action === 26) finishLakeApproach(object);
-          else if (speed > 1 && (speaking || object === word(0x71c328) || (mind && word(mind + 4) === activeActor))) return 4;
+          if (speed > 1 && (speaking || object === word(0x71c328) || (mind && word(mind + 4) === activeActor))) return 4;
           return m.withNativeContext(() => m.call(original, [object]));
         });
         check = {original, replacement};
@@ -224,7 +210,14 @@ export function installCutscenes(m, h) {
   }
   h.cutscenes = {
     get speed() { return speed; },
+    get steppingStory() { return steppingStory; },
     poll() {
+      if (steppingStory) {
+        // The native timed turns check their deadline before applying the
+        // angular increment. Large jumps would end them short of their target.
+        guestStart += STORY_TICK_MS;
+        wallStart = wallTime();
+      }
       if (speed > 1 && current?.story && current.base === aiBlock()) {
         stopStorySpeech();
         finishStoryFade();

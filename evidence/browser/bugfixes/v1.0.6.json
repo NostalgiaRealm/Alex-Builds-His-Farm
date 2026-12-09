@@ -1,0 +1,315 @@
+{
+  "release": "v1.0.6",
+  "browser": "158.0.8127.107",
+  "naturalEnglishReference": {
+    "awaitingOscar": {
+      "directorRule": "0x5630",
+      "resumePC": "0x13f28",
+      "alexPosition": [
+        42.08521,
+        4.08717,
+        -1.77908
+      ]
+    },
+    "afterSpace": {
+      "directorRule": "0x5630",
+      "resumePC": "0x141a8",
+      "alexPosition": [
+        42.08521,
+        4.08717,
+        -1.77908
+      ]
+    }
+  },
+  "v1.0.5EarlySkip": {
+    "locale": "en",
+    "positionAtPrompt": [
+      55.04754,
+      14.74792,
+      -6.95962
+    ],
+    "checkpoints": {
+      "awaitingOscar": {
+        "Alex": {
+          "positionDifference": 17.5645,
+          "angleDifferenceDegrees": 64.288
+        },
+        "iPere_EnvMaisonLac": {
+          "positionDifference": 0,
+          "angleDifferenceDegrees": 11.05
+        },
+        "IGrandMereExt": {
+          "positionDifference": 0,
+          "angleDifferenceDegrees": 0.0
+        },
+        "IChien_MaisonExt": {
+          "positionDifference": 0.37586,
+          "angleDifferenceDegrees": 0.0
+        },
+        "StdCamer": {
+          "positionDifference": 0.3384,
+          "angleDifferenceDegrees": 9.693
+        }
+      },
+      "afterSpace": {
+        "Alex": {
+          "positionDifference": 17.5645,
+          "angleDifferenceDegrees": 50.687
+        },
+        "iPere_EnvMaisonLac": {
+          "positionDifference": 0,
+          "angleDifferenceDegrees": 14.55
+        },
+        "IGrandMereExt": {
+          "positionDifference": 0,
+          "angleDifferenceDegrees": 0.0
+        },
+        "IChien_MaisonExt": {
+          "positionDifference": 0.00673,
+          "angleDifferenceDegrees": 0.0
+        },
+        "StdCamer": {
+          "positionDifference": 0.3384,
+          "angleDifferenceDegrees": 52.45
+        }
+      }
+    },
+    "passed": false,
+    "browserErrors": []
+  },
+  "v1.0.6EarlySkip": {
+    "locale": "en",
+    "msFromSkipToPrompt": 1092,
+    "positionAtPrompt": [
+      42.08131,
+      4.08276,
+      -1.77853
+    ],
+    "checkpoints": {
+      "awaitingOscar": {
+        "Alex": {
+          "positionDifference": 0.00592,
+          "angleDifferenceDegrees": 0.928,
+          "relativeTo": "IChien_MaisonExt"
+        },
+        "iPere_EnvMaisonLac": {
+          "positionDifference": 0.00018,
+          "angleDifferenceDegrees": 2.506,
+          "relativeTo": "Alex"
+        },
+        "IGrandMereExt": {
+          "positionDifference": 0,
+          "angleDifferenceDegrees": 0.0
+        },
+        "IChien_MaisonExt": {
+          "positionDifference": 0.00671,
+          "angleDifferenceDegrees": 0.0
+        },
+        "StdCamer": {
+          "positionDifference": 0.06987,
+          "angleDifferenceDegrees": 0.399
+        }
+      },
+      "afterSpace": {
+        "Alex": {
+          "positionDifference": 0.00592,
+          "angleDifferenceDegrees": 0.345
+        },
+        "iPere_EnvMaisonLac": {
+          "positionDifference": 0.00018,
+          "angleDifferenceDegrees": 2.506,
+          "relativeTo": "Alex"
+        },
+        "IGrandMereExt": {
+          "positionDifference": 0,
+          "angleDifferenceDegrees": 0.0
+        },
+        "IChien_MaisonExt": {
+          "positionDifference": 0.00671,
+          "angleDifferenceDegrees": 0.0
+        },
+        "StdCamer": {
+          "positionDifference": 0.06987,
+          "angleDifferenceDegrees": 0.416
+        }
+      }
+    },
+    "passed": true,
+    "browserErrors": []
+  },
+  "v1.0.6MidApproachSkip": {
+    "locale": "en",
+    "msFromSkipToPrompt": 842,
+    "positionAtPrompt": [
+      42.07542,
+      4.07662,
+      -1.77777
+    ],
+    "checkpoints": {
+      "awaitingOscar": {
+        "Alex": {
+          "positionDifference": 0.01445,
+          "angleDifferenceDegrees": 0.941,
+          "relativeTo": "IChien_MaisonExt"
+        },
+        "iPere_EnvMaisonLac": {
+          "positionDifference": 0,
+          "angleDifferenceDegrees": 3.274,
+          "relativeTo": "Alex"
+        },
+        "IGrandMereExt": {
+          "positionDifference": 0,
+          "angleDifferenceDegrees": 0.0
+        },
+        "IChien_MaisonExt": {
+          "positionDifference": 0.00521,
+          "angleDifferenceDegrees": 0.0
+        },
+        "StdCamer": {
+          "positionDifference": 0.07541,
+          "angleDifferenceDegrees": 0.348
+        }
+      },
+      "afterSpace": {
+        "Alex": {
+          "positionDifference": 0.01445,
+          "angleDifferenceDegrees": 3.512
+        },
+        "iPere_EnvMaisonLac": {
+          "positionDifference": 0,
+          "angleDifferenceDegrees": 3.274,
+          "relativeTo": "Alex"
+        },
+        "IGrandMereExt": {
+          "positionDifference": 0,
+          "angleDifferenceDegrees": 0.0
+        },
+        "IChien_MaisonExt": {
+          "positionDifference": 0.37934,
+          "angleDifferenceDegrees": 0.0
+        },
+        "StdCamer": {
+          "positionDifference": 0.07541,
+          "angleDifferenceDegrees": 0.393
+        }
+      }
+    },
+    "passed": true,
+    "browserErrors": []
+  },
+  "englishRepeatAtPrompt": {
+    "skipped": {
+      "passed": true,
+      "msFromSkipToPrompt": 1079,
+      "referencePosition": [
+        42.07926,
+        4.08039,
+        -1.77824
+      ],
+      "positionDifference": 0.00491
+    },
+    "mid-approach": {
+      "passed": true,
+      "msFromSkipToPrompt": 788,
+      "referencePosition": [
+        42.07926,
+        4.08039,
+        -1.77824
+      ],
+      "positionDifference": 0.1025
+    }
+  },
+  "presentationDuringEnglishSkip": {
+    "requests": 1,
+    "accepted": true,
+    "elapsedMs": 1081,
+    "intermediateFrames": 0,
+    "intermediateAudioBuffers": 0,
+    "heldScans": []
+  },
+  "additionalPlaythroughs": {
+    "liveWebsite": {
+      "locale": "en",
+      "msFromSkipToPrompt": 1130,
+      "positionAtPrompt": [
+        42.0877,
+        4.09009,
+        -1.77944
+      ],
+      "passed": true,
+      "browserErrors": []
+    },
+    "extractedDownload": {
+      "locale": "en",
+      "msFromSkipToPrompt": 1067,
+      "positionAtPrompt": [
+        42.08211,
+        4.08403,
+        -1.77869
+      ],
+      "passed": true,
+      "browserErrors": []
+    },
+    "asyncifyFallback": {
+      "locale": "en",
+      "msFromSkipToPrompt": 1146,
+      "positionAtPrompt": [
+        42.08278,
+        4.08479,
+        -1.77878
+      ],
+      "passed": true,
+      "browserErrors": []
+    },
+    "dutch": {
+      "locale": "nl",
+      "msFromSkipToPrompt": 1109,
+      "positionAtPrompt": [
+        42.08762,
+        4.0895,
+        -1.77937
+      ],
+      "passed": true,
+      "browserErrors": []
+    }
+  },
+  "stableExterior": {
+    "natural": {
+      "msToReturnControl": 26491,
+      "requests": 0,
+      "endState": {
+        "actorPosition": [
+          -6.170881271362305,
+          -3.184819221496582,
+          -16.494104385375977
+        ],
+        "behavior": 42348,
+        "cursor": null,
+        "pending": 0,
+        "escapeGate": 1,
+        "saveGate": 1,
+        "speed": 1
+      },
+      "browserErrors": []
+    },
+    "skip": {
+      "msToReturnControl": 908,
+      "requests": 1,
+      "endState": {
+        "actorPosition": [
+          -6.176671981811523,
+          -3.171330451965332,
+          -16.493885040283203
+        ],
+        "behavior": 42348,
+        "cursor": null,
+        "pending": 0,
+        "escapeGate": 1,
+        "saveGate": 1,
+        "speed": 1
+      },
+      "browserErrors": []
+    },
+    "positionDifference": 0.01468
+  }
+}
