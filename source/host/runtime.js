@@ -8,6 +8,34 @@ import {installCRT} from './crt.js';
 import {installCutscenes} from './cutscenes.js';
 import {installDirectX} from './directx.js';
 
+// GLI allocates one record per texture at 0x495a4b. Its reset at 0x495a80
+// clears owner+0x38 without freeing the record. Check ownership after the
+// next batch has loaded, when all shared textures have their final slots.
+export function installTextureLifetime(m,h) {
+  const records=new Set(),word=p=>m.u32[p>>>2];
+  let pending=false;
+  h.trackTextureRecord=p=>{records.add(p);pending=true;};
+  // Forget ordinary frees before their addresses can be reused.
+  h.heap.onRelease=p=>records.delete(p);
+  return ()=>{
+    if(!pending)return;
+    pending=false;
+    h.collectTextureUploads?.();
+    const attached=new Set();
+    for(let i=0;i<0x1000;i+=4){
+      if(word(0x77fee0+i)===0xc0de0005)continue;
+      const owner=word(0x7a5060+i);
+      if(owner)attached.add(word(owner+0x38));
+    }
+    for(const p of records){
+      if(attached.has(p) || h.heap.size(p)!==0x94)continue;
+      // Wait for GLI to drop both primary and upload handles.
+      if(word(p) || word(p+4) || word(p+8) || word(p+12))continue;
+      h.heap.release(p);
+    }
+  };
+}
+
 // InventoryExit and InventorySelect both use A/Cross in the retail input
 // table. Exit is checked first. Give selection the same X/Square button
 // as Take_Pad (Space) in the live table, keeping the native input gates.
@@ -42,6 +70,7 @@ export async function makeGame({meta,wasm,map,vfs,locale,canvas,width=640,height
   installAudio(m,h);installDirectX(m,h);
   installCutscenes(m,h);
   const crt=installCRT(m,h);
+  const collectTextures=installTextureLifetime(m,h);
   for(const [slot,name] of Object.entries(meta.dataIat||{})){
     const addr=crt?.[name] ?? crt?.[name.split('!')[1]] ?? crt?.get?.(name) ?? crt?.get?.(name.split('!')[1]);
     if(addr)m.u32[Number(slot)>>>2]=addr;
@@ -52,6 +81,7 @@ export async function makeGame({meta,wasm,map,vfs,locale,canvas,width=640,height
     if(token!==cinematic){cinematic=h.cinematic=token;events.cinematic?.(token);}
     const actor=m.u32[0x71c328>>>2],transform=actor?m.u32[(actor+0x24)>>>2]:0;
     const frame={scene:m.cstr(0x71c341),state:m.u8[0x71c340],actor,position:transform?Array.from(m.f32.subarray((transform+4)>>>2,(transform+16)>>>2)):null};
+    if(frame.state===9)collectTextures();
     if(frame.state===0x29 && h.lastFrame?.state!==0x29)bindBookSelection(m);
     if(frame.state===20){
       frame.editing=Boolean(m.u32[0x5e32ac>>>2]);frame.name=m.cstr(0x5e1c48);

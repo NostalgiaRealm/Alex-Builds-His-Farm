@@ -83,6 +83,7 @@ export class Heap {
     if (!p) return;
     const m = this.m;
     if (!this.valid(p)) return;   // double free or foreign pointer: ignore, as HeapFree fails softly
+    this.onRelease?.(p);
     const n = m.u32[(p - 16) >> 2];
     m.u32[(p - 8) >> 2] = 0;
     this.bytesInUse -= n;

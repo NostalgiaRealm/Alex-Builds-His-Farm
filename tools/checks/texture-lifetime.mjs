@@ -1,0 +1,53 @@
+// Exercise the engine's texture table allocator and reset in the existing Wasm.
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {Machine} from '../../source/host/machine.js';
+import {Heap} from '../../source/host/kernel32.js';
+import {installCRT} from '../../source/host/crt.js';
+import {installTextureLifetime} from '../../source/host/runtime.js';
+
+const game=file=>readFileSync('public/game/alex.'+file);
+const m=new Machine(JSON.parse(game('meta.json')));
+await m.instantiate(game('wasm'),game('codemap.bin'));
+const heap=new Heap(m,m.layout.HEAP_BASE,m.u8.length),h={heap};
+installCRT(m,h);
+const collect=installTextureLifetime(m,h);
+const tags=new Uint32Array(m.u8.buffer,0x77fee0,1024);
+const slots=new Uint32Array(m.u8.buffer,0x7a5060,1024);
+tags.fill(0xc0de0005);
+const texture=m.lowAlloc(64),link=(texture+0x38)>>>2;
+tags[1023]=0;
+slots[1023]=texture;
+const load=()=>{m.call(0x495a20);return m.u32[link];};
+const reset=()=>{m.call(0x495a80);assert.equal(m.u32[link],0);};
+let active=load();
+assert.equal(heap.size(active),148);
+collect();
+assert.equal(heap.size(active),148,'an attached record may have empty handles');
+const baseline=heap.bytesInUse;
+for(let i=0;i<1000;i++){
+  const old=active;
+  reset();
+  active=load();
+  collect();
+  assert.ok(!heap.valid(old));
+  assert.equal(heap.size(active),148);
+  assert.equal(heap.bytesInUse,baseline);
+}
+const retained=active;
+m.u32[(retained+8)>>>2]=123;
+reset();
+active=load();
+collect();
+assert.ok(heap.valid(retained),'live DirectDraw reference');
+m.u32[(retained+8)>>>2]=0;
+heap.release(active);
+const reused=heap.alloc(148,true);
+assert.equal(reused,active);
+reset();
+active=load();
+collect();
+assert.ok(heap.valid(reused),'unrelated allocation reused the same address');
+assert.ok(!heap.valid(retained));
+assert.ok(heap.valid(active));
+console.log('1,000 texture resets passed, including ownership, retained handles and address reuse.');

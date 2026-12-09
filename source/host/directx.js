@@ -80,6 +80,9 @@ export function installDirectX(m, h) {
   function query(self, riid, p) {
     const k = read(riid);
     const target = k === 0 ? self : self.query?.(k);
+    if (self.uploadSlot && p === self.uploadSlot + 8 &&
+        read(m.esp) === 0x495017 && target === self.texture && target)
+      uploads.add(self);
     if (target) return retained(target, p);
     put(p, 0);
     return NO_INTERFACE;
@@ -213,6 +216,19 @@ export function installDirectX(m, h) {
     }
     s.version++;
   }
+  // Menu uploads use two persistent output slots per texture. With texture
+  // swapping off, GLI clears them on a scene change without releasing the
+  // pair. Keep object identities so a recycled COM address cannot match.
+  const uploads = new Set();
+  h.collectTextureUploads = () => {
+    for (const surface of uploads) {
+      const slot = surface.uploadSlot;
+      if (read(slot) || read(slot + 8)) continue;
+      uploads.delete(surface);
+      release(surface.texture);
+      release(surface);
+    }
+  };
   function makeSurface(w, hgt, fmt, caps, ptr = 0, pitch = 0) {
     const s = object("IDirectDrawSurface4", {
       width: w,
@@ -234,6 +250,7 @@ export function installDirectX(m, h) {
             surface: s,
             refs: 0,
             dispose() {
+              if (s.uploadSlot) uploads.delete(s);
               s.texture = null;
               release(s);
             },
@@ -267,6 +284,7 @@ export function installDirectX(m, h) {
       flags & 0x800 ? read(p + 36) : 0,
       flags & 8 ? read(p + 16) : 0,
     );
+    if (read(m.esp) === 0x494fa1) s.uploadSlot = pOut;
     if (flags & 0x20000 && caps & 0x400000) {
       const levels = Math.min(
         read(p + 24),
@@ -851,6 +869,31 @@ export function installDirectX(m, h) {
     return OK;
   }
   let viewport = null;
+  // GLI rebuilds a viewport twice per resize (0x46c8e0) and zeroes the
+  // whole record first. Track its +0xc0 slot outside the record so we can
+  // drop just the overwritten creator reference, even after that memset.
+  const nativeViewports = new Map();
+  function detachViewport(view) {
+    if (view?.slot && nativeViewports.get(view.slot) === view)
+      nativeViewports.delete(view.slot);
+    if (viewport === view) viewport = null;
+    return OK;
+  }
+  function createViewport(s, p) {
+    if (!p) return INVALID;
+    // Only the native constructor owns a persistent output slot. Other COM
+    // callers may reuse a temporary output pointer for unrelated objects.
+    const slot = read(m.esp) === 0x470268 ? p : 0;
+    if (slot) release(nativeViewports.get(slot));
+    const view = object("IDirect3DViewport3", {
+      slot,
+      dispose() {
+        detachViewport(this);
+      },
+    });
+    if (slot) nativeViewports.set(slot, view);
+    return out(view, p);
+  }
   function clearViewport(s, count, rects, flags, packed, depth) {
     if (count && rects) {
       for (let j = 0; j < count; j++)
@@ -1058,7 +1101,7 @@ export function installDirectX(m, h) {
       },
     ],
     5: ["AddViewport", 1, noop],
-    6: ["DeleteViewport", 1, noop],
+    6: ["DeleteViewport", 1, (s, p) => detachViewport(getObject(p))],
     8: [
       "EnumTextureFormats",
       2,
@@ -1156,7 +1199,7 @@ export function installDirectX(m, h) {
       },
     ],
     5: ["CreateMaterial", 2, (s, p) => out(object("IDirect3DMaterial3"), p)],
-    6: ["CreateViewport", 2, (s, p) => out(object("IDirect3DViewport3"), p)],
+    6: ["CreateViewport", 2, createViewport],
     8: [
       "CreateDevice",
       4,

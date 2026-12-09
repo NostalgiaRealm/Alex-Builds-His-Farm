@@ -142,6 +142,58 @@ export async function checkDirectX() {
   const originalDevice = words[0x758f80 >>> 2];
   words[0x758f80 >>> 2] = owner;
   words[(owner + 0x4fc) >>> 2] = viewState;
+  // The GLI resize path clears its entire record, then initializes the
+  // viewport twice. Exercise the actual native constructor and destructor.
+  const d3d = m.objects.get(words[0x5f4324 >>> 2]);
+  words[(owner + 0x84) >>> 2] = dx.addr;
+  guestMethod(d3d, 5, [owner + 0xa8, 0]);
+  const other = m.lowAlloc(200), saved = m.lowAlloc(4);
+  const viewCount = () =>
+    [...m.objects.values()].filter(o => o.iface === "IDirect3DViewport3").length;
+  const baseline = viewCount();
+  function resetView(record, width) {
+    m.u8.fill(0, record, record + 200);
+    words.set([480, width], (record + 8) >>> 2);
+    for (let pass = 0; pass < 2; pass++)
+      expect(m.call(0x4701d0, [owner, record]) === 1, "native viewport setup");
+    const view = m.objects.get(words[(record + 0xc0) >>> 2]);
+    expect(view.data.w === width && view.data.h === 480, "viewport bounds");
+    return view;
+  }
+  const secondary = resetView(other, 320);
+  const first = resetView(viewState, 640);
+  guestMethod(dx, 13, [saved]);
+  expect(words[saved >>> 2] === first.addr, "retained current viewport");
+  resetView(viewState, 800);
+  expect(m.objects.get(first.addr) === first && first.data.w === 640,
+    "retained viewport survives replacement");
+  expect(guestMethod(first, 2, []) === 0, "last retained viewport release");
+  const low = m.lowBump;
+  for (let i = 0; i < 256; i++) resetView(viewState, i % 2 ? 640 : 800);
+  expect(viewCount() === baseline + 2 && m.lowBump === low,
+    "viewport rebuilds reuse handles and low memory");
+  expect(m.objects.get(secondary.addr) === secondary, "independent viewport survives");
+  guestMethod(dx, 13, [saved]);
+  const held = m.objects.get(words[saved >>> 2]);
+  expect(m.call(0x470380, [owner, viewState]) === 1, "detach current viewport");
+  expect((guestMethod(dx, 13, [saved]) >>> 0) === 0x887600ff, "no stale current viewport");
+  resetView(viewState, 800);
+  expect(m.objects.get(held.addr) === held && held.refs === 1,
+    "reusing a deleted record preserves a retained handle");
+  guestMethod(held, 2, []);
+  for (const record of [viewState, other])
+    expect(m.call(0x470380, [owner, record]) === 1, "native viewport teardown");
+  guestMethod(d3d, 6, [saved, 0]);
+  const standalone = m.objects.get(words[saved >>> 2]);
+  guestMethod(d3d, 6, [saved, 0]);
+  const second = m.objects.get(words[saved >>> 2]);
+  expect(standalone !== second && m.objects.get(standalone.addr) === standalone,
+    "a scratch COM output pointer does not own the viewport");
+  guestMethod(standalone, 2, []);
+  guestMethod(second, 2, []);
+  expect(viewCount() === baseline, "all viewport owners released");
+  guestMethod(m.objects.get(words[(owner + 0xa8) >>> 2]), 2, []);
+  words[(owner + 0xa8) >>> 2] = 0;
   words.set([480, 640, 16, 2], owner >>> 2);
   f[(owner + 16) >>> 2] = f[(owner + 20) >>> 2] = 0.0003125;
   words.set(
@@ -183,6 +235,7 @@ export async function checkDirectX() {
     renderer: graphics.gl.getParameter(graphics.gl.RENDERER),
     calls,
     cameraPoses,
+    viewportResets: 256,
     inputs: 2,
     controllerActivityButtons: [1,2,3,5,7],
     displayModes: 6,

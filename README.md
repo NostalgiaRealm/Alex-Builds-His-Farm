@@ -4,7 +4,7 @@ Play the original Playmobil farm adventure in a desktop or mobile browser. Choos
 
 ## Update a local installation
 
-To update a browser installation from v1.0.8 through v1.0.11, extract `Alex-Builds-His-Farm-v1.0.12-interface-update.zip` beside `serve.mjs` and merge its `playmobil_alex` directory, replacing the included interface files. Run `node serve.mjs` and open the [local game](http://127.0.0.1:4197/playmobil_alex). You can also build from your own discs using the instructions below. [GitHub update](https://github.com/NostalgiaRealm/Alex-Builds-His-Farm/releases/tag/v1.0.12) · [GitLab update](https://gitlab.com/Nostalgia_Realm/Alex-Builds-His-Farm/-/releases/v1.0.12)
+To update a browser installation from v1.0.8 through v1.0.12, extract `Alex-Builds-His-Farm-v1.0.13-interface-update.zip` beside `serve.mjs` and merge its `playmobil_alex` directory, replacing the included interface files. Run `node serve.mjs` and open the [local game](http://127.0.0.1:4197/playmobil_alex). You can also build from your own discs using the instructions below. [GitHub update](https://github.com/NostalgiaRealm/Alex-Builds-His-Farm/releases/tag/v1.0.13) · [GitLab update](https://gitlab.com/Nostalgia_Realm/Alex-Builds-His-Farm/-/releases/v1.0.13)
 
 ## Controls
 

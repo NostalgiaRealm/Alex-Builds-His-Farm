@@ -1,0 +1,758 @@
+{
+  "version": "v1.0.13",
+  "browser": "158.0.8127.107",
+  "units": "Bytes unless specified otherwise. 1 MiB = 1,048,576 bytes.",
+  "scope": "Muted Chromium with disposable profiles. Book travel used a save and a simulated controller. Separate activity checks selected the first map in a temporary profile. These are focused runs, not an uninterrupted story playthrough. Counts measure game allocations, excluding browser and GPU memory.",
+  "capacity": {
+    "wasm": 268435456,
+    "reservedBelowHeap": 41943040,
+    "pageReservations": 12582912,
+    "ordinaryHeapArena": 213909504
+  },
+  "baseline": {
+    "version": "v1.0.12 (a55ba4c)",
+    "warmedLakeMazeRoundTrip": {
+      "liveIncrease": 137824,
+      "contiguousGapLost": 151632,
+      "lowAreaIncrease": 64,
+      "allocationDelta": [
+        {
+          "returnPC": "0x4f6848",
+          "requested": 32,
+          "rounded": 32,
+          "count": 2
+        },
+        {
+          "returnPC": "0x495a4d",
+          "requested": 148,
+          "rounded": 160,
+          "count": 861
+        }
+      ]
+    },
+    "lowAreaGrowth100Pauses": 3200,
+    "titleMenuFirstTwoVisits": [
+      {
+        "scene": "bkgd",
+        "live": 58056256,
+        "low": 238096,
+        "memory": 268435456,
+        "objects": 1068,
+        "viewports": 10,
+        "surfaces": 758,
+        "textures": 289
+      },
+      {
+        "scene": "bkgd",
+        "live": 58167904,
+        "low": 238224,
+        "memory": 268435456,
+        "objects": 1076,
+        "viewports": 14,
+        "surfaces": 760,
+        "textures": 291
+      }
+    ]
+  },
+  "focusedChecks": {
+    "textureResets": 1000,
+    "fileReads": 1000,
+    "shortReads": 500,
+    "viewportResets": 256
+  },
+  "travel": {
+    "legs": 26,
+    "peakLive": 79012080,
+    "minimumGap": 134402656,
+    "viewportsAtEveryLanding": 2,
+    "openLevelFilesAtEveryLanding": 0,
+    "comparison": "Compare visits to the same scene on legs 3 through 19 before the first visits to the larger farm locations.",
+    "comparisons": [
+      {
+        "scene": "envir_maison_lac",
+        "visits": 8,
+        "delta": {
+          "bytesInUse": 0,
+          "lowBump": 0,
+          "records": 0,
+          "files": 0,
+          "viewports": 0,
+          "objects": 0,
+          "highWater": 0
+        }
+      },
+      {
+        "scene": "labyrinth",
+        "visits": 9,
+        "delta": {
+          "bytesInUse": 0,
+          "lowBump": 0,
+          "records": 0,
+          "files": 0,
+          "viewports": 0,
+          "objects": 0,
+          "highWater": 0
+        }
+      }
+    ],
+    "landings": [
+      {
+        "leg": 0,
+        "scene": "envir_maison_lac",
+        "bytesInUse": 78797120,
+        "highWater": 121291168,
+        "lowBump": 241328,
+        "records": 463,
+        "objects": 2481
+      },
+      {
+        "leg": 1,
+        "scene": "labyrinth",
+        "bytesInUse": 69889856,
+        "highWater": 121332944,
+        "lowBump": 241328,
+        "records": 398,
+        "objects": 2271
+      },
+      {
+        "leg": 2,
+        "scene": "envir_maison_lac",
+        "bytesInUse": 78808976,
+        "highWater": 121347248,
+        "lowBump": 241328,
+        "records": 463,
+        "objects": 2481
+      },
+      {
+        "leg": 3,
+        "scene": "labyrinth",
+        "bytesInUse": 69889856,
+        "highWater": 121347248,
+        "lowBump": 241328,
+        "records": 398,
+        "objects": 2271
+      },
+      {
+        "leg": 4,
+        "scene": "envir_maison_lac",
+        "bytesInUse": 78808976,
+        "highWater": 121347248,
+        "lowBump": 241328,
+        "records": 463,
+        "objects": 2481
+      },
+      {
+        "leg": 5,
+        "scene": "labyrinth",
+        "bytesInUse": 69889856,
+        "highWater": 121347248,
+        "lowBump": 241328,
+        "records": 398,
+        "objects": 2271
+      },
+      {
+        "leg": 6,
+        "scene": "envir_maison_lac",
+        "bytesInUse": 78808976,
+        "highWater": 121347248,
+        "lowBump": 241328,
+        "records": 463,
+        "objects": 2481
+      },
+      {
+        "leg": 7,
+        "scene": "labyrinth",
+        "bytesInUse": 69889856,
+        "highWater": 121347248,
+        "lowBump": 241328,
+        "records": 398,
+        "objects": 2271
+      },
+      {
+        "leg": 8,
+        "scene": "envir_maison_lac",
+        "bytesInUse": 78808976,
+        "highWater": 121347248,
+        "lowBump": 241328,
+        "records": 463,
+        "objects": 2481
+      },
+      {
+        "leg": 9,
+        "scene": "labyrinth",
+        "bytesInUse": 69889856,
+        "highWater": 121347248,
+        "lowBump": 241328,
+        "records": 398,
+        "objects": 2271
+      },
+      {
+        "leg": 10,
+        "scene": "envir_maison_lac",
+        "bytesInUse": 78808976,
+        "highWater": 121347248,
+        "lowBump": 241328,
+        "records": 463,
+        "objects": 2481
+      },
+      {
+        "leg": 11,
+        "scene": "labyrinth",
+        "bytesInUse": 69889856,
+        "highWater": 121347248,
+        "lowBump": 241328,
+        "records": 398,
+        "objects": 2271
+      },
+      {
+        "leg": 12,
+        "scene": "envir_maison_lac",
+        "bytesInUse": 78808976,
+        "highWater": 121347248,
+        "lowBump": 241328,
+        "records": 463,
+        "objects": 2481
+      },
+      {
+        "leg": 13,
+        "scene": "labyrinth",
+        "bytesInUse": 69889856,
+        "highWater": 121347248,
+        "lowBump": 241328,
+        "records": 398,
+        "objects": 2271
+      },
+      {
+        "leg": 14,
+        "scene": "envir_maison_lac",
+        "bytesInUse": 78808976,
+        "highWater": 121347248,
+        "lowBump": 241328,
+        "records": 463,
+        "objects": 2481
+      },
+      {
+        "leg": 15,
+        "scene": "labyrinth",
+        "bytesInUse": 69889856,
+        "highWater": 121347248,
+        "lowBump": 241328,
+        "records": 398,
+        "objects": 2271
+      },
+      {
+        "leg": 16,
+        "scene": "envir_maison_lac",
+        "bytesInUse": 78808976,
+        "highWater": 121347248,
+        "lowBump": 241328,
+        "records": 463,
+        "objects": 2481
+      },
+      {
+        "leg": 17,
+        "scene": "labyrinth",
+        "bytesInUse": 69889856,
+        "highWater": 121347248,
+        "lowBump": 241328,
+        "records": 398,
+        "objects": 2271
+      },
+      {
+        "leg": 18,
+        "scene": "envir_maison_lac",
+        "bytesInUse": 78808976,
+        "highWater": 121347248,
+        "lowBump": 241328,
+        "records": 463,
+        "objects": 2481
+      },
+      {
+        "leg": 19,
+        "scene": "labyrinth",
+        "bytesInUse": 69889856,
+        "highWater": 121347248,
+        "lowBump": 241328,
+        "records": 398,
+        "objects": 2271
+      },
+      {
+        "leg": 20,
+        "scene": "env_poulailler",
+        "bytesInUse": 72361104,
+        "highWater": 121347568,
+        "lowBump": 241608,
+        "records": 329,
+        "objects": 2032
+      },
+      {
+        "leg": 21,
+        "scene": "env_etable",
+        "bytesInUse": 73236448,
+        "highWater": 121449840,
+        "lowBump": 247632,
+        "records": 455,
+        "objects": 2851
+      },
+      {
+        "leg": 22,
+        "scene": "env_ecurie",
+        "bytesInUse": 67406448,
+        "highWater": 121449888,
+        "lowBump": 247632,
+        "records": 327,
+        "objects": 2031
+      },
+      {
+        "leg": 23,
+        "scene": "env_etable",
+        "bytesInUse": 73236448,
+        "highWater": 121449888,
+        "lowBump": 247632,
+        "records": 455,
+        "objects": 2851
+      },
+      {
+        "leg": 24,
+        "scene": "env_poulailler",
+        "bytesInUse": 72362512,
+        "highWater": 121449888,
+        "lowBump": 247632,
+        "records": 329,
+        "objects": 2032
+      },
+      {
+        "leg": 25,
+        "scene": "labyrinth",
+        "bytesInUse": 69891392,
+        "highWater": 121449888,
+        "lowBump": 247632,
+        "records": 398,
+        "objects": 2271
+      },
+      {
+        "leg": 26,
+        "scene": "envir_maison_lac",
+        "bytesInUse": 78809136,
+        "highWater": 121449888,
+        "lowBump": 247632,
+        "records": 463,
+        "objects": 2481
+      }
+    ]
+  },
+  "secondRoute": {
+    "legs": 16,
+    "description": "Two consecutive lake, maze, coop, barn, stable and back routes. Compare the return from the stable on each circuit.",
+    "measurement": "The first comparison flagged 2,224 extra bytes of block capacity on the second barn visit. A repeat measured requested lengths and allocated capacities from startup. The difference was unused space inside live blocks. The allocation count, total requested bytes and arena high-water address matched on each return.",
+    "landings": [
+      {
+        "leg": 0,
+        "scene": "envir_maison_lac",
+        "bytesInUse": 78797120,
+        "highWater": 121291168,
+        "lowBump": 241328,
+        "records": 463,
+        "objects": 2481,
+        "requested": 78757928,
+        "count": 4050,
+        "rounding": 27432,
+        "tail": 11760
+      },
+      {
+        "leg": 1,
+        "scene": "labyrinth",
+        "bytesInUse": 69889856,
+        "highWater": 121332944,
+        "lowBump": 241328,
+        "records": 398,
+        "objects": 2271,
+        "requested": 69853420,
+        "count": 3631,
+        "rounding": 24692,
+        "tail": 11744
+      },
+      {
+        "leg": 2,
+        "scene": "env_poulailler",
+        "bytesInUse": 72361104,
+        "highWater": 121333312,
+        "lowBump": 241608,
+        "records": 329,
+        "objects": 2032,
+        "requested": 72324316,
+        "count": 3321,
+        "rounding": 22452,
+        "tail": 14336
+      },
+      {
+        "leg": 3,
+        "scene": "env_etable",
+        "bytesInUse": 73236448,
+        "highWater": 121449840,
+        "lowBump": 247632,
+        "records": 455,
+        "objects": 2851,
+        "requested": 73185340,
+        "count": 4722,
+        "rounding": 32644,
+        "tail": 18464
+      },
+      {
+        "leg": 4,
+        "scene": "env_ecurie",
+        "bytesInUse": 67406448,
+        "highWater": 121449888,
+        "lowBump": 247632,
+        "records": 327,
+        "objects": 2031,
+        "requested": 67373024,
+        "count": 3297,
+        "rounding": 22352,
+        "tail": 11072
+      },
+      {
+        "leg": 5,
+        "scene": "env_etable",
+        "bytesInUse": 73236448,
+        "highWater": 121449888,
+        "lowBump": 247632,
+        "records": 455,
+        "objects": 2851,
+        "requested": 73185340,
+        "count": 4722,
+        "rounding": 32644,
+        "tail": 18464
+      },
+      {
+        "leg": 6,
+        "scene": "env_poulailler",
+        "bytesInUse": 72362512,
+        "highWater": 121449888,
+        "lowBump": 247632,
+        "records": 329,
+        "objects": 2032,
+        "requested": 72324316,
+        "count": 3321,
+        "rounding": 22452,
+        "tail": 15744
+      },
+      {
+        "leg": 7,
+        "scene": "labyrinth",
+        "bytesInUse": 69891392,
+        "highWater": 121449888,
+        "lowBump": 247632,
+        "records": 398,
+        "objects": 2271,
+        "requested": 69853420,
+        "count": 3631,
+        "rounding": 24692,
+        "tail": 13280
+      },
+      {
+        "leg": 8,
+        "scene": "envir_maison_lac",
+        "bytesInUse": 78809136,
+        "highWater": 121449888,
+        "lowBump": 247632,
+        "records": 463,
+        "objects": 2481,
+        "requested": 78757928,
+        "count": 4050,
+        "rounding": 27432,
+        "tail": 23776
+      },
+      {
+        "leg": 9,
+        "scene": "labyrinth",
+        "bytesInUse": 69891392,
+        "highWater": 121449888,
+        "lowBump": 247632,
+        "records": 398,
+        "objects": 2271,
+        "requested": 69853420,
+        "count": 3631,
+        "rounding": 24692,
+        "tail": 13280
+      },
+      {
+        "leg": 10,
+        "scene": "env_poulailler",
+        "bytesInUse": 72360432,
+        "highWater": 121449888,
+        "lowBump": 247632,
+        "records": 329,
+        "objects": 2032,
+        "requested": 72324316,
+        "count": 3321,
+        "rounding": 22452,
+        "tail": 13664
+      },
+      {
+        "leg": 11,
+        "scene": "env_etable",
+        "bytesInUse": 73238672,
+        "highWater": 121449888,
+        "lowBump": 247632,
+        "records": 455,
+        "objects": 2851,
+        "requested": 73185340,
+        "count": 4722,
+        "rounding": 32644,
+        "tail": 20688
+      },
+      {
+        "leg": 12,
+        "scene": "env_ecurie",
+        "bytesInUse": 67407824,
+        "highWater": 121449888,
+        "lowBump": 247632,
+        "records": 327,
+        "objects": 2031,
+        "requested": 67373024,
+        "count": 3297,
+        "rounding": 22352,
+        "tail": 12448
+      },
+      {
+        "leg": 13,
+        "scene": "env_etable",
+        "bytesInUse": 73238672,
+        "highWater": 121449888,
+        "lowBump": 247632,
+        "records": 455,
+        "objects": 2851,
+        "requested": 73185340,
+        "count": 4722,
+        "rounding": 32644,
+        "tail": 20688
+      },
+      {
+        "leg": 14,
+        "scene": "env_poulailler",
+        "bytesInUse": 72360784,
+        "highWater": 121449888,
+        "lowBump": 247632,
+        "records": 329,
+        "objects": 2032,
+        "requested": 72324316,
+        "count": 3321,
+        "rounding": 22452,
+        "tail": 14016
+      },
+      {
+        "leg": 15,
+        "scene": "labyrinth",
+        "bytesInUse": 69891392,
+        "highWater": 121449888,
+        "lowBump": 247632,
+        "records": 398,
+        "objects": 2271,
+        "requested": 69853420,
+        "count": 3631,
+        "rounding": 24692,
+        "tail": 13280
+      },
+      {
+        "leg": 16,
+        "scene": "envir_maison_lac",
+        "bytesInUse": 78809136,
+        "highWater": 121449888,
+        "lowBump": 247632,
+        "records": 463,
+        "objects": 2481,
+        "requested": 78757928,
+        "count": 4050,
+        "rounding": 27432,
+        "tail": 23776
+      }
+    ]
+  },
+  "pauseResume": {
+    "samplesCompared": 23,
+    "elapsedSeconds": 168.17,
+    "unchanged": {
+      "live": 69885456,
+      "lowUsed": 106896,
+      "objects": 2271
+    },
+    "peakLive": 70072368,
+    "minGap": 143493536,
+    "cycles": 100
+  },
+  "movementWithPauses": {
+    "samplesCompared": 25,
+    "elapsedSeconds": 309.07,
+    "unchanged": {
+      "live": 69885456,
+      "lowUsed": 106896,
+      "objects": 2271
+    },
+    "peakLive": 70072368,
+    "minGap": 143493536,
+    "pauseCycles": 25,
+    "movementCycles": 125
+  },
+  "menuReloads": {
+    "rounds": 14,
+    "unchangedByScene": {
+      "bkgd": {
+        "live": 57944672,
+        "low": 237968,
+        "viewports": 2,
+        "objects": 1056,
+        "surfaces": 756,
+        "textures": 287
+      },
+      "labyrinth": {
+        "live": 69890768,
+        "low": 237968,
+        "viewports": 2,
+        "objects": 2271,
+        "surfaces": 1668,
+        "textures": 590
+      }
+    },
+    "package": "Applied the interface ZIP over an existing installation. All 145 files matched after overlay on versions v1.0.8 through v1.0.12.",
+    "additionalFallbackRounds": 6
+  },
+  "construction": {
+    "samplesCompared": 12,
+    "elapsedSeconds": 96.53,
+    "unchanged": {
+      "live": 67403248,
+      "lowUsed": 103336,
+      "objects": 2031
+    },
+    "peakLive": 67590160,
+    "minGap": 146010352,
+    "attempts": 12
+  },
+  "race": {
+    "attempts": 8,
+    "samples": 1915,
+    "unchangedAtSelector": {
+      "bytesInUse": 62064512,
+      "lowBump": 226592,
+      "objects": 1560
+    },
+    "returnedTo": "env_ecurie"
+  },
+  "ending": {
+    "creditsReached": true,
+    "returnedTo": "bkgd",
+    "peakLive": 62562256
+  },
+  "mapEntryChecks": [
+    {
+      "test": "1etage-en-jspi",
+      "scene": "1etage",
+      "peakLive": 70668656,
+      "minGap": 142828272
+    },
+    {
+      "test": "2etage-en-jspi",
+      "scene": "2etage",
+      "peakLive": 64817504,
+      "minGap": 148765856
+    },
+    {
+      "test": "Barn_test-en-jspi",
+      "scene": "barn_test",
+      "peakLive": 70522720,
+      "minGap": 143043632
+    },
+    {
+      "test": "Course-en-jspi",
+      "scene": "course",
+      "peakLive": 62251424,
+      "minGap": 151386032
+    },
+    {
+      "test": "Ecurie_int-en-jspi",
+      "scene": "ecurie_int",
+      "peakLive": 61567408,
+      "minGap": 152075472
+    },
+    {
+      "test": "Env_ecurie-en-jspi",
+      "scene": "env_ecurie",
+      "peakLive": 67590160,
+      "minGap": 146010400
+    },
+    {
+      "test": "Env_etable-en-jspi",
+      "scene": "env_etable",
+      "peakLive": 73417840,
+      "minGap": 140105392
+    },
+    {
+      "test": "Env_intro-en-jspi",
+      "scene": "env_intro",
+      "peakLive": 60330000,
+      "minGap": 153338144
+    },
+    {
+      "test": "Env_poulailler-en-jspi",
+      "scene": "env_poulailler",
+      "peakLive": 72541664,
+      "minGap": 141055616
+    },
+    {
+      "test": "Envir_maison_lac-de-jspi",
+      "scene": "envir_maison_lac",
+      "peakLive": 78276784,
+      "minGap": 135263344
+    },
+    {
+      "test": "Envir_maison_lac-en-jspi",
+      "scene": "envir_maison_lac",
+      "peakLive": 78984032,
+      "minGap": 134561424
+    },
+    {
+      "test": "Envir_maison_lac-es-jspi",
+      "scene": "envir_maison_lac",
+      "peakLive": 80217088,
+      "minGap": 133328608
+    },
+    {
+      "test": "Envir_maison_lac-fr-jspi",
+      "scene": "envir_maison_lac",
+      "peakLive": 79965632,
+      "minGap": 133568944
+    },
+    {
+      "test": "Envir_maison_lac-nl-fallback",
+      "scene": "envir_maison_lac",
+      "peakLive": 79813664,
+      "minGap": 133719536
+    },
+    {
+      "test": "Envir_maison_lac-nl-jspi",
+      "scene": "envir_maison_lac",
+      "peakLive": 79813664,
+      "minGap": 133719536
+    },
+    {
+      "test": "Envir_maison_lac-pt-BR-jspi",
+      "scene": "envir_maison_lac",
+      "peakLive": 79868304,
+      "minGap": 133682240
+    },
+    {
+      "test": "Jardin-en-jspi",
+      "scene": "jardin",
+      "peakLive": 69985520,
+      "minGap": 143574240
+    },
+    {
+      "test": "Labyrinth-en-jspi",
+      "scene": "labyrinth",
+      "peakLive": 70072368,
+      "minGap": 143493584
+    }
+  ],
+  "counterNotes": "lowUsed counts bytes from base 0x20000. low and lowBump are absolute pool end addresses. The highWater address can rise when a larger scene first needs more storage. The records counter tracks live 148-byte allocations at the GLI call site."
+}

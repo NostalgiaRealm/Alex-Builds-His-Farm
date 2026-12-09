@@ -149,7 +149,11 @@ export function installCRT(m,h) {
   args('rand',0,()=>{seed=(Math.imul(seed,214013)+2531011)>>>0;return seed>>>16&32767;});
   args('time',1,p=>{const n=clock();if(p)set(p,n);return n;});
   args('_ftime',1,p=>{const d=new Date();set(p,clock());v.setUint16(p+4,d.getMilliseconds(),true);v.setInt16(p+6,d.getTimezoneOffset(),true);v.setInt16(p+8,0,true);return 0;});
-  args('malloc',1,n=>heap.alloc(Math.max(1,n),false));
+  raw('malloc',esp=>{
+    const n=word(esp+4),p=heap.alloc(Math.max(1,n),false);
+    if(n===0x94 && word(esp)===0x495a4d)h.trackTextureRecord?.(p);
+    return p;
+  });
   args('calloc',2,(a,b)=>a*b>0xffffffff?0:heap.alloc(Math.max(1,a*b),true));
   args('realloc',2,(p,n)=>!n?(heap.release(p),0):p?heap.realloc(p,n,false):heap.alloc(n,false));
   args('free',1,p=>{heap.release(p);return 0;});
@@ -364,7 +368,16 @@ export function installCRT(m,h) {
   });
   args('fclose',1,p=>close(streams.get(p)));
   args('fseek',3,(p,off,w)=>seek(streams.get(p),off,w)<0?-1:0);
-  args('fread',4,(dest,size,num,p)=>{if(!size||!num||size*num>0xffffffff)return 0;return Math.floor(Math.max(0,read(streams.get(p),dest,size*num))/size);});
+  raw('fread',esp=>{
+    const dest=word(esp+4),size=word(esp+8),num=word(esp+12),f=streams.get(word(esp+16));
+    if(!size||!num||size*num>0xffffffff)return 0;
+    const count=Math.floor(Math.max(0,read(f,dest,size*num))/size);
+    // The level settings reader opens at 0x4f6842 and omits fclose. Its
+    // last fread returns here even on a short read. Other callers can seek
+    // after EOF, so close only at this specific call site.
+    if(word(esp)===0x4f6bd0)close(f);
+    return count;
+  });
   args('fwrite',4,(src,size,num,p)=>{if(!size||!num||size*num>0xffffffff)return 0;return Math.floor(Math.max(0,write(streams.get(p),u8.subarray(src,src+size*num)))/size);});
   args('getc',1,p=>read(streams.get(p),scratch,1)>0?u8[scratch]:-1);
   args('putc',2,(byte,p)=>{u8[scratch]=byte;return write(streams.get(p),u8.subarray(scratch,scratch+1))===1?(byte&255):-1;});
