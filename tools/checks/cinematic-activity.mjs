@@ -78,15 +78,28 @@ try {
   };
   await tap('Enter',320);
   await page.waitForFunction(()=>alexDiagnostics.traces.at(-1)?.editing);
-  for (const key of 'farm') await tap(key);
-  await page.waitForFunction(()=>alexDiagnostics.traces.at(-1)?.name==='farm');
+  // The physical E key is both a notebook character and a cinematic shortcut.
+  for (const key of 'alex') await tap(key);
+  await page.waitForFunction(()=>alexDiagnostics.traces.at(-1)?.name==='alex');
+  report.playerName=await page.evaluate(()=>alexDiagnostics.traces.at(-1).name);
   await tap('Enter',310);
   if (mode==='lake') {
     await wait(s=>s.scene==='env_intro' && s.motor===9);
     await page.locator('#skip').waitFor({state:'visible'});
+    await page.evaluate(()=>{
+      window.introSkipRequests=[];
+      const post=Worker.prototype.postMessage;
+      Worker.prototype.postMessage=function(message,...args){
+        if(message.kind==='skip')window.introSkipRequests.push(message.token);
+        return post.call(this,message,...args);
+      };
+    });
     await page.keyboard.down('Control');
     try {
       await page.locator('#skip').click();
+      report.introSkipRequests=await page.evaluate(()=>introSkipRequests.slice());
+      assert.equal(report.introSkipRequests.length,1,'Clicking Skip after typing alex must send one request');
+      assert.match(report.introSkipRequests[0],/^env_intro-/);
       await wait(s=>s.scene==='envir_maison_lac' && s.motor===9,20000);
       report.introSkippedWithControl=true;
     } finally { await page.keyboard.up('Control'); }

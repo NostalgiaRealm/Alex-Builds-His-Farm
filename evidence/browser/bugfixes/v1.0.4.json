@@ -1,0 +1,42 @@
+{
+  "release": "v1.0.4",
+  "browser": "158.0.8127.107",
+  "nativeName": "alex",
+  "firstIntroButton": {
+    "v1.0.3": [],
+    "v1.0.4": [
+      "env_intro-1"
+    ],
+    "fixed": {
+      "requests": 1,
+      "intermediateFrames": 0,
+      "intermediateAudioBuffers": 0,
+      "started": 5982.5,
+      "accepted": true,
+      "ended": 6640.79999999702,
+      "elapsedMs": 658,
+      "heldScans": []
+    }
+  },
+  "publicFallbackWithKeyboardSkip": {
+    "1.0.3": {
+      "wasm": [
+        "https://games.nostalgiarealm.com/playmobil_alex/game/alex.asyncify.wasm"
+      ],
+      "introSamples": 205,
+      "lastScene": "envir_maison_lac",
+      "frames": 6638,
+      "errors": []
+    },
+    "1.0.4": {
+      "wasm": [
+        "https://games.nostalgiarealm.com/playmobil_alex/game/alex.asyncify.wasm"
+      ],
+      "introSamples": 3,
+      "lastScene": "envir_maison_lac",
+      "frames": 504,
+      "errors": []
+    }
+  },
+  "endingAndCreditsKeyboardSkipPassed": true
+}

@@ -53,3 +53,7 @@ Chrome reproduced the failed worker download, interrupted save, fullscreen choos
 - The storage check aborts an IndexedDB transaction while replacing a slot and its preview, reads the previous pair, retries the write and checks language isolation. [Save persistence check](../tools/checks/save-persistence.mjs)
 - The display check switches languages in fullscreen, resizes during engine startup and verifies the settings panel before and after the renderer starts. [Display check](../tools/checks/display-settings.mjs)
 - The French touch and controller check covers mouse release over the toolbar, keyboard focus changes, neutral controller input during settings, and composed name entry. [Input check](../tools/checks/mobile-input.mjs)
+
+## v1.0.4 keyboard skip
+
+The physical keyboard check entered `alex` in the native notebook. In v1.0.3, the first click on Skip sent zero requests. With the fix, the same click sent one request and the native skip finished in 658 ms. No intermediate pictures or audio played. The public WebAssembly fallback also skipped the intro using E after the same name entry. [Recorded results](../evidence/browser/bugfixes/v1.0.4.json)

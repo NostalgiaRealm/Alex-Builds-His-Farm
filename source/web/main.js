@@ -194,17 +194,21 @@ $('settings').onclick=()=>{
 $('panel').addEventListener('close',()=>{if($('panel').returnValue==='apply'){settings={resolution:$('resolution').value,scale:+$('scale').value,msaa:+$('msaa').value};save('display',settings);resize();}$('panel').returnValue='';});
 document.addEventListener('keydown',e=>key(e,true));document.addEventListener('keyup',e=>key(e,false));
 function key(e,down){
-  if(!down && heldGameKeys.delete(e.code)){
-    e.preventDefault();send('key',{scan:scanCodes[e.code],down:false});return;
+  if(!down){
+    const releasedSkip=skipInput.update(e.code,false,null);
+    const releasedGameKey=heldGameKeys.delete(e.code);
+    if(releasedGameKey)send('key',{scan:scanCodes[e.code],down:false});
+    if(releasedSkip||releasedGameKey)e.preventDefault();
+    return;
   }
   const active=!$('player').hidden&&!$('panel').open&&e.target!==$('typing');
   const buttonKey=e.target===$('skip')&&(e.code==='Enter'||e.code==='Space');
   if(e.code==='KeyE'||buttonKey||skipInput.owns(e.code)){
-    if(skipInput.update(e.code,down,active?scene:null,e.repeat)){e.preventDefault();return;}
+    if(skipInput.update(e.code,true,active?scene:null,e.repeat)){e.preventDefault();return;}
   }
   const activatesButton=(e.code==='Enter'||e.code==='Space')&&
     (e.target.closest?.('#toolbar button')||e.target===$('keyboard'));
-  if(!down||!active||activatesButton||(scene&&e.code==='Tab'))return;
+  if(!active||activatesButton||(scene&&e.code==='Tab'))return;
   if(!worker||!scanCodes[e.code])return;
   e.preventDefault();
   if(!e.repeat){heldGameKeys.add(e.code);send('key',{scan:scanCodes[e.code],down:true,letter:e.key.length===1?e.key:undefined});}
