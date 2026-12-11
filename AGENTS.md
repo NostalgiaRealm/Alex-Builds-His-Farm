@@ -6,11 +6,11 @@ This Playmobil game runs at `/playmobil_alex/` from four retail CDs. One browser
 
 | Area | Where to work |
 |---|---|
-| Disc identity, language or a missing original file | Start with [the decompilation guide](original-game-decompiled/LLM_GUIDE.md). The installation maps under `original-game-decompiled/media/` connect original paths and editions to file hashes. [tools/prepare-source.py](tools/prepare-source.py) recreates the source inputs from the four ISOs. |
+| Disc identity, language or a missing original file | In a fresh clone, use the [retail file manifest](tools/source-inputs/retail-files.json.gz) and [tools/prepare-source.py](tools/prepare-source.py) to match the four ISOs to their installation profiles. In the full research checkout, `original-game-decompiled/LLM_GUIDE.md` explains how to follow a path or hash through the installation maps in `original-game-decompiled/media/`. |
 | Native gameplay, scripts or a mistranslated instruction | [docs/recompiler.md](docs/recompiler.md) describes the engine entry points and address maps. [tools/recomp/build.py](tools/recomp/build.py) drives translation. `original-game-decompiled/native/` and `original-game-decompiled/openspace/` hold the native and script evidence. |
 | Windows services, files, saves or sound | Start at [source/host/runtime.js](source/host/runtime.js). `vfs.js` resolves edition data, `audio.js` connects the native mixer to the browser, and `cutscenes.js` handles cinematic transitions. [docs/host-boundaries.md](docs/host-boundaries.md) maps host functions back to the original calls. |
 | Rendering, input or language selection | [source/render/d3d.js](source/render/d3d.js) implements the Direct3D renderer. [source/web/main.js](source/web/main.js) manages the page and chooser, [worker.js](source/web/worker.js) runs the game, and `controller.js`, `locale.js` and `skip-input.js` handle controls, interface text and skip input. |
-| Asset packaging and distribution | [tools/build.py](tools/build.py) runs the build and [tools/pack-assets.py](tools/pack-assets.py) packs the edition data. Regenerate `dist/` from these sources. The site serves byte ranges for the packs and supplies native Wasm and Asyncify variants. See [docs/hosting.md](docs/hosting.md) for deployment. |
+| Asset packaging and distribution | [tools/build.py](tools/build.py) runs the build and [tools/pack-assets.py](tools/pack-assets.py) packs the edition data. Regenerate `dist/` from these sources. The [source release guide](docs/source-release.md) covers byte-range serving and the native Wasm and Asyncify variants. The full research checkout also has the deployment notes in `docs/hosting.md`. |
 
 ## Build, run and check
 
