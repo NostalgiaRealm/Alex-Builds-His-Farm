@@ -132,6 +132,20 @@ export function installThreads(m,h) {
       if(all){if(!os.every(o=>can(o,tid)))return null;os.forEach(o=>consume(o,tid));return 0;}
       const i=os.findIndex(o=>can(o,tid));if(i<0)return null;consume(os[i],tid);return i;
     };
+    // On travel, the destination is known at the motor's EXITEVT poll.
+    // A save only identifies its destination later, at the loading page's
+    // display lock. Park this thread before acquiring either object.
+    const motor=u8[0x71c340];
+    if(h.travel && ids.length===1 && (
+      (motor===5 && timeout===0 && ids[0]===u32[0x5dedd4>>>2] && u32[m.esp>>>2]===0x4022be) ||
+      (motor===3 && timeout===0xffffffff && ids[0]===u32[0x6d6920>>>2] && u32[m.esp>>>2]===0x4f4d72)
+    )){
+      const load=h.travel.load();
+      if(load){
+        const thread=park();
+        return new Promise(resolve=>load.then(()=>enqueue(thread,()=>resolve(wait(test,timeout)))));
+      }
+    }
     const frameWait=os[0]?.name==='EXEFRAMEEVT' && ids.length===2 && timeout===0xffffffff;
     if(frameWait)frameThread=active;
     // The book's destination prompt and close handler (0x40e590, 0x40dab0)

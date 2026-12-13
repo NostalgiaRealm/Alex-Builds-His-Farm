@@ -1,0 +1,177 @@
+{
+  "locale": "en",
+  "browser": "159.0.8154.58",
+  "input": "Simulated standard Gamepad API controller",
+  "errors": [],
+  "lake": {
+    "scene": "envir_maison_lac",
+    "state": 9,
+    "rule": 6016,
+    "free": true,
+    "ready": false,
+    "canClose": false,
+    "enabled": false,
+    "destination": null,
+    "choice": null,
+    "space": 0,
+    "position": [
+      55.88331604003906,
+      15.225637435913086,
+      -7.2317094802856445
+    ]
+  },
+  "firstBook": {
+    "scene": "envir_maison_lac",
+    "state": 41,
+    "rule": 5812,
+    "free": false,
+    "ready": true,
+    "canClose": true,
+    "enabled": false,
+    "destination": "envir_maison_lac",
+    "choice": null,
+    "space": 0,
+    "position": [
+      55.88331604003906,
+      15.225637435913086,
+      -7.231709003448486
+    ]
+  },
+  "closed": {
+    "scene": "envir_maison_lac",
+    "state": 9,
+    "rule": 6016,
+    "free": true,
+    "ready": false,
+    "canClose": false,
+    "enabled": false,
+    "destination": null,
+    "choice": null,
+    "space": 0,
+    "position": [
+      55.88331604003906,
+      15.225637435913086,
+      -7.231709003448486
+    ]
+  },
+  "secondBook": {
+    "scene": "envir_maison_lac",
+    "state": 41,
+    "rule": 5812,
+    "free": false,
+    "ready": true,
+    "canClose": true,
+    "enabled": true,
+    "destination": "envir_maison_lac",
+    "choice": null,
+    "space": 0,
+    "position": [
+      55.88331604003906,
+      15.225637435913086,
+      -7.231709003448486
+    ]
+  },
+  "pageTurn": {
+    "scene": "envir_maison_lac",
+    "state": 41,
+    "rule": 5812,
+    "free": false,
+    "ready": true,
+    "canClose": true,
+    "enabled": true,
+    "destination": "labyrinth",
+    "choice": null,
+    "space": 0,
+    "position": [
+      55.88331604003906,
+      15.225637435913086,
+      -7.231709003448486
+    ]
+  },
+  "select": {
+    "scene": "envir_maison_lac",
+    "state": 41,
+    "rule": 5812,
+    "free": false,
+    "ready": true,
+    "canClose": true,
+    "enabled": true,
+    "destination": "labyrinth",
+    "choice": "Resume Game",
+    "space": 0,
+    "position": [
+      55.88331604003906,
+      15.225637435913086,
+      -7.231709003448486
+    ]
+  },
+  "cancel": {
+    "scene": "envir_maison_lac",
+    "state": 41,
+    "rule": 5812,
+    "free": false,
+    "ready": true,
+    "canClose": true,
+    "enabled": true,
+    "destination": "labyrinth",
+    "choice": null,
+    "space": 0,
+    "position": [
+      55.88331604003906,
+      15.225637435913086,
+      -7.231709003448486
+    ]
+  },
+  "selectAgain": {
+    "scene": "envir_maison_lac",
+    "state": 41,
+    "rule": 5812,
+    "free": false,
+    "ready": true,
+    "canClose": true,
+    "enabled": true,
+    "destination": "labyrinth",
+    "choice": "Resume Game",
+    "space": 0,
+    "position": [
+      55.88331604003906,
+      15.225637435913086,
+      -7.231709003448486
+    ]
+  },
+  "yes": {
+    "scene": "envir_maison_lac",
+    "state": 41,
+    "rule": 5812,
+    "free": false,
+    "ready": true,
+    "canClose": true,
+    "enabled": true,
+    "destination": "labyrinth",
+    "choice": "Quit",
+    "space": 0,
+    "position": [
+      55.88331604003906,
+      15.225637435913086,
+      -7.231709003448486
+    ]
+  },
+  "arrived": {
+    "scene": "labyrinth",
+    "state": 9,
+    "rule": 6016,
+    "free": true,
+    "ready": false,
+    "canClose": false,
+    "enabled": false,
+    "destination": null,
+    "choice": null,
+    "space": 0,
+    "position": [
+      171.8831024169922,
+      -4.0768914222717285,
+      -10.848104476928711
+    ]
+  },
+  "walkDistance": 1.8764557382151013
+}

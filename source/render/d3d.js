@@ -236,6 +236,7 @@ export class D3DRenderer {
     this.modeW = 640;
     this.modeH = 480;
     this.draws = 0;
+    this.cpuPage = null;
     this.frames = 0;
     this.vertices = 0;
     this.states = Object.assign(new Uint32Array(256), {
@@ -275,6 +276,7 @@ export class D3DRenderer {
     this.initialize();
     canvas.addEventListener?.("webglcontextlost", (event) => {
       event.preventDefault();
+      this.cpuPage = null;
       this.lost = true;
     });
     canvas.addEventListener?.("webglcontextrestored", () => {
@@ -361,6 +363,7 @@ export class D3DRenderer {
   }
   setMode(w, h) {
     if (w && h) {
+      this.cpuPage = null;
       this.modeW = w;
       this.modeH = h;
       this.stateDirty = true;
@@ -430,6 +433,7 @@ export class D3DRenderer {
       this.target
     )
       return this.dimensions();
+    this.cpuPage = null;
     if (this.target) {
       this.flushTriangles();
       for (const fb of [this.target.draw, this.target.resolve])
@@ -626,6 +630,7 @@ export class D3DRenderer {
     entry.sampler = sampler;
   }
   discardSurface(s) {
+    if (this.cpuPage === s) this.cpuPage = null;
     if (this.queuedSurface === s) this.flushTriangles();
     const item = this.textures.get(s);
     if (item) this.gl?.deleteTexture(item.tex);
@@ -834,6 +839,7 @@ export class D3DRenderer {
   }
   draw(bytes, primitive, fvf, ptr, count) {
     if (!count || this.lost || this.acceleratedFramePending()) return;
+    this.cpuPage = null;
     if (!this.gl) throw Error("Direct3D draw requires a WebGL2 canvas");
     if (fvf !== 0x1c4)
       throw Error("Unrecognized Alex vertex format 0x" + fvf.toString(16));
@@ -883,6 +889,7 @@ export class D3DRenderer {
   }
   clearMargins(box = this.frameBox()) {
     if (!this.gl || this.lost) return;
+    this.cpuPage = null;
     this.flushTriangles();
     const gl = this.gl;
     const x = box.x,
@@ -909,6 +916,7 @@ export class D3DRenderer {
   }
   clear(flags, packed = 0, depth = 0, rect = null) {
     if (!this.gl || this.lost || this.acceleratedFramePending()) return;
+    this.cpuPage = null;
     this.flushTriangles();
     this.ensureSize();
     const gl = this.gl,
@@ -1040,6 +1048,7 @@ export class D3DRenderer {
     return read.bytes;
   }
   paint(surface, bytes, rect, sourceRect, alpha = false) {
+    this.cpuPage = null;
     if (!this.gl || this.lost || this.acceleratedFramePending()) return;
     const gl = this.gl;
     this.ensureSize();
@@ -1093,6 +1102,10 @@ export class D3DRenderer {
     this.configure(bytes);
     gl.bindBuffer(gl.ARRAY_BUFFER, this.stream);
     if (!alpha && x === 0 && y === 0 && r === this.modeW && b === this.modeH) {
+      // Remember the original pixels only for a complete, unscaled DirectDraw
+      // page. A flip preserves them, but any further drawing invalidates them.
+      if (!sx && !sy && sr === r && sb === b && surface.width === r && surface.height === b)
+        this.cpuPage = surface;
       const box = this.frameBox();
       if (!paintMenuGrass(this, bytes, rect, sourceRect, box))
         paintPageMargins(this, box, sourceRect, compileProgram);

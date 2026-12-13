@@ -2,6 +2,7 @@ import {makeGame} from '../host/runtime.js';
 import {scanCodes} from '../host/window.js';
 import {createVFS} from '../host/vfs.js';
 import {layoutHash,loadRanges} from '../host/load-ranges.js';
+import {installTravel} from '../host/travel.js';
 import {GameExit} from '../host/machine.js';
 import {openD3DContext} from '../render/d3d.js';
 import {TouchAction} from '../host/touch-actions.js';
@@ -104,6 +105,7 @@ async function open(data){
     clearAudio:()=>send('clearAudio'),
     audio:(bytes,rate,channels,bits)=>{if(!stopped)send('audio',{bytes,rate,channels,bits},[bytes.buffer]);},
     present:info=>{
+      game.h.travel?.present();
       if(skipFrom){
         const {lastFrame:f,cutscenes}=game.h;
         const resumed=skipFrom==='conclusion' ? f?.state===0x17 :
@@ -117,6 +119,7 @@ async function open(data){
       if(now-lastReport>1000){lastReport=now;send('present',{frames,info,intervals});intervals=[];}
     },
     frame:f=>{
+      game.h.travel?.frame(f);
       updateNotebook(f);
       updateTouchActions(f);
       const current=activityForFrame(f);
@@ -135,6 +138,7 @@ async function open(data){
     }
   };
   game=await makeGame({...data,wasm,map,meta,vfs,events});
+  installTravel(game.m,game.h,loading=>send('travel',{loading}));
   // The retail notebook passes this character list to IPT_fn_cGetValidAsciiKey.
   nameCharacters=new Set(game.m.cstr(0x5b9630));
   game.h.touchKeyEdges=new Map();

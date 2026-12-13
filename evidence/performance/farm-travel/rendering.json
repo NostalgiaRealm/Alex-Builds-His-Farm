@@ -1,0 +1,143 @@
+{
+  "conditions": "Chrome 159.0.8154.58 on desktop, 800×360 CSS at DPR 2, local English save and simulated gamepad. Both runs with V8 profiling and worker instrumentation on the same v1.0.14 code and synchronous network reads. Only the loading-page rendering change was applied.",
+  "arrivalMs": "Elapsed from before issuing confirmation through the first native state 9 boundary in the destination.",
+  "readbacks": "Total WebGL readPixels calls in the worker from before confirmation through reaching the player movement rule. This includes book closure and map departure.",
+  "loadingPresents": "Native state 5 loading-page presentations.",
+  "syncRanges": "Synchronous asset requests in native state 5.",
+  "before": [
+    {
+      "destination": "labyrinth",
+      "arrivalMs": 345.9,
+      "loadingPresents": 50,
+      "readbacks": 53,
+      "readbackMs": 35.4,
+      "syncRanges": 53,
+      "rangeMs": 69.0,
+      "heapBytesAfterArrival": 69889856,
+      "errors": []
+    },
+    {
+      "destination": "envir_maison_lac",
+      "arrivalMs": 519.9,
+      "loadingPresents": 53,
+      "readbacks": 56,
+      "readbackMs": 71.7,
+      "syncRanges": 98,
+      "rangeMs": 139.8,
+      "heapBytesAfterArrival": 78808976,
+      "errors": []
+    },
+    {
+      "destination": "labyrinth",
+      "arrivalMs": 366,
+      "loadingPresents": 50,
+      "readbacks": 53,
+      "readbackMs": 41.1,
+      "syncRanges": 52,
+      "rangeMs": 70.4,
+      "heapBytesAfterArrival": 69889856,
+      "errors": []
+    },
+    {
+      "destination": "env_poulailler",
+      "arrivalMs": 430.3,
+      "loadingPresents": 47,
+      "readbacks": 50,
+      "readbackMs": 45.6,
+      "syncRanges": 68,
+      "rangeMs": 116.5,
+      "heapBytesAfterArrival": 72361104,
+      "errors": []
+    },
+    {
+      "destination": "env_etable",
+      "arrivalMs": 461,
+      "loadingPresents": 53,
+      "readbacks": 56,
+      "readbackMs": 46.9,
+      "syncRanges": 57,
+      "rangeMs": 84.6,
+      "heapBytesAfterArrival": 73236448,
+      "errors": []
+    },
+    {
+      "destination": "env_ecurie",
+      "arrivalMs": 299.8,
+      "loadingPresents": 46,
+      "readbacks": 49,
+      "readbackMs": 35.2,
+      "syncRanges": 30,
+      "rangeMs": 37.4,
+      "heapBytesAfterArrival": 67406448,
+      "errors": []
+    }
+  ],
+  "after": [
+    {
+      "destination": "labyrinth",
+      "arrivalMs": 294.6,
+      "loadingPresents": 50,
+      "readbacks": 2,
+      "readbackMs": 1.6,
+      "syncRanges": 53,
+      "rangeMs": 69.4,
+      "heapBytesAfterArrival": 69889856,
+      "errors": []
+    },
+    {
+      "destination": "envir_maison_lac",
+      "arrivalMs": 374.5,
+      "loadingPresents": 53,
+      "readbacks": 2,
+      "readbackMs": 1.6,
+      "syncRanges": 98,
+      "rangeMs": 119.7,
+      "heapBytesAfterArrival": 78808976,
+      "errors": []
+    },
+    {
+      "destination": "labyrinth",
+      "arrivalMs": 311.8,
+      "loadingPresents": 50,
+      "readbacks": 2,
+      "readbackMs": 1.7,
+      "syncRanges": 52,
+      "rangeMs": 75.9,
+      "heapBytesAfterArrival": 69889856,
+      "errors": []
+    },
+    {
+      "destination": "env_poulailler",
+      "arrivalMs": 327.2,
+      "loadingPresents": 47,
+      "readbacks": 2,
+      "readbackMs": 1.5,
+      "syncRanges": 68,
+      "rangeMs": 93.1,
+      "heapBytesAfterArrival": 72361104,
+      "errors": []
+    },
+    {
+      "destination": "env_etable",
+      "arrivalMs": 348.1,
+      "loadingPresents": 53,
+      "readbacks": 2,
+      "readbackMs": 1.6,
+      "syncRanges": 57,
+      "rangeMs": 74.2,
+      "heapBytesAfterArrival": 73236448,
+      "errors": []
+    },
+    {
+      "destination": "env_ecurie",
+      "arrivalMs": 262.5,
+      "loadingPresents": 46,
+      "readbacks": 2,
+      "readbackMs": 1.4,
+      "syncRanges": 30,
+      "rangeMs": 40.4,
+      "heapBytesAfterArrival": 67406448,
+      "errors": []
+    }
+  ]
+}

@@ -3,16 +3,16 @@ import assert from 'node:assert/strict';
 export const url = new URL(process.env.ALEX_URL || 'http://127.0.0.1:4197/playmobil_alex/');
 url.searchParams.set('debug', '');
 
-async function startAtMap(page,map) {
+export async function startAtMap(page,map,locale='en') {
   // Same disposable first-map fixture as mobile-activity.mjs. Only change
   // the map name in the profile's VFS overlay. Leave the actors, countdown,
   // opponent, collision checks and scoring entirely in the game.
-  await page.evaluate(async map => {
+  await page.evaluate(async ([map,locale]) => {
     const {createVFS} = await import('./src/host/vfs.js');
-    const vfs = await createVFS('en'), path = 'gamedata/gamedsc.bin';
+    const vfs = await createVFS(locale), path = 'gamedata/gamedsc.bin';
     try {
       const bytes = vfs.read(path), encode = s => new TextEncoder().encode(s);
-      const old = encode('\x0aEnv_intro\0'), next = encode(String.fromCharCode(map.length+1)+map+'\0');
+      const old = encode(['fr','de','en'].includes(locale)?'\x0aEnv_intro\0':'\x0aEnv_Intro\0'), next = encode(String.fromCharCode(map.length+1)+map+'\0');
       const i = bytes.findIndex((v,i) => v === old[0] && old.every((b,k) => bytes[i+k] === b));
       if (i < 0) throw Error('Missing first map');
       const data = new Uint8Array(bytes.length + next.length - old.length);
@@ -21,7 +21,7 @@ async function startAtMap(page,map) {
       data.set(bytes.subarray(i+old.length),i+next.length);
       if (!vfs.write(path,data)) throw Error('Failed to install first-map checkpoint');
     } finally { await vfs.close(); }
-  },map);
+  },[map,locale]);
 }
 
 // Use a fresh browser context for each run. After choosing English, stay on

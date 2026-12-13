@@ -1,5 +1,24 @@
 # Mobile performance
 
+## Farm travel, 13 December 2026
+
+The [touch test](../tools/checks/performance/travel.mjs) opens the English lakeside save, completes the guided book and travels to the maze, chicken coop, cowshed and stable, then visits the same locations on the way back to the lake. Each of the eight timings starts on the final confirmation tap and ends at the first active presentation in the destination. The test waits for Alex's movement rule to resume before starting the next trip. The original book animation, arrival scripts and dialogue can add time outside this interval.
+
+Each build ran once per network condition on a fresh loopback origin in Chrome 158.0.8127.125 on the Android 16 x86-64 emulator with host RX 6700 XT graphics. Both used the same WebAssembly module and a 411 × 834 CSS portrait viewport at DPR 2.625. The delayed server held each asset pack range response for an extra 35 ms with no bandwidth cap. These measurements do not model a particular phone or cellular connection.
+
+| Android touch route | v1.0.14 mean | Updated mean | Blocking reads over eight trips |
+| --- | ---: | ---: | ---: |
+| [Local server](../evidence/performance/farm-travel/loopback.json) | 656 ms | 254 ms | 383 → 0 |
+| [35 ms added per range](../evidence/performance/farm-travel/delayed.json) | 2,335 ms | 273 ms | 383 → 0 |
+
+With the delay, reopening the save took 1.75 s, down from 6.92 s, measured separately. Requests now start in parallel when Yes is selected or when the engine commits a map change. A trip can still wait for outstanding downloads. Across the complete delayed session, including startup and book use, the browser fetched 357 ranges totaling 133 MiB, down from 645 ranges totaling 139.6 MiB.
+
+An [isolated desktop rendering check](../evidence/performance/farm-travel/rendering.json) preserved all 299 progress updates across six trips and reduced GPU readbacks from 317 to 12. The [repeated travel check](../evidence/performance/farm-travel/heap.json) found no growth in live heap bytes, native object count, texture records, file records, viewports or allocator high-water mark on the final matched lake and maze visits. The 256 MiB Wasm memory and 48 MiB asset cache limits are unchanged. [How the loader works](host-boundaries.md#loading-a-farm-location)
+
+The [public controller check](../evidence/performance/farm-travel/live.json) used a fresh desktop Chrome session with a simulated standard gamepad. It canceled the first travel prompt, selected the maze again, confirmed travel and moved Alex after arrival.
+
+To repeat, use the [Android setup](#repeat-on-an-android-test-device) with a fresh loopback port and run `node tools/checks/performance/travel.mjs --android`. Set `ALEX_URL` to that loopback game URL and `ALEX_CHECK_OUT` to a separate directory for each run. Omit `--android` for desktop Chrome with touch emulation. The local [location check](../tools/checks/performance/travel-ranges.mjs) uses a separate temporary profile for each of 12 destinations in six languages to verify the pages requested by the native loader.
+
 ## Mobile skip timings, 13 December 2026
 
 The [before and after runs](../evidence/performance/skip-speed/android.json) used portrait touch input in Chrome 158.0.8127.125 on the Android 16 x86-64 emulator with host RX 6700 XT graphics. Each run used a fresh loopback origin. Times are the means of two runs per build without artificial network delay, measured from the worker receiving the open or skip command to its first active frame in the destination. They exclude input delivery, worker creation and display latency. Blocking reads count synchronous pack requests within that interval. Other reads can happen in the background.

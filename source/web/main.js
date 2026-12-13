@@ -208,6 +208,7 @@ function got(d){
     case 'closeFailed':closeOK?.(d.message);break;
     case 'audio':audio(d);break;
     case 'clearAudio':stopSound();break;
+    case 'travel':if(d.loading)beginLoading();else finishLoading();break;
     case 'skipStarted':beginLoading();break;
     case 'skipFinished':finishLoading();break;
     case 'present':diagnostics.frames=d.frames;diagnostics.intervals.push(...d.intervals);if(diagnostics.intervals.length>18000)diagnostics.intervals.splice(0,9000);break;

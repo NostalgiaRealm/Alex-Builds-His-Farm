@@ -1,0 +1,184 @@
+{
+  "locale": "en",
+  "browser": "159.0.8154.58",
+  "input": "Simulated standard Gamepad API controller",
+  "trips": 6,
+  "landings": [
+    {
+      "leg": 0,
+      "scene": "envir_maison_lac",
+      "frame": 353,
+      "heap": {
+        "maxBytes": 78984032,
+        "minGap": 134561376,
+        "base": 41943040,
+        "limit": 268435456,
+        "memoryBytes": 268435456,
+        "bytesInUse": 78797120,
+        "highWater": 121291168,
+        "bump": 121291168,
+        "pageBump": 255852544,
+        "lowBump": 241328,
+        "objects": 2481,
+        "records": 463,
+        "files": 0,
+        "viewports": 2
+      }
+    },
+    {
+      "leg": 1,
+      "scene": "labyrinth",
+      "frame": 5444,
+      "heap": {
+        "maxBytes": 78984032,
+        "minGap": 134519600,
+        "base": 41943040,
+        "limit": 268435456,
+        "memoryBytes": 268435456,
+        "bytesInUse": 69889856,
+        "highWater": 121332944,
+        "bump": 121332944,
+        "pageBump": 255852544,
+        "lowBump": 241328,
+        "objects": 2271,
+        "records": 398,
+        "files": 0,
+        "viewports": 2
+      }
+    },
+    {
+      "leg": 2,
+      "scene": "envir_maison_lac",
+      "frame": 6800,
+      "heap": {
+        "maxBytes": 79011920,
+        "minGap": 134505296,
+        "base": 41943040,
+        "limit": 268435456,
+        "memoryBytes": 268435456,
+        "bytesInUse": 78808976,
+        "highWater": 121347248,
+        "bump": 121347248,
+        "pageBump": 255852544,
+        "lowBump": 241328,
+        "objects": 2481,
+        "records": 463,
+        "files": 0,
+        "viewports": 2
+      }
+    },
+    {
+      "leg": 3,
+      "scene": "labyrinth",
+      "frame": 8097,
+      "heap": {
+        "maxBytes": 79011920,
+        "minGap": 134505296,
+        "base": 41943040,
+        "limit": 268435456,
+        "memoryBytes": 268435456,
+        "bytesInUse": 69889856,
+        "highWater": 121347248,
+        "bump": 121347248,
+        "pageBump": 255852544,
+        "lowBump": 241328,
+        "objects": 2271,
+        "records": 398,
+        "files": 0,
+        "viewports": 2
+      }
+    },
+    {
+      "leg": 4,
+      "scene": "envir_maison_lac",
+      "frame": 8713,
+      "heap": {
+        "maxBytes": 79011920,
+        "minGap": 134505296,
+        "base": 41943040,
+        "limit": 268435456,
+        "memoryBytes": 268435456,
+        "bytesInUse": 78808976,
+        "highWater": 121347248,
+        "bump": 121347248,
+        "pageBump": 255852544,
+        "lowBump": 241328,
+        "objects": 2481,
+        "records": 463,
+        "files": 0,
+        "viewports": 2
+      }
+    },
+    {
+      "leg": 5,
+      "scene": "labyrinth",
+      "frame": 9270,
+      "heap": {
+        "maxBytes": 79011920,
+        "minGap": 134505296,
+        "base": 41943040,
+        "limit": 268435456,
+        "memoryBytes": 268435456,
+        "bytesInUse": 69889856,
+        "highWater": 121347248,
+        "bump": 121347248,
+        "pageBump": 255852544,
+        "lowBump": 241328,
+        "objects": 2271,
+        "records": 398,
+        "files": 0,
+        "viewports": 2
+      }
+    },
+    {
+      "leg": 6,
+      "scene": "envir_maison_lac",
+      "frame": 9893,
+      "heap": {
+        "maxBytes": 79011920,
+        "minGap": 134505296,
+        "base": 41943040,
+        "limit": 268435456,
+        "memoryBytes": 268435456,
+        "bytesInUse": 78808976,
+        "highWater": 121347248,
+        "bump": 121347248,
+        "pageBump": 255852544,
+        "lowBump": 241328,
+        "objects": 2481,
+        "records": 463,
+        "files": 0,
+        "viewports": 2
+      }
+    }
+  ],
+  "errors": [],
+  "comparisons": [
+    {
+      "scene": "envir_maison_lac",
+      "visits": 2,
+      "delta": {
+        "bytesInUse": 0,
+        "lowBump": 0,
+        "records": 0,
+        "files": 0,
+        "viewports": 0,
+        "objects": 0,
+        "highWater": 0
+      }
+    },
+    {
+      "scene": "labyrinth",
+      "visits": 2,
+      "delta": {
+        "bytesInUse": 0,
+        "lowBump": 0,
+        "records": 0,
+        "files": 0,
+        "viewports": 0,
+        "objects": 0,
+        "highWater": 0
+      }
+    }
+  ]
+}

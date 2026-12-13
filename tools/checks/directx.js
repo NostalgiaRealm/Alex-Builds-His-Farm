@@ -231,6 +231,72 @@ export async function checkDirectX() {
     "camera resize round trip",
   );
   words[0x758f80 >>> 2] = originalDevice;
+  const dimensions = graphics.dimensions();
+  // The native loader locks the entire RGB565 back buffer even for a small
+  // transparent progress strip. Compare its updates with ordinary GPU locks.
+  const dd = [...m.objects.values()].find(o => o.iface === "IDirectDraw4");
+  const desc = m.lowAlloc(124);
+  words.set([124, 0x21, 0, 0, 0, 1], desc >>> 2);
+  words[(desc + 104) >>> 2] = 0x200;
+  expect(guestMethod(dd, 6, [desc, saved, 0]) === 0, "primary surface");
+  const front = m.objects.get(words[saved >>> 2]), back = front.back;
+  const lock = flags => {
+    expect(guestMethod(back, 25, [0, desc, flags, 0]) === 0, "page lock");
+    const start = words[(desc + 36) >>> 2] >>> 1;
+    return m.u16.subarray(start, start + 640 * 480);
+  };
+  const flip = () => {
+    guestMethod(back, 32, [0]);
+    guestMethod(front, 11, [0, 1]);
+  };
+  let readbacks = 0;
+  const readPixels = graphics.readPixels.bind(graphics);
+  graphics.readPixels = (...args) => { readbacks++; return readPixels(...args); };
+  for (const [width, height] of [[960, 540], [640, 960]]) {
+    h.width = width;
+    h.height = height;
+    graphics.resize(width, height, 0);
+    function loadingPage(motor) {
+      m.u8[0x71c340] = motor;
+      const pixels = lock(0x20);
+      for (let n = 0; n < pixels.length; n++) pixels[n] = (n * 67) ^ (n >>> 6);
+      flip();
+      readbacks = 0;
+      for (let step = 0; step < 4; step++) {
+        const page = lock(1);
+        const at = 400 * 640 + 16 * step;
+        page.fill(0x07e0, at, at + 16);
+        flip();
+      }
+      return readPixels(640, 480).slice();
+    }
+    const reference = loadingPage(9);
+    expect(readbacks === 4, "ordinary scene locks read the GPU");
+    const result = loadingPage(5);
+    expect(!readbacks, "loading progress reuses the CPU page");
+    expect(result.every((v, i) => v === reference[i]), "progress pixels at " + width);
+    graphics.clear(1, 0xffff0000);
+    expect(lock(1)[0] === 0xf800 && readbacks === 1, "color clear invalidates the page");
+    flip();
+    guestMethod(dx, 28, [4, 0x1c4, ptr, 3, 4]);
+    lock(1);
+    expect(readbacks === 2, "drawing invalidates the page");
+    flip();
+    lock(0x11);
+    expect(readbacks === 3, "read-only locks still use the GPU");
+    guestMethod(back, 32, [0]);
+    graphics.paint(back, m.u8, [16, 16, 32, 32], [0, 0, 16, 16]);
+    lock(1);
+    expect(readbacks === 4, "partial paint invalidates the page");
+    flip();
+    graphics.resize(++h.width, height, 0);
+    lock(1);
+    expect(readbacks === 5, "resize invalidates the page");
+    flip();
+  }
+  guestMethod(front, 2, []);
+  expect(graphics.cpuPage == null, "destroyed back buffer released");
+  m.u8[0x71c340] = oldMotor;
   return {
     renderer: graphics.gl.getParameter(graphics.gl.RENDERER),
     calls,
@@ -242,6 +308,6 @@ export async function checkDirectX() {
     halCount,
     textureFormats: formats,
     triangleColor: [255, 48, 0, 255],
-    ...graphics.dimensions(),
+    ...dimensions,
   };
 }

@@ -599,7 +599,15 @@ export function installDirectX(m, h) {
       4,
       (s, r, p, flags) => {
         memory(s);
-        if (s.gpu && !(flags & 0x20)) readScene(s);
+        if (s.gpu && !(flags & 0x20)) {
+          // The loader paints its page (0x4f4d60), then updates the progress
+          // strip (0x4f4fb0) through repeated full back-buffer locks. Keep
+          // editing that RGB565 page instead of reading it back from WebGL.
+          const motor = u8[0x71c340];
+          const loading = motor === 1 || motor === 3 || motor === 5;
+          if (!loading || r || flags !== 1 || s !== primary?.back || renderer.cpuPage !== s)
+            readScene(s);
+        }
         const rr = rect(r, s);
         s.lock = { rect: rr, readonly: !!(flags & 0x10) };
         desc(p, s, true, s.ptr + rr[1] * s.pitch + rr[0] * (s.format[1] >>> 3));

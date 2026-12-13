@@ -1,0 +1,240 @@
+{
+  "extraMsPerPackRange": 35,
+  "interval": "Final confirmation touch to the first presentation in the active destination. Counts only synchronous range reads while the worker is being measured. Network totals include startup, save and book use as well as asynchronous preloading.",
+  "before": {
+    "legs": [
+      {
+        "ranges": 53,
+        "bytes": 11141120,
+        "blockingMs": 2069,
+        "peakCache": 50331648,
+        "scene": "labyrinth",
+        "cacheBytes": 50331648,
+        "ms": 2499
+      },
+      {
+        "ranges": 69,
+        "bytes": 16384000,
+        "blockingMs": 2701,
+        "peakCache": 50331648,
+        "scene": "env_poulailler",
+        "cacheBytes": 50331648,
+        "ms": 3105
+      },
+      {
+        "ranges": 61,
+        "bytes": 12976128,
+        "blockingMs": 2430,
+        "peakCache": 50331648,
+        "scene": "env_etable",
+        "cacheBytes": 50331648,
+        "ms": 3003
+      },
+      {
+        "ranges": 30,
+        "bytes": 5505024,
+        "blockingMs": 1187,
+        "peakCache": 50331648,
+        "scene": "env_ecurie",
+        "cacheBytes": 50331648,
+        "ms": 1580
+      },
+      {
+        "ranges": 2,
+        "bytes": 262144,
+        "blockingMs": 77,
+        "peakCache": 50331648,
+        "scene": "env_etable",
+        "cacheBytes": 50331648,
+        "ms": 578
+      },
+      {
+        "ranges": 14,
+        "bytes": 5767168,
+        "blockingMs": 560,
+        "peakCache": 50331648,
+        "scene": "env_poulailler",
+        "cacheBytes": 50331648,
+        "ms": 992
+      },
+      {
+        "ranges": 46,
+        "bytes": 9961472,
+        "blockingMs": 1799,
+        "peakCache": 50331648,
+        "scene": "labyrinth",
+        "cacheBytes": 50331648,
+        "ms": 2245
+      },
+      {
+        "ranges": 108,
+        "bytes": 22020096,
+        "blockingMs": 4191,
+        "peakCache": 50331648,
+        "scene": "envir_maison_lac",
+        "cacheBytes": 50331648,
+        "ms": 4674
+      }
+    ],
+    "errors": [],
+    "chrome": "158.0.8127.125",
+    "android": "16",
+    "abi": "x86_64",
+    "chooser": {
+      "width": 411,
+      "height": 834,
+      "dpr": 2.625,
+      "screenHeight": 915,
+      "fullscreen": false
+    },
+    "logo": {
+      "width": 411,
+      "height": 834,
+      "dpr": 2.625,
+      "screenHeight": 915,
+      "fullscreen": true
+    },
+    "menuRanges": {
+      "requests": 71,
+      "bytes": 27787264
+    },
+    "engine": {
+      "sha256": "abdf7e2b9e8ef4636afcf800905e54e401cef65196f88ed7ffeae4e7cf210ade",
+      "renderer": "ANGLE (Google (AMD), Android Emulator OpenGL ES Translator (AMD Radeon RX 6700 XT (radeonsi navi22 ACO DRM 3.64 7.3.8-300.fc45.x86_64)), OpenGL ES 3.1)"
+    },
+    "save": {
+      "ranges": 164,
+      "bytes": 30539776,
+      "blockingMs": 6401,
+      "peakCache": 50331648,
+      "scene": "envir_maison_lac",
+      "cacheBytes": 50331648,
+      "ms": 6919
+    },
+    "network": {
+      "requests": 645,
+      "bytes": 146407424
+    },
+    "passed": true,
+    "meanMs": 2334.5,
+    "blockingReads": 383
+  },
+  "after": {
+    "legs": [
+      {
+        "ranges": 0,
+        "bytes": 0,
+        "blockingMs": 0,
+        "peakCache": 50331648,
+        "scene": "labyrinth",
+        "cacheBytes": 50331648,
+        "ms": 329
+      },
+      {
+        "ranges": 0,
+        "bytes": 0,
+        "blockingMs": 0,
+        "peakCache": 50331648,
+        "scene": "env_poulailler",
+        "cacheBytes": 50331648,
+        "ms": 241
+      },
+      {
+        "ranges": 0,
+        "bytes": 0,
+        "blockingMs": 0,
+        "peakCache": 50331648,
+        "scene": "env_etable",
+        "cacheBytes": 50331648,
+        "ms": 288
+      },
+      {
+        "ranges": 0,
+        "bytes": 0,
+        "blockingMs": 0,
+        "peakCache": 50331648,
+        "scene": "env_ecurie",
+        "cacheBytes": 50331648,
+        "ms": 211
+      },
+      {
+        "ranges": 0,
+        "bytes": 0,
+        "blockingMs": 0,
+        "peakCache": 50331648,
+        "scene": "env_etable",
+        "cacheBytes": 50331648,
+        "ms": 270
+      },
+      {
+        "ranges": 0,
+        "bytes": 0,
+        "blockingMs": 0,
+        "peakCache": 50331648,
+        "scene": "env_poulailler",
+        "cacheBytes": 50331648,
+        "ms": 261
+      },
+      {
+        "ranges": 0,
+        "bytes": 0,
+        "blockingMs": 0,
+        "peakCache": 50331648,
+        "scene": "labyrinth",
+        "cacheBytes": 50331648,
+        "ms": 257
+      },
+      {
+        "ranges": 0,
+        "bytes": 0,
+        "blockingMs": 0,
+        "peakCache": 50331648,
+        "scene": "envir_maison_lac",
+        "cacheBytes": 50331648,
+        "ms": 329
+      }
+    ],
+    "errors": [],
+    "chrome": "158.0.8127.125",
+    "android": "16",
+    "abi": "x86_64",
+    "chooser": {
+      "width": 411,
+      "height": 834,
+      "dpr": 2.625,
+      "screenHeight": 915,
+      "fullscreen": false
+    },
+    "logo": {
+      "width": 411,
+      "height": 834,
+      "dpr": 2.625,
+      "screenHeight": 915,
+      "fullscreen": true
+    },
+    "menuRanges": {
+      "requests": 71,
+      "bytes": 27787264
+    },
+    "engine": {
+      "sha256": "abdf7e2b9e8ef4636afcf800905e54e401cef65196f88ed7ffeae4e7cf210ade",
+      "renderer": "ANGLE (Google (AMD), Android Emulator OpenGL ES Translator (AMD Radeon RX 6700 XT (radeonsi navi22 ACO DRM 3.64 7.3.8-300.fc45.x86_64)), OpenGL ES 3.1)"
+    },
+    "save": {
+      "ranges": 3,
+      "bytes": 655360,
+      "blockingMs": 119,
+      "peakCache": 50331648,
+      "scene": "envir_maison_lac",
+      "cacheBytes": 50331648,
+      "ms": 1754
+    },
+    "network": {
+      "requests": 357,
+      "bytes": 139460608
+    },
+    "passed": true,
+    "meanMs": 273.25,
+    "blockingReads": 0
+  }
+}
