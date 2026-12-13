@@ -1037,6 +1037,26 @@ export function installDirectX(m, h) {
     "jardin",
     "labyrinth",
   ]);
+  function skipHiddenWorld() {
+    // GLI 0x46c310 gives its caller a draw flag through argument 4. Only
+    // recognize the world pass at 0x44e229, never HUDs or loading pages.
+    // Verify both return PCs, the viewport and the caller's stack local.
+    const sp = m.esp;
+    if (read(sp) !== 0x46c453 || read(sp + 0x98) !== 0x44e22e ||
+        read(sp + 0xa4) !== 0x71ca24 || read(sp + 0xa8) !== sp + 0xb8 ||
+        read(sp + 0xb8) !== 1) return;
+    // Extra object and construction passes can change selection state.
+    if (u8[0x5e3f84] || read(0x6e3f38)) return;
+    // The native AI, camera and dynamics have already run. Let the original
+    // draw gate at 0x44e274 omit the sector traversal and projection for
+    // this invisible tick, retaining the animation and particle updates.
+    put(sp + 0xb8, 0);
+    m.withNativeContext(() => {
+      m.call(0x4ac680, []);
+      const particles = read(0x71eda8);
+      if (particles) m.call(0x41ea10, [particles]);
+    });
+  }
   // Loading pages can arrive entirely through DirectDraw, before BeginScene.
   renderer.currentMotor = () => m.u8[0x71c340];
   const updateProjection = () => {
@@ -1048,8 +1068,11 @@ export function installDirectX(m, h) {
     const menuScene = scene === "bkgd";
     const menu = activeScene && menuScene;
     const intro = activeScene && scene === "env_intro";
-    const world = menu || ((activeScene || motor === 0x10 || motor === 0x11) && playableMaps.has(scene));
     const width = renderer.width || mode.width, height = renderer.height || mode.height;
+    // In portrait, open the live story camera vertically. The original
+    // horizontal field of view and every actor in the shot stay in frame.
+    const world = menu || (intro && width < height) ||
+      ((activeScene || motor === 0x10 || motor === 0x11) && playableMaps.has(scene));
     const worldWidth = renderer.worldWidth(width, height, menu);
     const aspect = worldWidth / height;
     const original = mode.width / mode.height;
@@ -1113,6 +1136,7 @@ export function installDirectX(m, h) {
       () => {
         renderer.ensureSize();
         updateProjection();
+        if (h.cutscenes?.steppingStory) skipHiddenWorld();
         return OK;
       },
     ],

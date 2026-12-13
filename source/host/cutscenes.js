@@ -46,7 +46,10 @@ export function installCutscenes(m, h) {
     speed = next;
     h.nowMs = () => guestTime(wallTime());
     h.clearAudio?.();
-    h.setPCMPlaybackRate?.(speed);
+    // The story clock advances in fixed ticks and its speech is completed
+    // separately. Keep the background mixer at real time so a slower phone
+    // doesn't decode extra seconds of music for every hidden scene.
+    h.setPCMPlaybackRate?.(steppingStory ? 1 : speed);
   }
   function inLevel(scene) {
     const rows = sequences[scene];

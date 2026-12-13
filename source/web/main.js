@@ -11,7 +11,7 @@ const preferred=navigator.languages?.map(s=>s.toLowerCase().startsWith('pt')?'pt
 let lang=read('language',preferred);if(!languages[lang])lang=preferred;
 let settings=read('display',{resolution:'auto',scale:100,msaa:0});
 let worker=null,context=null,nextAudio=0,sources=new Set(),session=0,scene='',closeOK=null;
-let workerReady=false,saveFailed=false;
+let workerReady=false,warmWorker=null;
 const skipInput=new CutsceneSkipInput(token=>{
   if(token==='logo')engine(session);else send('skip',{token});
 });
@@ -70,7 +70,23 @@ for(const [k,l] of Object.entries(languages)){
 }
 for(let n=25;n<=200;n+=25)$('scale').add(new Option(n+'%',n));
 localized();
-function status(msg){$('status').textContent=msg;$('status').hidden=!msg;}
+let loadingTimer;
+function status(msg,loading=false){
+  clearTimeout(loadingTimer);loadingTimer=undefined;
+  const label=$('status');
+  label.classList.toggle('loading',loading);
+  label.hidden=!msg;
+  label.textContent=msg;
+}
+function beginLoading(){
+  // Keep short skips free of flashes. A worker can be occupied loading the
+  // next scene, so both this delay and the animation belong to the page.
+  if(loadingTimer!==undefined || !$('status').hidden)return;
+  loadingTimer=setTimeout(()=>status(languages[lang].loading,true),180);
+}
+function finishLoading(){
+  if(loadingTimer!==undefined || $('status').classList.contains('loading'))status('');
+}
 function send(kind,data={}){worker?.postMessage({kind,...data});}
 let rearmPad=false;
 const gameKeySources=new Map();
@@ -180,6 +196,7 @@ function audio({bytes,rate,channels,bits}){
   sources.add(src);src.onended=()=>sources.delete(src);
 }
 function report(e){
+  cancelWarmWorker();
   const message=e?languages[lang].failed+'\n'+e:languages[lang].failed;
   diagnostics.errors.push(String(e||message));status(message);console.error(e||message);
 }
@@ -191,7 +208,9 @@ function got(d){
     case 'closeFailed':closeOK?.(d.message);break;
     case 'audio':audio(d);break;
     case 'clearAudio':stopSound();break;
-    case 'present':diagnostics.frames=d.frames;diagnostics.intervals.push(...d.intervals);if(diagnostics.intervals.length>18000)diagnostics.intervals.splice(0,9000);if(!saveFailed)status('');break;
+    case 'skipStarted':beginLoading();break;
+    case 'skipFinished':finishLoading();break;
+    case 'present':diagnostics.frames=d.frames;diagnostics.intervals.push(...d.intervals);if(diagnostics.intervals.length>18000)diagnostics.intervals.splice(0,9000);break;
     case 'scene':releaseStick();diagnostics.scene=d.scene;break;
     case 'activity':$('player').dataset.activity=d.activity;break;
     case 'notebook':notebook(d);break;
@@ -220,15 +239,47 @@ function windowEngine(canvas){
   $('player').append(frame);
   return target;
 }
+function makeWorker(){return new Worker(new URL('./worker.js',import.meta.url),{type:'module'});}
+function edition(){return {locale:lang,base:base.href,forceFallback:debug&&params.has('asyncify')};}
+function cancelWarmWorker(){
+  warmWorker?.target.terminate();
+  warmWorker=null;
+}
+function warmEngine(){
+  if(!HTMLCanvasElement.prototype.transferControlToOffscreen)return;
+  // Start loading the selected edition while the original logo plays. No
+  // canvas, controls or game loop are handed over until engine() runs.
+  try{
+    const warm=warmWorker={target:makeWorker(),ready:false};
+    warm.target.onmessage=({data})=>{
+      if(warmWorker!==warm)return;
+      if(data.kind==='ready')warm.ready=true;
+      if(data.kind==='error')cancelWarmWorker();
+    };
+    warm.target.onerror=event=>{
+      if(warmWorker!==warm)return;
+      event.preventDefault();
+      cancelWarmWorker();
+    };
+    warm.target.postMessage({kind:'warm',...edition()});
+  }catch{cancelWarmWorker();} // Normal launch can retry when the logo ends.
+}
 function engine(id,requireWindow=false){
   if(id!==session||worker)return;
   const video=$('logo');video.onended=null;video.onerror=null;video.pause();video.hidden=true;showScene(null);
-  status(languages[lang].loading);$('player').classList.add('playing');
+  beginLoading();$('player').classList.add('playing');
   const c=document.createElement('canvas');c.tabIndex=0;$('stage').replaceChildren(c);
   try{
     const surface=!requireWindow && c.transferControlToOffscreen?.();
-    const target=surface ? new Worker(new URL('./worker.js',import.meta.url),{type:'module'}) : windowEngine(c);
+    if(!surface)cancelWarmWorker();
+    const warm=warmWorker;
+    warmWorker=null;
+    const target=surface ? warm?.target || makeWorker() : windowEngine(c);
     worker=target;workerReady=false;
+    const open=()=>{
+      target.postMessage({kind:'open',...edition(),touchEnabled,gamepadSupported:touchEnabled || typeof navigator.getGamepads==='function' || navigator.maxTouchPoints>0,canvas:surface,debug,traceCalls:params.has('calls'),...size()},surface?[surface]:[]);
+      workerReady=true;
+    };
     target.onerror=e=>{
       if(worker!==target||session!==id)return;
       if(!workerReady){target.terminate();worker=null;}
@@ -242,11 +293,10 @@ function engine(id,requireWindow=false){
         engine(id,true);
         return;
       }
-      if(data.kind==='ready'){
-        target.postMessage({kind:'open',touchEnabled,gamepadSupported:touchEnabled || typeof navigator.getGamepads==='function' || navigator.maxTouchPoints>0,locale:lang,canvas:surface,base:base.href,debug,forceFallback:debug&&params.has('asyncify'),traceCalls:params.has('calls'),...size()},surface?[surface]:[]);
-        workerReady=true;
-      }else got(data);
+      if(data.kind==='ready')open();
+      else got(data);
     };
+    if(warm?.ready)open();
     c.focus();
   }catch(error){report(error.message);}
 }
@@ -267,28 +317,37 @@ async function start(event){
       $('activate').hidden=false;
       $('activate').focus();
     }
-    await output.resume();
+    const resumed=output.resume();
+    // Chrome needs the Play gesture for fullscreen. Request it on the page
+    // so the movie, skippable 3D introduction and controls stay together.
+    if(event?.isTrusted && touchEnabled && innerWidth<innerHeight &&
+       !fullscreenButton.hidden && !document.fullscreenElement && !document.webkitFullscreenElement)
+      toggleFullscreen();
+    await resumed;
     if(id!==session)return;
     $('activate').hidden=true;
     const video=$('logo');video.src=new URL('media/logo.mp4',base);video.hidden=false;showScene('logo');
     video.onended=()=>engine(id);video.onerror=()=>report(video.error?.message||'Video');
+    warmEngine();
     await video.play();
   }catch(e){if(id===session&&!worker)report(e.message);}
 }
 async function chooser(){
   if($('switch').disabled)return;
   $('switch').disabled=true;
+  cancelWarmWorker();
+  finishLoading();
   release();stopSound();
   if(worker && workerReady){
     const closeError=await new Promise(resolve=>{closeOK=resolve;worker.postMessage({kind:'close'});});
     closeOK=null;
     if(closeError){
-      saveFailed=true;status(languages[lang].saveFailed+'\n'+closeError);
+      status(languages[lang].saveFailed+'\n'+closeError);
       $('switch').disabled=false;
       return;
     }
   }
-  ++session;worker?.terminate();worker=null;workerReady=false;saveFailed=false;
+  ++session;worker?.terminate();worker=null;workerReady=false;
   $('activate').hidden=true;
   notebook({name:null});
   delete $('player').dataset.activity;
@@ -305,14 +364,15 @@ const requestFullscreen=fullscreenRoot.requestFullscreen || fullscreenRoot.webki
 const exitFullscreen=document.exitFullscreen || document.webkitExitFullscreen;
 fullscreenButton.hidden=!(document.fullscreenEnabled ?? document.webkitFullscreenEnabled) ||
   !requestFullscreen || !exitFullscreen;
-fullscreenButton.onclick=async()=>{
+async function toggleFullscreen(){
   try {
     if(document.fullscreenElement || document.webkitFullscreenElement) await exitFullscreen.call(document);
-    else await requestFullscreen.call(fullscreenRoot);
+    else await requestFullscreen.call(fullscreenRoot,{navigationUI:'hide'});
   } catch(error) {
     console.warn('Fullscreen change failed',error);
   }
-};
+}
+fullscreenButton.onclick=toggleFullscreen;
 function updateDisplayPanel(){
   const actual=diagnostics.graphics,field=$('msaa');
   field.disabled=!actual;

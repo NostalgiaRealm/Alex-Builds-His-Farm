@@ -1,5 +1,68 @@
 # Mobile performance
 
+## Mobile skip timings, 13 December 2026
+
+The [before and after runs](../evidence/performance/skip-speed/android.json) used portrait touch input in Chrome 158.0.8127.125 on the Android 16 x86-64 emulator with host RX 6700 XT graphics. Each run used a fresh loopback origin. Times are the means of two runs per build without artificial network delay, measured from the worker receiving the open or skip command to its first active frame in the destination. They exclude input delivery, worker creation and display latency. Blocking reads count synchronous pack requests within that interval. Other reads can happen in the background.
+
+| Transition | Before | Updated | Blocking reads before → updated |
+| --- | ---: | ---: | ---: |
+| Logo to menu | 1,966 ms | 507 ms | 148 → 1 |
+| 3D introduction to lake | 785 ms | 405 ms | 156 → 1 |
+| Family conversation to Oscar prompt | 1,374 ms | 335 ms | 5 → 0 |
+
+With 35 ms added to every pack range response, both pairs of runs reduced blocking reads for the intro from 156 to one. The first pair experienced heavy host contention, including a slower logo transition on the updated build. In the repeat pair the intro transition took 6.53 s before and 0.66 s after. Slow connections can still delay a skip if the next scene has yet to finish downloading. The emulator results do not predict performance on a specific ARM phone.
+
+To check the loading paths, run `npm run serve` and then `node tools/checks/performance/skip-load.mjs` in another terminal. It selects a language, skips the logo after 250 ms of playback, enters a new name, then taps Skip about 350 ms after the button appears in each of the next two scenes. It checks the asset pages read, the 48 MiB cache bound and the return to normal speed for [all six languages](../evidence/performance/skip-speed/languages.json). This desktop Chrome check times the tap through the worker's completion message with request interception enabled. Its timings use a different clock interval from the Android measurements.
+
+The [public HTTPS check](../evidence/performance/skip-speed/live.json) used a fresh portrait touch session in desktop Chrome. It exercised the Dutch skips and Oscar interaction, then switched to English and verified menu audio buffers. [Skip behavior and placement checks](cinematic-completion.md#mobile-skip-and-loading-behavior)
+
+## Android Chrome, 13 December 2026
+
+Chrome 158.0.8127.125 ran the English lakeside save in an Android 16 x86-64 emulator with a host RX 6700 XT. These are native game presentations recorded in the worker, measured on the same seven touch-stick movements. Both runs used Auto at 100%, 411 × 834 CSS pixels, DPR 2.625, a 1079 × 2189 framebuffer, MSAA Off and the same Wasm image. No CPU throttle was applied to the emulator. These measurements do not predict the graphics throughput or thermal behavior of a physical ARM phone.
+
+| Lakeside walk | Duration | FPS | Minimum frames in 1 s | p50 / p95 / p99 intervals | Requests to load the lake |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [Previous build](../evidence/performance/android-chrome/before.json) | 12.76 s | 48.66 | 48 | 20.6 / 21.4 / 21.8 ms | 450 |
+| [Updated build](../evidence/performance/android-chrome/walk.json) | 12.67 s | 59.85 | 57 | 16.6 / 17.4 / 17.7 ms | 316 |
+
+Chrome spent about 4.1 ms in a nested timer when the game had less than 1 ms left to wait. The live 3D loop now yields a browser task in that case and for the native frame limiter's `Sleep(0)`. Positive native sleeps still use timers. The pause menu and notebook retain their previous polling cadence. The two runs delivered 282,480 and 280,060 PCM frames respectively, about 22,100 per second. Both resumed from pause.
+
+The renderer copies consecutive triangle lists under matching state into a reusable 64 KiB buffer. In a separate two-second sample after walking, 13,742 native submissions took 8,030 WebGL draws. The two most common texture modulation modes bypass the general combiner. The [renderer check](../tools/checks/renderer-stream.mjs) compares the pixels with individual draw calls and generic modulation, including a retained frame and save readback. The game keeps its front buffer through skips. Asset reads combine adjacent missing pages within one pack, up to 1 MiB per request. Both lake runs transferred 58,982,400 bytes. The cache limit remains 48 MiB.
+
+The [portrait story check](../evidence/performance/android-chrome/intro.json) measures the picture above, within and below the former cinematic bars and checks presentation after skipping to the lake. Attaching the debugger before tapping Play can keep Chrome's address bar visible even when the document reports fullscreen. In a [separate Android launch](../evidence/performance/android-chrome/fullscreen.json), tapping Play before attaching the debugger yielded a 411 × 914 viewport and a 1079 × 2399 framebuffer. The original logo keeps its aspect ratio.
+
+### Desktop 8× check of the deployed code
+
+The final local build ran the two standard English sequences in Chrome 159.0.8154.58 with the usual 8× page and worker CPU limits, 800 × 360 CSS viewport, DPR 2, Auto at 100%, 1600 × 720 framebuffer and MSAA Off. The WebAssembly digest matches the [public copy](../evidence/public/hosted.json). The minimum counts presentations in every complete sliding one-second window.
+
+| Sequence | Duration | FPS | Minimum frames in 1 s | p50 / p95 / p99 intervals |
+| --- | ---: | ---: | ---: | ---: |
+| [Walking and turning](../evidence/performance/android-chrome/throttle-walk.json) | 27.41 s | 52.57 | 41 | 17.8 / 26.0 / 30.4 ms |
+| Space after walking | 3.32 s | 57.31 | 56 | 17.2 / 21.3 / 24.6 ms |
+| [Approach Oscar](../evidence/performance/android-chrome/throttle-tutorial.json) | 8.19 s | 49.91 | 43 | 21.0 / 26.1 / 30.4 ms |
+| Select Oscar | 3.41 s | 50.76 | 48 | 19.7 / 25.9 / 29.5 ms |
+
+These runs cleared the 30 FPS target. Earlier development runs varied with concurrent machine workloads. One throttled walk averaged 28.34 FPS with a low of 15 in one second. The Linux test controller suspends and resumes the worker many times per frame. The final measurements used the default scheduler and unchanged throttle settings. [Walk timestamps](../evidence/performance/android-chrome/throttle-walk-frames.json) · [Tutorial timestamps](../evidence/performance/android-chrome/throttle-tutorial-frames.json)
+
+### Repeat on an Android test device
+
+Run `npm run serve` and use a connected debugging device with Chrome. Set `ANDROID_SERIAL` if more than one device is connected. Use two unused loopback ports for the save fixture and the new game. The check opens its own Chrome tab, writes only to the loopback game origin and closes that tab. Keep the emulator or phone in portrait with Chrome in the foreground. Use an unused debugging port for the forward and set `ALEX_CDP` to its HTTP address if changing it.
+
+```sh
+adb forward --no-rebind tcp:9222 localabstract:chrome_devtools_remote
+adb reverse --no-rebind tcp:4344 tcp:4197
+adb reverse --no-rebind tcp:4345 tcp:4197
+ALEX_URL=http://127.0.0.1:4344/playmobil_alex/ node tools/checks/performance/android.mjs
+ALEX_URL=http://127.0.0.1:4345/playmobil_alex/ node tools/checks/performance/android.mjs --intro
+adb reverse --remove tcp:4344
+adb reverse --remove tcp:4345
+adb forward --remove tcp:9222
+```
+
+The [device check](../tools/checks/performance/android.mjs) writes the report, screenshots and unrounded frame timestamps to `work/android/walk/` or `work/android/intro/`. Use `ALEX_CHECK_OUT` to choose another directory. The [asset range check](../tools/checks/vfs-ranges.mjs) covers cache hits, eviction, short responses and chunk boundaries.
+
+## Earlier desktop CPU throttle measurements
+
 The English lakeside activity ran at **44.76 FPS** during 27.393 seconds of player-controlled walking and turning. Each complete one-second window contained at least 35 presentations. During the original Oscar tutorial, the approach averaged **33.85 FPS**, with at least 30 presentations in each full one-second window. Both checks ran the recompiled game in Chrome on 9 December 2026.
 
 | English lakeside sequence | Frames | Duration | FPS | Minimum frames in 1 s | p50 / p95 / p99 frame time |

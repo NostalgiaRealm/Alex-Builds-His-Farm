@@ -76,6 +76,17 @@ export function installThreads(m,h) {
   api('SuspendThread',1,id=>{const t=get(id);return t ? t.suspended++ : bad(6,-1);});
   api('ResumeThread',1,id=>{const t=get(id);if(!t)return bad(6,-1);const prev=t.suspended;t.suspended=Math.max(0,prev-1);wake();return prev;});
   api('Sleep',1,ms=>{
+    if(u32[m.esp>>>2]===0x431439 && u8[0x71c340]===9){
+      // The HUD limiter at 0x431433 waits for the next visible image.
+      // Hidden story ticks already yield at EXEFRAMEEVT and take exactly
+      // 25 guest milliseconds, independent of the screen refresh rate.
+      if(h.cutscenes?.steppingStory)return 0;
+      // Keep fractional waits rounded to Sleep(0) off the nested timer.
+      if(!ms){
+        const thread=park();
+        return new Promise(resolve=>queueFrame(()=>enqueue(thread,()=>resolve(0))));
+      }
+    }
     const rate = ms !== 0xffffffff && h.cutscenes?.steppingStory ? h.cutscenes.speed : 1;
     return wait(()=>null,Math.max(1,ms / rate),0);
   });
@@ -96,18 +107,23 @@ export function installThreads(m,h) {
   for(const [fn,set] of [['SetEvent',true],['ResetEvent',false],['PulseEvent',true]]) api(fn,1,id=>{const o=get(id);if(o?.type!=='event')return bad();o.set=set;signal();if(fn==='PulseEvent')o.set=false;return 1;});
   function can(o,tid){switch(o.type){case 'thread':return o.dead;case 'mutex':return !o.owner||o.owner===tid;case 'sem':return o.count>0;case 'event':return o.set;default:return false;}}
   function consume(o,tid){if(o.type==='mutex'){o.owner=tid;o.depth++;}if(o.type==='event'&&!o.manual)o.set=false;if(o.type==='sem')o.count--;}
-  let storyFrames, frameThread;
+  let frameTasks, frameThread;
   const pendingFrames = [];
-  function scheduleFrame(callback, delay) {
-    if (!h.cutscenes?.steppingStory) {setTimeout(callback, delay);return;}
-    // Queue an offscreen motor tick as a browser task. This also yields to
-    // audio callbacks, other native threads and worker messages between ticks.
-    if (!storyFrames) {
-      storyFrames = new MessageChannel();
-      storyFrames.port1.onmessage = () => pendingFrames.shift()();
+  function queueFrame(callback) {
+    // A task boundary lets audio, input and other native threads run. A
+    // microtask here could starve the browser when the renderer is behind.
+    if (!frameTasks) {
+      frameTasks = new MessageChannel();
+      frameTasks.port1.onmessage = () => pendingFrames.shift()();
     }
     pendingFrames.push(callback);
-    storyFrames.port2.postMessage(null);
+    frameTasks.port2.postMessage(null);
+  }
+  function scheduleFrame(callback, delay) {
+    // Only the live 3D motor uses the faster cadence. The pause menu and
+    // notebook count input polls when repeating a held direction.
+    if(h.cutscenes?.steppingStory || (u8[0x71c340]===9 && delay<1))queueFrame(callback);
+    else setTimeout(callback,Math.max(1,delay));
   }
   function objects(ids,all,timeout) {
     const os=ids.map(get),tid=active.id;
@@ -126,13 +142,18 @@ export function installThreads(m,h) {
       (u8[0x71c340]===0x2a || (u8[0x71c340]===0x29 && u8[0x5e17f0]));
     if(frameWait || bookPoll){
       h.frameBoundary?.();
-      const elapsed=performance.now()-(h.frameTime||0), delay=Math.max(1,h.frameInterval-elapsed);
+      const elapsed=performance.now()-(h.frameTime||0), delay=h.frameInterval-elapsed;
       const thread=park();
       return new Promise(resolve=>scheduleFrame(()=>{
-        enqueue(thread,()=>{
+        const resume=()=>enqueue(thread,()=>{
           h.frameTime=performance.now();
           resolve(wait(test,timeout));
         });
+        // An early intro skip may beat the outstanding lake range reads.
+        // Let those finish before the guest enters synchronous Win32 I/O.
+        const load=h.pendingSceneLoad;
+        if(load){h.pendingSceneLoad=null;load.then(resume);}
+        else resume();
       },delay));
     }
     return wait(test,timeout);

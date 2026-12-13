@@ -111,8 +111,16 @@ try {
       const {h,m}=alex, word=p=>m.u32[p>>>2], base=word(word(0x7f8560+17*4)+16);
       const waitingForOscar=()=>word(base+0x17da0+4)===base+0x13f28 &&
         word(base+0x17da0+8)===base+0x5630 && Boolean(m.u8[base+0x17da0+0x21]);
-      const record=self.lakeSkip={requests:0,intermediateFrames:0,intermediateAudioBuffers:0};
+      const record=self.lakeSkip={requests:0,intermediateFrames:0,intermediateAudioBuffers:0,
+        hiddenTicks:0,hiddenDraws:0};
       const request=h.cutscenes.request, present=h.onPresent, audio=h.audio, frame=h.frameBoundary;
+      // DrawPrimitive reaches this entry even when the WebGL renderer is
+      // muted. Count the native submissions, not just visible presents.
+      const draw=h.graphics.draw;
+      h.graphics.draw=function(...args) {
+        if(h.cutscenes.steppingStory)record.hiddenDraws++;
+        return draw.apply(this,args);
+      };
       const observing=()=>record.started!==undefined && record.ended===undefined && !waitingForOscar();
       h.cutscenes.request=function(token) {
         record.requests++;
@@ -129,9 +137,12 @@ try {
         return audio.apply(this,args);
       };
       h.frameBoundary=function(...args) {
+        if(h.cutscenes.steppingStory)record.hiddenTicks++;
         const result=frame.apply(this,args);
-        if(record.started!==undefined && record.ended===undefined && waitingForOscar())
+        if(record.started!==undefined && record.ended===undefined && waitingForOscar()) {
+          h.graphics.draw=draw;
           record.ended=performance.now();
+        }
         return result;
       };
     });
@@ -144,6 +155,8 @@ try {
     assert.equal(report.firstViewSkip.accepted,true);
     assert.equal(report.firstViewSkip.intermediateFrames,0,'Skipped pictures reached the display');
     assert.equal(report.firstViewSkip.intermediateAudioBuffers,0,'Skipped audio reached the speakers');
+    assert.ok(report.firstViewSkip.hiddenDraws<report.firstViewSkip.hiddenTicks,
+      'Invisible world geometry was still submitted during the lake skip');
     assert.ok(report.firstViewSkip.elapsedMs < 1500,'First-view story skip took '+report.firstViewSkip.elapsedMs+' ms');
     assert.deepEqual(report.firstViewSkip.heldScans,[]);
     assert.equal(ready.behavior,0x5630);

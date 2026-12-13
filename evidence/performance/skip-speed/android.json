@@ -1,0 +1,131 @@
+{
+  "platform": "Android 16 x86_64 emulator, Chrome 158.0.8127.125, host RX 6700 XT",
+  "origin": "Fresh ADB loopback port per run, portrait, touch",
+  "interval": "Worker open or skip handler to first draw in the active destination scene (state 9). Excludes browser event delivery and screen scanout.",
+  "blockingRanges": "Synchronous pack range reads during the measured interval. Background requests are excluded.",
+  "loopback": {
+    "before": [
+      {
+        "logoToMenu": {
+          "ms": 2004.8,
+          "blockingRanges": 148
+        },
+        "introToLake": {
+          "ms": 802.2,
+          "blockingRanges": 156
+        },
+        "lakeConversation": {
+          "ms": 1379.8,
+          "blockingRanges": 5
+        }
+      },
+      {
+        "logoToMenu": {
+          "ms": 1928.1,
+          "blockingRanges": 148
+        },
+        "introToLake": {
+          "ms": 768.1,
+          "blockingRanges": 156
+        },
+        "lakeConversation": {
+          "ms": 1367.9,
+          "blockingRanges": 5
+        }
+      }
+    ],
+    "after": [
+      {
+        "logoToMenu": {
+          "ms": 482.2,
+          "blockingRanges": 1
+        },
+        "introToLake": {
+          "ms": 415.7,
+          "blockingRanges": 1
+        },
+        "lakeConversation": {
+          "ms": 330.7,
+          "blockingRanges": 0
+        }
+      },
+      {
+        "logoToMenu": {
+          "ms": 532.7,
+          "blockingRanges": 1
+        },
+        "introToLake": {
+          "ms": 395.2,
+          "blockingRanges": 1
+        },
+        "lakeConversation": {
+          "ms": 339.7,
+          "blockingRanges": 0
+        }
+      }
+    ]
+  },
+  "extra35msPerPackRange": {
+    "conditions": "The first pair ran during heavy, variable host load. Use range counts rather than elapsed times to compare that pair.",
+    "before": [
+      {
+        "logoToMenu": {
+          "ms": 7317.7,
+          "blockingRanges": 148
+        },
+        "introToLake": {
+          "ms": 31940.5,
+          "blockingRanges": 156
+        },
+        "lakeConversation": {
+          "ms": 15724.8,
+          "blockingRanges": 26
+        }
+      },
+      {
+        "logoToMenu": {
+          "ms": 7559.2,
+          "blockingRanges": 148
+        },
+        "introToLake": {
+          "ms": 6532.3,
+          "blockingRanges": 156
+        },
+        "lakeConversation": {
+          "ms": 1504.9,
+          "blockingRanges": 5
+        }
+      }
+    ],
+    "after": [
+      {
+        "logoToMenu": {
+          "ms": 8339.3,
+          "blockingRanges": 1
+        },
+        "introToLake": {
+          "ms": 616.9,
+          "blockingRanges": 1
+        },
+        "lakeConversation": {
+          "ms": 414.9,
+          "blockingRanges": 0
+        }
+      },
+      {
+        "logoToMenu": {
+          "ms": 1172.8,
+          "blockingRanges": 1
+        },
+        "introToLake": {
+          "ms": 662.0,
+          "blockingRanges": 1
+        },
+        "lakeConversation": {
+          "ms": 347.7,
+          "blockingRanges": 0
+        }
+      }
+    ]
+  }
+}

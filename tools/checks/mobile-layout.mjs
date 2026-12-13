@@ -114,6 +114,18 @@ try {
   }
   await page.locator('#options input[value="pt-BR"] + span').tap();
   await page.locator('#play').tap();
+  // The final chooser layout is a portrait phone. Keep the whole document
+  // fullscreen so Skip and the toolbar remain available over the video.
+  await page.waitForFunction(()=>document.fullscreenElement===document.documentElement);
+  await page.waitForFunction(()=>document.querySelector('#logo').currentTime>0);
+  report.portraitMovie=await page.locator('#logo').evaluate(video=>{
+    const box=video.getBoundingClientRect();
+    return {fullViewport:box.width===innerWidth && box.height===innerHeight,
+      fit:getComputedStyle(video).objectFit,portrait:innerWidth<innerHeight};
+  });
+  assert.deepEqual(report.portraitMovie,{fullViewport:true,fit:'contain',portrait:true});
+  await page.locator('#fullscreen').tap();
+  await page.waitForFunction(()=>!document.fullscreenElement);
   await page.locator('#skip').tap();
   await page.waitForFunction(()=>window.alexDiagnostics?.traces.some(t=>t.scene==='bkgd' && t.state===9 && t.native?.[4846080]>30),null,{timeout:90000});
   await page.locator('#use').waitFor();
@@ -174,6 +186,8 @@ try {
   });
   await blocked.goto(url.href);await blocked.locator('#play').tap();
   report.fullscreenPolicy=await blocked.evaluate(()=>({enabled:document.fullscreenEnabled,visible:document.querySelector('#fullscreen').getClientRects().length>0}));
+  await blocked.waitForFunction(()=>document.querySelector('#logo').currentTime>0);
+  assert.ok(await blocked.locator('#skip').isVisible());
   if(report.fullscreenPolicy.enabled || report.fullscreenPolicy.visible) report.failures.push(report.fullscreenPolicy);
   assert.deepEqual(report.failures,[],'A mobile touch target was clipped, obscured, unsupported or too small');
   assert.deepEqual(report.errors,[]);

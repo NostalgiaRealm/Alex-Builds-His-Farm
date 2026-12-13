@@ -1,7 +1,7 @@
 {
   "url": "https://games.nostalgiarealm.com/playmobil_alex/",
-  "files_matched_on_server": 145,
-  "total_bytes": 927352541,
+  "files_matched_on_server": 146,
+  "total_bytes": 927372115,
   "public_files": {
     "index.html": {
       "sha256": "be3ace3a0e2ac39c8e7aa043084e80265b65a58c5e57a8f93435fd924d0e074c",
@@ -28,6 +28,26 @@
       "bytes": 340023,
       "mime": "application/json"
     },
+    "src/host/load-ranges.js": {
+      "sha256": "ac761810ca73575f5e75e8d11d91d7526104e57c489380cf614a0d7ebcf91a44",
+      "bytes": 5969,
+      "mime": "application/javascript"
+    },
+    "src/host/audio.js": {
+      "sha256": "2a31d69730e7cf1a83b00689a6fa961f5efa05245dd3d887c1c83a0197cf5126",
+      "bytes": 4002,
+      "mime": "application/javascript"
+    },
+    "src/host/machine.js": {
+      "sha256": "56321f11832dabb86ce23bd220e90e1a873915ad972d1db1a67edf600f15d3cc",
+      "bytes": 11457,
+      "mime": "application/javascript"
+    },
+    "src/host/vfs.js": {
+      "sha256": "dfaa647eff3af286b19e3c5467fce5152039c1ace909ded54033ec6f56a29303",
+      "bytes": 15475,
+      "mime": "application/javascript"
+    },
     "src/host/kernel32.js": {
       "sha256": "11aa1cfefbba9a20d1f66f542315f699157316d35e832b7f2936e91d3fc3b2c6",
       "bytes": 22841,
@@ -39,18 +59,18 @@
       "mime": "application/javascript"
     },
     "src/host/cutscenes.js": {
-      "sha256": "91cfef71558858e47764a8490bc5e041d48096a7925120589df7a0855a209008",
-      "bytes": 11840,
+      "sha256": "e45c86fe74f60cfa4e5fb0730b2cb2632e78d7e2ddf453d9647b47a4ea7aee3e",
+      "bytes": 12080,
       "mime": "application/javascript"
     },
     "src/host/directx.js": {
-      "sha256": "d00e29d371fe4d084261d0f43ca3e6dd1db019070033afbb4c64f182b9df9d55",
-      "bytes": 41512,
+      "sha256": "feaa23c09b29625675fc9b60b526b25c2db65ee3710b6e29708146e0006cedb5",
+      "bytes": 42737,
       "mime": "application/javascript"
     },
     "src/render/d3d.js": {
-      "sha256": "f6d57dfd53bdb97850c560e6532ec3a9c20edae70a03b50eabf6c71b8d97525b",
-      "bytes": 32368,
+      "sha256": "30dffa2619989909847ece66a2b14f06a098fcd71aa58a89f29139a84d7611ae",
+      "bytes": 34523,
       "mime": "application/javascript"
     },
     "src/render/menu-sky.js": {
@@ -84,13 +104,13 @@
       "mime": "application/javascript"
     },
     "src/host/threads.js": {
-      "sha256": "5b8035d998587521ae228b0caf3dae366c2605e89148cf8d28a336d8b519cc40",
-      "bytes": 9624,
+      "sha256": "6ca5c34dc4ebbd204b1bca1ff9ddcc57efb0489b54c140c5dfed9b17c23eca06",
+      "bytes": 10665,
       "mime": "application/javascript"
     },
     "src/web/game.css": {
-      "sha256": "35aa539f327cc9cc4f64b2e0dfcf4c73fbba8a8b7ab8850270d06fb08428205e",
-      "bytes": 9899,
+      "sha256": "8f4569b6753aac8ed13f6ae30d90af7a481dbaa1b0e8891f7320031dd544a64a",
+      "bytes": 10538,
       "mime": "text/css"
     },
     "src/web/controller.css": {
@@ -114,13 +134,13 @@
       "mime": "application/javascript"
     },
     "src/web/main.js": {
-      "sha256": "4af9bb394eedbb28db200729553a8c94f461803f34850e8c23a8fcac36cf616f",
-      "bytes": 23973,
+      "sha256": "da7d3ffed55a9a5122e9556f30375a0d9508867e27ddc2944b3799550b460b3a",
+      "bytes": 26159,
       "mime": "application/javascript"
     },
     "src/web/worker.js": {
-      "sha256": "ff6f4ea76f4744d779286497f5eae571619daf309d041f121cda250ad81370df",
-      "bytes": 10100,
+      "sha256": "f2b19f9da19190a8f804372ea43ff114fba57de98c4a7f22abe8b2f1157d2732",
+      "bytes": 12281,
       "mime": "application/javascript"
     }
   },

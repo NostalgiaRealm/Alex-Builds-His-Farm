@@ -1,0 +1,172 @@
+{
+  "android": "16",
+  "abi": "x86_64",
+  "model": "sdk_gphone64_x86_64",
+  "errors": [],
+  "chrome": "158.0.8127.125",
+  "chooser": {
+    "width": 411,
+    "height": 914,
+    "dpr": 2.625,
+    "screenHeight": 915,
+    "fullscreen": true
+  },
+  "logo": {
+    "width": 411,
+    "height": 914,
+    "dpr": 2.625,
+    "screenHeight": 915,
+    "fullscreen": true
+  },
+  "menuRanges": {
+    "requests": 149,
+    "bytes": 27787264
+  },
+  "engine": {
+    "sha256": "abdf7e2b9e8ef4636afcf800905e54e401cef65196f88ed7ffeae4e7cf210ade",
+    "renderer": "ANGLE (Google (AMD), Android Emulator OpenGL ES Translator (AMD Radeon RX 6700 XT (radeonsi navi22 ACO DRM 3.64 7.3.8-300.fc45.x86_64)), OpenGL ES 3.1)"
+  },
+  "story": {
+    "width": 411,
+    "height": 914,
+    "dpr": 2.625,
+    "screenHeight": 915,
+    "fullscreen": true
+  },
+  "introPicture": [
+    0.9142857142857143,
+    1,
+    1
+  ],
+  "intro": {
+    "layout": {
+      "width": 1079,
+      "height": 2399,
+      "modeWidth": 640,
+      "worldProjectionScale": 2.9644732777262894,
+      "modeHeight": 480,
+      "samples": 0,
+      "supportedSamples": [
+        0,
+        2,
+        4
+      ],
+      "draws": 122214,
+      "vertices": 1478163,
+      "frames": 719
+    },
+    "frames": 240,
+    "durationMs": 4076.600000000093,
+    "fps": 58.872589903349485,
+    "minimum": 57,
+    "windows": 183,
+    "percentilesMs": [
+      16.699999999953434,
+      17.800000000046566,
+      20.700000000186265
+    ],
+    "start": [
+      -417.0143737792969,
+      120.77508544921875,
+      -11.54267692565918
+    ],
+    "end": [
+      -417.0143737792969,
+      120.77508544921875,
+      -11.54267692565918
+    ],
+    "pcmFrames": 91080
+  },
+  "samples": [
+    [
+      184,
+      [
+        745,
+        126656,
+        "envir_maison_lac",
+        9,
+        16,
+        0,
+        null
+      ]
+    ],
+    [
+      583,
+      [
+        745,
+        126656,
+        "envir_maison_lac",
+        9,
+        16,
+        0,
+        null
+      ]
+    ],
+    [
+      1052,
+      [
+        745,
+        126656,
+        "envir_maison_lac",
+        9,
+        16,
+        0,
+        null
+      ]
+    ],
+    [
+      1602,
+      [
+        753,
+        127776,
+        "envir_maison_lac",
+        9,
+        1,
+        0,
+        null
+      ]
+    ],
+    [
+      2410,
+      [
+        802,
+        134659,
+        "envir_maison_lac",
+        9,
+        1,
+        0,
+        null
+      ]
+    ],
+    [
+      3213,
+      [
+        850,
+        141427,
+        "envir_maison_lac",
+        9,
+        1,
+        0,
+        null
+      ]
+    ],
+    [
+      5103,
+      [
+        963,
+        157360,
+        "envir_maison_lac",
+        9,
+        1,
+        0,
+        null
+      ]
+    ]
+  ],
+  "lakePicture": [
+    1,
+    1,
+    1
+  ],
+  "passed": true
+}

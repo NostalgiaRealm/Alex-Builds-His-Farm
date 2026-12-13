@@ -1,0 +1,104 @@
+{
+  "tolerances": {
+    "Alex": {
+      "distance": 0.3,
+      "degrees": 8
+    },
+    "iPere_EnvMaisonLac": {
+      "distance": 0.03,
+      "degrees": 8
+    },
+    "IGrandMereExt": {
+      "distance": 0.03,
+      "degrees": 1
+    },
+    "IChien_MaisonExt": {
+      "distance": 0.2,
+      "afterSpaceDistance": 0.75,
+      "degrees": 3
+    },
+    "StdCamer": {
+      "distance": 0.25,
+      "degrees": 4
+    }
+  },
+  "deltas": {
+    "awaitingOscar": {
+      "Alex": {
+        "distance": 0.023482278813288803,
+        "degrees": 1.5278899869808706,
+        "facing": {
+          "target": "IChien_MaisonExt",
+          "reference": -1.9886508181130012,
+          "actual": -4.463487020150978,
+          "difference": 2.4748362020379773
+        }
+      },
+      "iPere_EnvMaisonLac": {
+        "distance": 0.011921677301282855,
+        "degrees": 1.7000501056046204,
+        "facing": {
+          "target": "Alex",
+          "reference": -2.1446612746531173,
+          "actual": -0.21073598888017386,
+          "difference": 1.9339252857729434
+        }
+      },
+      "IGrandMereExt": {
+        "distance": 0,
+        "degrees": 1.2074182697257333e-06
+      },
+      "IChien_MaisonExt": {
+        "distance": 0.01105740497383115,
+        "degrees": 8.537736462515939e-07,
+        "distanceOutsideNaturalIdle": 0.009903933158758418
+      },
+      "StdCamer": {
+        "distance": 0.08398622201341953,
+        "degrees": 0.4531737249692027
+      }
+    },
+    "afterSpace": {
+      "Alex": {
+        "distance": 0.023482255378535433,
+        "degrees": 0.49701987229793615
+      },
+      "iPere_EnvMaisonLac": {
+        "distance": 0.011921677301282855,
+        "degrees": 1.7000501056046204,
+        "facing": {
+          "target": "Alex",
+          "reference": -2.1446612746531173,
+          "actual": -0.21073598888017386,
+          "difference": 1.9339252857729434
+        }
+      },
+      "IGrandMereExt": {
+        "distance": 0,
+        "degrees": 1.2074182697257333e-06
+      },
+      "IChien_MaisonExt": {
+        "distance": 0.07460711220644348,
+        "degrees": 8.537736462515939e-07
+      },
+      "StdCamer": {
+        "distance": 0.08398622201341953,
+        "degrees": 0.46864420511256755
+      }
+    }
+  },
+  "failures": [],
+  "passed": true,
+  "firstViewSkip": {
+    "requests": 1,
+    "intermediateFrames": 0,
+    "intermediateAudioBuffers": 0,
+    "hiddenTicks": 512,
+    "hiddenDraws": 8,
+    "started": 4346.9000000003725,
+    "accepted": true,
+    "ended": 4631,
+    "elapsedMs": 284,
+    "heldScans": []
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "url": "https://games.nostalgiarealm.com/playmobil_alex",
+  "chrome": "159.0.8154.58",
+  "errors": [],
+  "requests": 308,
+  "walk": [],
+  "language": [
+    "nl",
+    "en"
+  ],
+  "chooser": [
+    "Nederlands",
+    "English",
+    "Français",
+    "Deutsch",
+    "Português (Brasil)",
+    "Español"
+  ],
+  "oscar": true,
+  "sessions": [
+    {
+      "frames": 527,
+      "scene": "envir_maison_lac",
+      "audio": 827,
+      "finishes": [
+        [
+          "bkgd",
+          715
+        ],
+        [
+          "envir_maison_lac",
+          384.69999999925494
+        ],
+        [
+          "envir_maison_lac",
+          311
+        ]
+      ],
+      "errors": [],
+      "closed": true
+    },
+    {
+      "frames": 139,
+      "scene": "bkgd",
+      "audio": 188,
+      "finishes": [
+        [
+          "bkgd",
+          449.6000000005588
+        ]
+      ],
+      "errors": [],
+      "closed": true
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,142 @@
+{
+  "browser": "159.0.8154.58",
+  "renderer": "ANGLE (AMD, AMD Radeon RX 6700 XT (radeonsi navi22 ACO), OpenGL ES 3.2)",
+  "scene": "envir_maison_lac",
+  "frames": 6877,
+  "elapsed": 128422,
+  "fps": 53.550014794972824,
+  "p50": 17.5,
+  "p95": 25.200000000186265,
+  "nominalThrottle": 8,
+  "throttle": "CDP page and calibrated dedicated-worker CPU time controller",
+  "unsupportedWorkerMethod": "Emulation.setCPUThrottlingRate Operation is only supported for pages, not workers",
+  "controllerLog": [
+    {
+      "stdout": "{\"ready\":true,\"renderer_pid\":118755,\"worker_tid\":118924,\"rate\":8.000000,\"run_us\":500}\n"
+    },
+    {
+      "stdout": "{\"stopped\":true,\"cycles\":38610,\"elapsed_ms\":130682.108,\"running_ms\":21550.156,\"cpu_ms\":15911.996,\"suspended_ms\":109071.221,\"failed\":false}\n"
+    },
+    {
+      "exit": 0,
+      "signal": null
+    }
+  ],
+  "graphics": {
+    "width": 1600,
+    "height": 720,
+    "modeWidth": 640,
+    "worldProjectionScale": 1,
+    "modeHeight": 480,
+    "samples": 0,
+    "supportedSamples": [
+      0,
+      2,
+      4,
+      8
+    ],
+    "draws": 0,
+    "vertices": 0,
+    "frames": 0
+  },
+  "errors": [],
+  "details": {
+    "sha256": "abdf7e2b9e8ef4636afcf800905e54e401cef65196f88ed7ffeae4e7cf210ade",
+    "layout": {
+      "width": 1600,
+      "height": 720,
+      "modeWidth": 640,
+      "worldProjectionScale": 1.6666666666666667,
+      "modeHeight": 480,
+      "samples": 0,
+      "supportedSamples": [
+        0,
+        2,
+        4,
+        8
+      ],
+      "draws": 17880,
+      "vertices": 362733,
+      "frames": 390
+    }
+  },
+  "active": {
+    "continuousMotion": {
+      "frames": 409,
+      "durationMs": 8194.400000000373,
+      "fps": 49.91213511666277,
+      "oneSecondWindows": {
+        "minimum": 43,
+        "windows": 357
+      },
+      "p50Ms": 21,
+      "p95Ms": 26.09999999962747,
+      "p99Ms": 30.399999999441206,
+      "startPosition": [
+        54.89976119995117,
+        14.678190231323242,
+        -6.915844440460205
+      ],
+      "endPosition": [
+        42.10226058959961,
+        4.1064677238464355,
+        -1.7814682722091675
+      ]
+    },
+    "selection": {
+      "frames": 173,
+      "durationMs": 3408.399999999441,
+      "fps": 50.756953409232594,
+      "oneSecondWindows": {
+        "minimum": 48,
+        "windows": 122
+      },
+      "p50Ms": 19.700000000186265,
+      "p95Ms": 25.90000000037253,
+      "p99Ms": 29.5,
+      "startPosition": [
+        42.10226058959961,
+        4.1064677238464355,
+        -1.7814682722091675
+      ],
+      "endPosition": [
+        42.10226058959961,
+        4.1064677238464355,
+        -1.7814682722091675
+      ]
+    },
+    "voicePaths": [
+      {
+        "kind": "read",
+        "path": "C:\\UbiSoft\\Alex\\gamedata\\world\\sound\\english\\alxxxx06.mpu",
+        "position": 0,
+        "count": 4096,
+        "scene": "envir_maison_lac",
+        "time": 120536.60000000056
+      }
+    ]
+  },
+  "exact": {
+    "frames": 6887,
+    "durationMs": 128336.09999999963,
+    "fps": 53.66377815751001,
+    "oneSecondWindows": {
+      "minimum": 42,
+      "windows": 6833
+    },
+    "p50Ms": 17.5,
+    "p95Ms": 25.100000000558794,
+    "p99Ms": 29.09999999962747,
+    "startPosition": [
+      54.921443939208984,
+      14.66698169708252,
+      -6.915964126586914
+    ],
+    "endPosition": [
+      42.10226058959961,
+      4.1064677238464355,
+      -1.7814682722091675
+    ]
+  },
+  "top": []
+}

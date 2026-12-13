@@ -1,0 +1,143 @@
+{
+  "browser": "159.0.8154.58",
+  "report": {
+    "de": {
+      "timings": [
+        {
+          "label": "logo",
+          "ms": 1416.6000000005588,
+          "requests": 65
+        },
+        {
+          "label": "env_intro",
+          "ms": 815,
+          "requests": 0
+        },
+        {
+          "label": "envir_maison_lac",
+          "ms": 784.5999999996275,
+          "requests": 0
+        }
+      ],
+      "requests": 220,
+      "bytes": 69730304,
+      "cacheBytes": 50331648,
+      "errors": []
+    },
+    "en": {
+      "timings": [
+        {
+          "label": "logo",
+          "ms": 1364.7000000001863,
+          "requests": 56
+        },
+        {
+          "label": "env_intro",
+          "ms": 912.5,
+          "requests": 0
+        },
+        {
+          "label": "envir_maison_lac",
+          "ms": 653.6000000005588,
+          "requests": 0
+        }
+      ],
+      "requests": 212,
+      "bytes": 69730304,
+      "cacheBytes": 50331648,
+      "errors": []
+    },
+    "es": {
+      "timings": [
+        {
+          "label": "logo",
+          "ms": 972.8999999994412,
+          "requests": 65
+        },
+        {
+          "label": "env_intro",
+          "ms": 353.8999999994412,
+          "requests": 1
+        },
+        {
+          "label": "envir_maison_lac",
+          "ms": 358.29999999981374,
+          "requests": 0
+        }
+      ],
+      "requests": 215,
+      "bytes": 71958528,
+      "cacheBytes": 50331648,
+      "errors": []
+    },
+    "fr": {
+      "timings": [
+        {
+          "label": "logo",
+          "ms": 1353.5999999996275,
+          "requests": 56
+        },
+        {
+          "label": "env_intro",
+          "ms": 829.0999999996275,
+          "requests": 10
+        },
+        {
+          "label": "envir_maison_lac",
+          "ms": 664.6000000005588,
+          "requests": 0
+        }
+      ],
+      "requests": 214,
+      "bytes": 70909952,
+      "cacheBytes": 50331648,
+      "errors": []
+    },
+    "nl": {
+      "timings": [
+        {
+          "label": "logo",
+          "ms": 1415.5,
+          "requests": 71
+        },
+        {
+          "label": "env_intro",
+          "ms": 920.8999999994412,
+          "requests": 10
+        },
+        {
+          "label": "envir_maison_lac",
+          "ms": 843.6000000005588,
+          "requests": 0
+        }
+      ],
+      "requests": 231,
+      "bytes": 73662464,
+      "cacheBytes": 50331648,
+      "errors": []
+    },
+    "pt-BR": {
+      "timings": [
+        {
+          "label": "logo",
+          "ms": 1420.199999999255,
+          "requests": 63
+        },
+        {
+          "label": "env_intro",
+          "ms": 702.2999999998137,
+          "requests": 1
+        },
+        {
+          "label": "envir_maison_lac",
+          "ms": 630.5,
+          "requests": 0
+        }
+      ],
+      "requests": 226,
+      "bytes": 74161138,
+      "cacheBytes": 50306034,
+      "errors": []
+    }
+  }
+}

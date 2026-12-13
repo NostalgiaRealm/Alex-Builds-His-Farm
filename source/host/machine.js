@@ -44,7 +44,12 @@ export class Machine {
     this.codeMap = codeMap;
     const env = {
       ...MATH,
-      rdtsc: () => performance.now() * 1_000_000,
+      rdtsc: () => {
+        if (this.calibrationTick === undefined) return performance.now() * 1_000_000;
+        const tick = this.calibrationTick;
+        this.calibrationTick = undefined;
+        return tick;
+      },
       trace: (addr, esp, eax, ecx, edx) => {
         if (this.onTrace) this.onTrace(addr >>> 0, esp >>> 0, eax >>> 0, ecx >>> 0, edx >>> 0);
       },
@@ -208,6 +213,8 @@ export class Machine {
           case 1: return fn(self, u32[(esp + 8) >> 2]);
           case 2: return fn(self, u32[(esp + 8) >> 2], u32[(esp + 12) >> 2]);
           case 3: return fn(self, u32[(esp + 8) >> 2], u32[(esp + 12) >> 2], u32[(esp + 16) >> 2]);
+          case 4: return fn(self, u32[(esp + 8) >> 2], u32[(esp + 12) >> 2], u32[(esp + 16) >> 2], u32[(esp + 20) >> 2]);
+          case 5: return fn(self, u32[(esp + 8) >> 2], u32[(esp + 12) >> 2], u32[(esp + 16) >> 2], u32[(esp + 20) >> 2], u32[(esp + 24) >> 2]);
           default: {
             const a = new Array(n);
             for (let j = 0; j < n; j++) a[j] = u32[(esp + 8 + j * 4) >> 2];

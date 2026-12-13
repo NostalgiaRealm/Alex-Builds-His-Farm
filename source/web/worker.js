@@ -1,6 +1,7 @@
 import {makeGame} from '../host/runtime.js';
 import {scanCodes} from '../host/window.js';
 import {createVFS} from '../host/vfs.js';
+import {layoutHash,loadRanges} from '../host/load-ranges.js';
 import {GameExit} from '../host/machine.js';
 import {openD3DContext} from '../render/d3d.js';
 import {TouchAction} from '../host/touch-actions.js';
@@ -45,6 +46,34 @@ const error=err=>{
   }
 };
 self.addEventListener('unhandledrejection',e=>{error(e.reason);});
+// This worker belongs to one language selection. Loading and compiling can
+// overlap the logo. The game loop and audio still wait for the real open.
+let warming, skipFrom='logo', lakeLoad;
+async function prepareFiles(locale,base){
+  const vfs=await createVFS(locale,{baseURL:new URL('assets/',base).href});
+  const ranges=loadRanges[locale];
+  if(inWorker && ranges && self.crypto?.subtle && vfs.index.chunkBytes===8388608){
+    // Pack names are content hashes. A repacked installation can always
+    // fall back to the original synchronous reader.
+    const bytes=new TextEncoder().encode(vfs.index.chunks.join('\n'));
+    const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+    if(Array.from(digest,x=>x.toString(16).padStart(2,'0')).join('')===layoutHash){
+      vfs.loadRanges=ranges;
+      await vfs.preload(ranges.menu);
+    }
+  }
+  return vfs;
+}
+function loaders(data){
+  const base=new URL(data.base);
+  const fetchOK=async path=>{const r=await fetch(new URL(path,base));if(!r.ok)throw Error(path+' '+r.status);return r;};
+  return [
+    ()=>fetchOK('game/alex.meta.json').then(r=>r.json()),
+    ()=>fetchOK('game/'+(!data.forceFallback && WebAssembly.Suspending && WebAssembly.promising ? 'alex.wasm':'alex.asyncify.wasm')).then(r=>WebAssembly.compileStreaming(r)),
+    ()=>fetchOK('game/alex.codemap.bin').then(r=>r.arrayBuffer()).then(b=>new Uint8Array(b)),
+    ()=>prepareFiles(data.locale,base)
+  ];
+}
 async function open(data){
   if(inWorker && !openD3DContext(data.canvas)){
     send('windowCanvasRequired');
@@ -53,14 +82,11 @@ async function open(data){
   if(!inWorker)data.canvas=pageCanvas;
   pendingSize=data;
   touchEnabled=data.touchEnabled;
-  const base=new URL(data.base);
-  const fetchOK=async path=>{const r=await fetch(new URL(path,base));if(!r.ok)throw Error(path+' '+r.status);return r;};
-  const [meta,wasm,map,vfs]=await Promise.all([
-    fetchOK('game/alex.meta.json').then(r=>r.json()),
-    fetchOK('game/'+(!data.forceFallback && WebAssembly.Suspending && WebAssembly.promising ? 'alex.wasm':'alex.asyncify.wasm')).then(r=>WebAssembly.compileStreaming(r)),
-    fetchOK('game/alex.codemap.bin').then(r=>r.arrayBuffer()).then(b=>new Uint8Array(b)),
-    createVFS(data.locale,{baseURL:new URL('assets/',base).href})
-  ]);
+  // Retry only failed downloads. An interrupted metadata fetch must not
+  // start a second copy of the Wasm compiler or the asset cache.
+  const [meta,wasm,map,vfs]=await Promise.all(loaders(data).map(async (load,i)=>
+    (await warming?.[i]) ?? load()));
+  warming=null;
   let lastFile='';
   if(data.debug){
     const observed=new Set();
@@ -78,6 +104,15 @@ async function open(data){
     clearAudio:()=>send('clearAudio'),
     audio:(bytes,rate,channels,bits)=>{if(!stopped)send('audio',{bytes,rate,channels,bits},[bytes.buffer]);},
     present:info=>{
+      if(skipFrom){
+        const {lastFrame:f,cutscenes}=game.h;
+        const resumed=skipFrom==='conclusion' ? f?.state===0x17 :
+          f?.state===9 && (skipFrom!=='env_intro' || f.scene!=='env_intro');
+        if(cutscenes.speed===1 && resumed){
+          skipFrom=null;
+          send('skipFinished');
+        }
+      }
       const now=performance.now();if(lastFrame)intervals.push(now-lastFrame);lastFrame=now;frames++;
       if(now-lastReport>1000){lastReport=now;send('present',{frames,info,intervals});intervals=[];}
     },
@@ -86,7 +121,15 @@ async function open(data){
       updateTouchActions(f);
       const current=activityForFrame(f);
       if(current!==activity){activity=current;send('activity',{activity});}
-      if(f.scene!==lastScene){lastScene=f.scene;send('scene',{...f});}
+      if(f.scene!==lastScene){
+        lastScene=f.scene;
+        send('scene',{...f});
+        // Cond_Mnu_IntroForNewGame (0x5188c0 -> 0x4174c0). The menu
+        // replay returns to the title and must not download the lake.
+        if(f.scene==='env_intro' && game.m.u32[0x5b9390>>>2] && vfs.loadRanges)
+          lakeLoad=vfs.preload(vfs.loadRanges.lake);
+        else lakeLoad=null;
+      }
       if(data.debug && (game.h.frameNumber||0)%30===0)send('trace',{...f,frames,lastFile,native:game.h.trace});
       game.h.frameNumber=(game.h.frameNumber||0)+1;
     }
@@ -175,6 +218,10 @@ function updatePad(){
 async function receive(e){
   const d=e.data;
   try{
+    if(d.kind==='warm'){
+      if(!game && !warming)warming=loaders(d).map(load=>load().catch(()=>null));
+      return;
+    }
     if(d.kind==='open'){await open(d);return;}
     if(d.kind==='close'){
       const alreadyStopped=stopped;
@@ -212,7 +259,13 @@ async function receive(e){
         }
         h.key(d.scan,d.down,d.letter);break;
       }
-      case 'skip':h.cutscenes.request(d.token);break;
+      case 'skip':
+        if(h.cutscenes.request(d.token)){
+          skipFrom=h.lastFrame.state===0x17?'credits':h.lastFrame.scene;
+          if(skipFrom==='env_intro' && lakeLoad)h.pendingSceneLoad=lakeLoad;
+          send('skipStarted');
+        }
+        break;
       case 'name': {
         if(!h.lastFrame?.editing)break;
         const value=Array.from(d.value.normalize('NFC')).filter(c=>c>=' ' && nameCharacters.has(c)).join('').trimStart();

@@ -3,6 +3,7 @@
 // installed paths have separate roots.
 const GAME = 'C:\\UbiSoft\\Alex';
 const PAGE = 128 * 1024;
+const MAX_RANGE = 8 * PAGE;
 const CACHE_BYTES = 48 * 1024 * 1024;
 const ascii = bytes => Array.from(bytes, n => String.fromCharCode(n)).join('');
 const bytesOf = text => Uint8Array.from(text, s => s.charCodeAt(0));
@@ -109,27 +110,93 @@ export class GameVFS {
   }
 
   readPage(absolute) {
-    const page = Math.floor(absolute / PAGE) * PAGE;
-    let data = this.cache.get(page);
+    return this.readPages(absolute, 1);
+  }
+
+  cached(page) {
+    const data = this.cache.get(page);
     if (data) {
       this.cache.delete(page);
       this.cache.set(page, data);
-      return data;
-    }
-    const chunk = Math.floor(page / this.index.chunkBytes);
-    const offset = page % this.index.chunkBytes;
-    const length = Math.min(PAGE, this.index.packSize - page);
-    const url = new URL(this.index.chunks[chunk], this.baseURL).href;
-    data = this.rangeReader(url, offset, length);
-    if (!(data instanceof Uint8Array) || length !== data.length) throw new Error('Incomplete asset range at ' + url + '#' + offset);
-    this.cache.set(page, data);
-    this.cacheBytes += data.length;
-    while (this.cacheBytes > CACHE_BYTES) {
-      const oldest = this.cache.keys().next().value;
-      this.cacheBytes -= this.cache.get(oldest).length;
-      this.cache.delete(oldest);
     }
     return data;
+  }
+
+  readPages(absolute, count) {
+    const page = Math.floor(absolute / PAGE) * PAGE;
+    const hit = this.cached(page);
+    if (hit) return hit;
+    const chunk = Math.floor(page / this.index.chunkBytes);
+    const offset = page % this.index.chunkBytes;
+    // Each synchronous HTTP round trip stalls the game and its mixer.
+    // Combine only missing pages touched by this read, within one pack.
+    const limit = Math.min(absolute + count, page + MAX_RANGE,
+      page + this.index.chunkBytes - offset, this.index.packSize);
+    let end = page + PAGE;
+    while (end < limit && !this.cache.has(end)) end += PAGE;
+    const length = Math.min(end, this.index.packSize) - page;
+    const url = new URL(this.index.chunks[chunk], this.baseURL).href;
+    const data = this.rangeReader(url, offset, length);
+    if (!(data instanceof Uint8Array) || length !== data.length) throw new Error('Incomplete asset range at ' + url + '#' + offset);
+    this.storePages(page, data);
+    return data;
+  }
+
+  storePages(page, data) {
+    // Pages must be independently evictable. A tiny view into a larger
+    // response would otherwise retain its entire backing buffer.
+    for (let at=0; at<data.length; at+=PAGE) {
+      if (this.cache.has(page+at)) continue;
+      const part = data.length <= PAGE && data.buffer.byteLength === data.length
+        ? data : new Uint8Array(data.subarray(at, at + PAGE));
+      while (this.cacheBytes + part.length > CACHE_BYTES) {
+        const oldest = this.cache.keys().next().value;
+        this.cacheBytes -= this.cache.get(oldest).length;
+        this.cache.delete(oldest);
+      }
+      this.cache.set(page+at, part);
+      this.cacheBytes += part.length;
+    }
+  }
+
+  // Warm only the pages that the selected edition reads on this transition.
+  // Refresh shared pages first, so later arrivals evict the previous scene.
+  async preload(ranges) {
+    this.preloading?.abort();
+    const {chunkBytes,packSize,chunks}=this.index;
+    const queue=[];
+    for(let i=0;i<ranges.length;i+=2){
+      const end=(ranges[i]+ranges[i+1])*PAGE;
+      for(let page=ranges[i]*PAGE;page<end;page+=PAGE){
+        if(this.cached(page))continue;
+        const chunk=Math.floor(page/chunkBytes), previous=queue.at(-1);
+        const length=Math.min(packSize-page,PAGE);
+        if(previous && previous.chunk===chunk && previous.page+previous.length===page &&
+           previous.length+length<=MAX_RANGE)previous.length+=length;
+        else queue.push({page,chunk,length});
+      }
+    }
+    if(!queue.length)return;
+    const controller=this.preloading=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),15000);
+    const read=async()=>{
+      while(queue.length && !controller.signal.aborted){
+        const {page,chunk,length}=queue.shift();
+        const start=page%chunkBytes, end=start+length-1;
+        const response=await fetch(new URL(chunks[chunk],this.baseURL),{
+          headers:{Range:'bytes='+start+'-'+end},signal:controller.signal
+        });
+        const size=Math.min(chunkBytes,packSize-chunk*chunkBytes);
+        if(response.status!==206 || response.headers.get('Content-Range')!=='bytes '+start+'-'+end+'/'+size)
+          throw Error('Unsupported asset range');
+        const data=new Uint8Array(await response.arrayBuffer());
+        if(data.length!==length)throw Error('Incomplete asset range');
+        if(!controller.signal.aborted)this.storePages(page,data);
+      }
+    };
+    try {await Promise.all(Array.from({length:Math.min(6,queue.length)},read));}
+    catch {controller.abort();} // Ordinary guest reads retry on demand.
+    finally {clearTimeout(timer);if(this.preloading===controller)this.preloading=null;}
   }
 
   readRange(path, position, length) {
@@ -144,7 +211,7 @@ export class GameVFS {
     let at = 0;
     while (at < count) {
       const absolute = file.offset + position + at;
-      const data = this.readPage(absolute);
+      const data = this.readPages(absolute, count - at);
       const begin = absolute % PAGE;
       const n = Math.min(count - at, data.length - begin);
       out.set(data.subarray(begin, begin + n), at);
@@ -190,6 +257,7 @@ export class GameVFS {
     }
   }
   async close() {
+    this.preloading?.abort();
     await this.flush();
     this.storage?.close?.();
     this.cache.clear();

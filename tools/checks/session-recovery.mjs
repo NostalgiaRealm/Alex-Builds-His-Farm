@@ -18,13 +18,14 @@ try {
   const page = await browser.newPage();
   await page.goto(url.href);
   await page.locator('input[value="en"]').check({force:true});
-  // A dropped request for the worker module prevents it from installing its
-  // message handler. A subsequent launch should work once the request succeeds.
-  await page.route('**/src/web/worker.js', route=>route.abort(), {times:1});
+  // Keep the module unavailable through both warm-up and normal launch.
+  // A subsequent launch should work once the request succeeds.
+  await page.route('**/src/web/worker.js', route=>route.abort());
   await launch(page);
   await page.waitForFunction(()=>alexDiagnostics.errors.length>0);
   await page.locator('#switch').click();
   await page.locator('#chooser').waitFor({state:'visible',timeout:3000});
+  await page.unroute('**/src/web/worker.js');
   await launch(page);
   await waitForMenu(page);
   console.log('Recovered from a failed engine download and reached the menu');

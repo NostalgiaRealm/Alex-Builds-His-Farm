@@ -4,7 +4,15 @@ export function installAudio(m,h) {
   const timers=new Map();let tid=1;
   const devices=new Map();
   let playbackRate=1;
-  api('timeGetTime',0,()=>h.nowMs()>>>0);
+  api('timeGetTime',0,()=>{
+    // At startup 0x4f3320 busy-polls for one second solely to measure
+    // RDTSC frequency. Supply the two samples of our known 1 GHz counter
+    // and let the original CPU-speed classifier consume their difference.
+    const caller=m.u32[m.esp>>>2];
+    if(caller===0x4f332d){m.calibrationTick=0;return 0;}
+    if(caller===0x4f333e){m.calibrationTick=1_000_000_000;return 1000;}
+    return h.nowMs()>>>0;
+  });
   api('timeGetDevCaps',2,(p,n)=>{if(n<8)return 97;m.u32.set([1,1000],p>>>2);return 0;});
   api('timeBeginPeriod',1,()=>0);api('timeEndPeriod',1,()=>0);
   api('timeSetEvent',5,(delay,_,callback,user,flags)=>{
@@ -57,7 +65,8 @@ export function installAudio(m,h) {
     const flags=(p+16)>>>2;if(!(m.u32[flags]&2))return 34;
     const data=m.u32[p>>>2],bytes=m.u32[(p+4)>>>2],frames=bytes/(d.channels*d.bits/8);
     m.u32[flags]=(m.u32[flags]|16)&~1;
-    if(playbackRate===1)h.audio?.(m.u8.slice(data,data+bytes),d.rate,d.channels,d.bits);
+    if(playbackRate===1 && !h.cutscenes?.steppingStory)
+      h.audio?.(m.u8.slice(data,data+bytes),d.rate,d.channels,d.bits);
     const now=performance.now();d.end=Math.max(now,d.end)+1000*frames/(d.rate*playbackRate);
     schedule(id,d,p,d.end,now);return 0;
   });

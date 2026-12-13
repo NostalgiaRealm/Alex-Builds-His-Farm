@@ -63,7 +63,15 @@ bool passes(int op,int x,int ref){
 void main() {
   vec4 v=d/clipW, sp=s/clipW, t=texture(tex,texcoord);
   if(colorKey!=0 && t.a==0.) discard;
-  vec4 c=vec4(stage(colorStage,v,t,sp).rgb,stage(alphaStage,v,t,sp).a);
+  // GLI normally modulates the texture with the diffuse color. Avoid two
+  // full combiner evaluations on every covered pixel of these draws.
+  vec4 c;
+  if(colorStage==ivec3(4,2,0) && alphaStage==ivec3(2,0,0))
+    c=vec4(t.rgb*v.rgb,v.a);
+  else if(colorStage==ivec3(4,2,0) && alphaStage==ivec3(4,2,0))
+    c=t*v;
+  else
+    c=vec4(stage(colorStage,v,t,sp).rgb,stage(alphaStage,v,t,sp).a);
   if(!passes(tests.x,int(clamp(c.a,0.,1.)*255.+.5),tests.y)) discard;
   if(tests.w!=0)c.rgb+=sp.rgb;
   if(tests.z!=0)c.rgb=mix(fogColor.rgb,c.rgb,sp.a);
@@ -280,6 +288,9 @@ export class D3DRenderer {
   }
   initialize() {
     const gl = this.gl;
+    this.triangles ??= new Uint8Array(64 * 1024);
+    this.queuedBytes = 0;
+    this.queuedSurface = null;
     const cs = gl.getInternalformatParameter(
       gl.RENDERBUFFER,
       gl.RGBA8,
@@ -420,6 +431,7 @@ export class D3DRenderer {
     )
       return this.dimensions();
     if (this.target) {
+      this.flushTriangles();
       for (const fb of [this.target.draw, this.target.resolve])
         gl.deleteFramebuffer(fb);
       for (const rb of [this.target.color, this.target.depth])
@@ -614,11 +626,13 @@ export class D3DRenderer {
     entry.sampler = sampler;
   }
   discardSurface(s) {
+    if (this.queuedSurface === s) this.flushTriangles();
     const item = this.textures.get(s);
     if (item) this.gl?.deleteTexture(item.tex);
     this.textures.delete(s);
   }
   configure(bytes) {
+    this.flushTriangles();
     const gl = this.gl,
       r = this.states,
       s = this.stage,
@@ -761,11 +775,12 @@ export class D3DRenderer {
   sceneFade(vertices) {
     // GLI submits fades and wipes as flat HUD triangles. A wipe spans one
     // complete axis, but the other endpoints move through the picture.
-    // Undo the HUD shrink only for these effects. Keep the 16:9 story mattes,
-    // small icons, lettering and all perspective geometry in their own layout.
+    // Undo the HUD shrink only for these effects. The portrait story also
+    // has a 256x256 dream vignette over the same picture as its fades.
     const size = this.surface?.width;
-    if ((size !== 8 && size !== 4) || this.surface.height !== size ||
-        this.storyActive() || vertices.byteLength < 96 || vertices.byteOffset & 3 ||
+    const story = this.intro && this.storyActive();
+    if ((story && !this.world) || (size !== 8 && size !== 4 && !(story && size === 256)) ||
+        this.surface.height !== size || vertices.byteLength < 96 || vertices.byteOffset & 3 ||
         (this.width * this.modeH === this.height * this.modeW)) return vertices;
     const source = new Float32Array(vertices.buffer, vertices.byteOffset, vertices.byteLength / 4);
     const scale = this.world ? this.worldScale || 1 : 1;
@@ -778,25 +793,44 @@ export class D3DRenderer {
       top = Math.min(top,y); bottom = Math.max(bottom,y);
     }
     const spans = (min,max,extent) => Math.abs(min) <= 1.1 && Math.abs(max-extent) <= 1.1;
-    if (!spans(left,right,this.modeW) && !spans(top,bottom,this.modeH)) return vertices;
+    if (story) {
+      // The picture occupies rows 60–420. Expand its two edges to the
+      // viewport boundaries so the 60-pixel mattes fall outside the shot.
+      // Leave other HUD sprites, including lettering, in their authored box.
+      const inset = this.modeH / 8;
+      const picture = spans(top-inset,bottom-inset,this.modeH-2*inset);
+      const matte = size === 4 && (spans(top,bottom,inset) ||
+        spans(this.modeH-bottom,this.modeH-top,inset));
+      if (!spans(left,right,this.modeW) || !(picture || matte)) return vertices;
+    } else if (!spans(left,right,this.modeW) && !spans(top,bottom,this.modeH)) return vertices;
     if (this.fadeBytes?.length !== vertices.length) {
       this.fadeBytes = new Uint8Array(vertices.length);
       this.fadeVertices = new Float32Array(this.fadeBytes.buffer);
     }
     // Preserve packed DWORD color bits, including NaNs such as 0xffffffff.
     this.fadeBytes.set(vertices);
-    const endpoint = (v,center) => {
-      const px = (v-center)*scale + center;
+    const endpoint = (v,center,factor) => {
+      const px = (v-center)*factor + center;
       return (px <= 1.1 ? 0 : px >= 2*center-1.1 ? 2*center : px) - .5;
     };
     for (let i = 0; i < source.length; i += 8) {
-      this.fadeVertices[i] = endpoint(source[i],cx);
-      this.fadeVertices[i+1] = endpoint(source[i+1],cy);
+      this.fadeVertices[i] = endpoint(source[i],cx,scale);
+      this.fadeVertices[i+1] = endpoint(source[i+1],cy,story ? scale * 4/3 : scale);
     }
     return this.fadeBytes;
   }
   acceleratedFramePending() {
     return this.host.cutscenes?.speed > 1;
+  }
+  flushTriangles() {
+    const n = this.queuedBytes;
+    if (!n) return;
+    this.queuedBytes = 0;
+    this.queuedSurface = null;
+    if (this.lost) return;
+    const gl = this.gl;
+    gl.bufferData(gl.ARRAY_BUFFER, this.triangles, gl.STREAM_DRAW, 0, n);
+    gl.drawArrays(gl.TRIANGLES, 0, n / 32);
   }
   draw(bytes, primitive, fvf, ptr, count) {
     if (!count || this.lost || this.acceleratedFramePending()) return;
@@ -808,11 +842,25 @@ export class D3DRenderer {
       this.configure(bytes);
     this.boundVersion = this.surface?.version;
     const gl = this.gl;
-    gl.bindBuffer(gl.ARRAY_BUFFER, this.stream);
     const vertices = bytes.subarray(ptr, ptr + count * 32);
-    if (this.menu && this.worldScale > 1 && primitive === 4)
+    if (this.menu && this.worldScale > 1 && primitive === 4 && this.menuSkyFrame !== this.frames) {
+      this.flushTriangles();
       drawMenuSky(this, bytes, vertices);
+    }
     const data = this.sceneFade(vertices);
+    this.vertices += count;
+    this.draws++;
+    // Only concatenate complete lists under the same GL state, in submission
+    // order. GLI may reuse its vertex pointer immediately after the call.
+    if (primitive === 4 && count % 3 === 0 && data === vertices &&
+        data.length <= this.triangles.length) {
+      if (this.queuedBytes + data.length > this.triangles.length) this.flushTriangles();
+      this.triangles.set(data, this.queuedBytes);
+      this.queuedBytes += data.length;
+      this.queuedSurface = this.surface;
+      return;
+    }
+    this.flushTriangles();
     if (data !== vertices) {
       gl.viewport(0, 0, this.width, this.height);
       gl.scissor(0, 0, this.width, this.height);
@@ -832,11 +880,10 @@ export class D3DRenderer {
       0,
       count,
     );
-    this.vertices += count;
-    this.draws++;
   }
   clearMargins(box = this.frameBox()) {
     if (!this.gl || this.lost) return;
+    this.flushTriangles();
     const gl = this.gl;
     const x = box.x,
       y = this.height - box.y - box.height;
@@ -862,6 +909,7 @@ export class D3DRenderer {
   }
   clear(flags, packed = 0, depth = 0, rect = null) {
     if (!this.gl || this.lost || this.acceleratedFramePending()) return;
+    this.flushTriangles();
     this.ensureSize();
     const gl = this.gl,
       box = this.frameBox(this.width, this.height, this.world && !this.painting);
@@ -892,6 +940,7 @@ export class D3DRenderer {
     this.stateDirty = true;
   }
   resolve() {
+    this.flushTriangles();
     this.layoutDirty = true;
     const gl = this.gl;
     gl.disable(gl.SCISSOR_TEST);

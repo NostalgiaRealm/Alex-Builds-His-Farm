@@ -92,9 +92,16 @@ try {
       // The original story shows a 640 x 360 picture centered inside its
       // 640 x 480 frame. Measure the picture, independently of diagnostics.
       const fit=Math.min(width/640,height/360);
-      const left=(width-640*fit)/2, top=(height-360*fit)/2;
+      const left=(width-640*fit)/2, top=width<height ? 0 : (height-360*fit)/2;
       const expected={left,top,right:width-left-1,bottom:height-top-1};
       item.expectedStoryBounds=expected;
+      if(width<height){
+        const expansion=(640/480)/(width/height);
+        assert.ok(Math.abs(item.state.view.worldProjectionScale-expansion)<0.001,
+          'Portrait story camera did not open vertically');
+        assert.ok(image.outerLit>0.8 && image.outerBlack<0.015,
+          'Portrait intro still has empty margins or internal black bars');
+      }
       for(const edge of Object.keys(expected))
         assert.ok(Math.abs(image.litBounds[edge]-expected[edge])<=8,'Introduction '+size+' incorrect '+edge+' edge');
     }

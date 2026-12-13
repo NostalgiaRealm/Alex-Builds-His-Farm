@@ -1,0 +1,83 @@
+{
+  "android": "16",
+  "abi": "x86_64",
+  "model": "sdk_gphone64_x86_64",
+  "errors": [],
+  "chrome": "158.0.8127.125",
+  "chooser": {
+    "width": 411,
+    "height": 834,
+    "dpr": 2.625,
+    "screenHeight": 915,
+    "fullscreen": false
+  },
+  "logo": {
+    "width": 411,
+    "height": 834,
+    "dpr": 2.625,
+    "screenHeight": 915,
+    "fullscreen": false
+  },
+  "menuRanges": {
+    "requests": 212,
+    "bytes": 27787264
+  },
+  "engine": {
+    "sha256": "abdf7e2b9e8ef4636afcf800905e54e401cef65196f88ed7ffeae4e7cf210ade",
+    "renderer": "ANGLE (Google (AMD), Android Emulator OpenGL ES Translator (AMD Radeon RX 6700 XT (radeonsi navi22 ACO DRM 3.64 7.3.8-300.fc45.x86_64)), OpenGL ES 3.1)"
+  },
+  "lakeRanges": {
+    "requests": 450,
+    "bytes": 58982400
+  },
+  "walk": {
+    "layout": {
+      "width": 1079,
+      "height": 2189,
+      "modeWidth": 640,
+      "worldProjectionScale": 2.7049737411183195,
+      "modeHeight": 480,
+      "samples": 0,
+      "supportedSamples": [
+        0,
+        2,
+        4
+      ],
+      "draws": 144715,
+      "vertices": 3589968,
+      "frames": 1192
+    },
+    "frames": 621,
+    "durationMs": 12761.100000000093,
+    "fps": 48.66351646801572,
+    "minimum": 48,
+    "windows": 573,
+    "percentilesMs": [
+      20.5999999998603,
+      21.399999999906868,
+      21.799999999813735
+    ],
+    "start": [
+      54.7513427734375,
+      14.893016815185547,
+      -6.955629348754883
+    ],
+    "end": [
+      50.284175872802734,
+      6.848391056060791,
+      -3.855278968811035
+    ],
+    "pcmFrames": 282480
+  },
+  "dispatch": {
+    "frames": 98,
+    "native": 10392,
+    "webgl": 10392
+  },
+  "lakePicture": [
+    1,
+    1,
+    1
+  ],
+  "passed": true
+}
