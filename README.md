@@ -1,5 +1,7 @@
 # Alex Builds His Farm
 
+**Full functional parity testing against the original has not been run.** This port is not 100% checked. Earlier checks covered parts of the game only. This applies to all six languages. See [the focused checks](docs/focused-checks.md).
+
 Play the original Playmobil farm adventure in a desktop or mobile browser. Choose Nederlands, English, Français, Deutsch, Português (Brasil) or Español before the game starts. Each edition uses its original menus, speech and game data. [Play Alex Builds His Farm](https://games.nostalgiarealm.com/playmobil_alex)
 
 ## Update a local installation
