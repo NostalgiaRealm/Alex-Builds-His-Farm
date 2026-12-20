@@ -8,15 +8,27 @@ Fix every bug you find in the port, including defects inherited from the origina
 
 Record every difference you find between the original and the port in the parity report, even outside planned tests. Describe both behaviors, the affected edition and platform, the player impact and the reason if known. Include intentional changes, additions, omissions, fixes to original bugs and unresolved discrepancies. Link existing evidence, flag uncertain comparisons and update the status after fixes and retests. For each bug, include reproduction steps, the intended outcome and the verified fix. Add a regression check and replay the failing path through the next milestone, including save and reload where applicable. Verify that play can continue. Keep unresolved defects open even when the original has the same problem.
 
+### Testing scope
+
+[The shared testing rule](/home/rick/Documents/Work/Ports/preferences/functional-parity.md) (Rick, 2026-12-20) decides how much testing this port needs and overrides older requests for full functional parity, including the case groups in [the parity report](docs/functional-parity.md). A change or release is done when no known crash, hang, softlock or progression blocker is open and these pass:
+
+- **Shared layers:** the [focused checks](tools/checks/) below for loading and pack reads, rendering, audio, input, saves and settings.
+- **Representative activity:** the lakeside tutorial (`envir_maison_lac`) in one language from a fresh profile with real inputs: intro, Oscar on the board, ball thrown, farm book. Save through Pause → Main Menu, relaunch and check progress and settings.
+- **Smoke test:** the other five languages to the lake with their own speech and save slot, and farm-book travel to the other locations where cheap.
+- **Configurations:** Playwright Chromium, Firefox and WebKit; Android Chrome (touch, both orientations, resize during play); fullscreen and resize; the cogwheel at representative scale stops and each MSAA level. Desktop packages only if the release has them.
+- **Website releases:** the upgrade below and the local request-limit test. **Memory and speed:** heap headroom at the heaviest transition and the slow Android CPU check on the lake.
+
+Not required: every construction stage, activity, race outcome, ending or edition played through, a case per group, long campaign jobs. Deeper testing only when Rick asks. README and release notes state plainly what was tested; never claim full parity.
+
 ### In-game settings for 3D play
 
 - Put all applicable gameplay and graphics settings added by the port in one in-game cogwheel menu. Press **F9** to hide or show the cogwheel once per press. Ignore key repeat and consume the key so gameplay gets no stray action. A hidden cogwheel must stop intercepting input. Let players open settings and restore the cogwheel with touch or a controller without a keyboard.
 - Offer Auto/native and preset rendering resolutions, a **0.25× to 5× render-scale slider in 0.25× steps** (20 stops including 0.75×), and independent **MSAA Off, 2×, 4× and 8×**. At the default 1×, use the viewport size times device pixel ratio for Auto, or the selected preset at the current aspect ratio. Scale both internal 3D dimensions. Render above native and downsample to the viewport while keeping the HUD, text and input coordinates aligned.
-- Apply and remember choices without losing progress. Show the effective resolution, scale and sample count. Explain unsupported combinations and keep a working configuration if allocation fails. Test every stop, MSAA support, F9 visibility, touch and controller access, live resize, rotation, fullscreen and relaunch.
+- Apply and remember choices without losing progress. Show the effective resolution, scale and sample count. Explain unsupported combinations and keep a working configuration if allocation fails. Test a representative set of stops, each MSAA level, F9 visibility, touch and controller access, live resize, rotation, fullscreen and relaunch.
 
 ### Website upgrades for returning players and open tabs
 
-Before publication, rehearse upgrades from every supported previous release on the same HTTPS origin and release URLs. Simulate an update locally for a first release. Use separate disposable persistent browser profiles with real HTTP and disk caching. Protect real saves. Test three paths on staging and again across the authorized live switch. Prepare the returning profiles and open tabs before switching. Keep local-only tasks on staging.
+Before publication, rehearse the upgrade from the previous release on the same HTTPS origin and release URLs. Simulate an update locally for a first release. Use separate disposable persistent browser profiles with real HTTP and disk caching. Protect real saves. Test three paths on staging and again across the authorized live switch. Prepare the returning profiles and open tabs before switching. Keep local-only tasks on staging.
 
 1. Launch the new build in a clean profile as a control.
 2. Play the old build, create a guest where supported, change settings, earn progress and save. Partially cache media through gameplay. Close the browser before the switch and reopen the same profile and URL afterwards.
