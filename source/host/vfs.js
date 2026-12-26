@@ -1,4 +1,4 @@
-import {Refused,fetchFile,fullRange,refuseBusy,retryAsync,retrySync} from './downloads.js';
+import {askAgain, Refused,fetchFile,fullRange,refuseBusy,retryAsync,retrySync} from './downloads.js';
 
 // The translated engine performs synchronous Win32 and CRT I/O. Run the
 // browser instance in a worker when worker WebGL 2 is available. CD and
@@ -64,8 +64,13 @@ function requestRange(url, offset, length) {
   return request.status === 206 ? data : data.slice(offset, offset + length);
 }
 
-function browserRange(...range) {
-  return retrySync(() => requestRange(...range));
+function browserRange(url, ...range) {
+  let again = false;
+  return retrySync(() => {
+    const address = again ? askAgain(url) : url;
+    again = true;
+    return requestRange(address, ...range);
+  });
 }
 
 export class GameVFS {

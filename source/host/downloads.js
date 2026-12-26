@@ -31,6 +31,12 @@ export class Refused extends Error {
 /** The player left while the game was waiting. */
 export class DownloadStopped extends Error {}
 
+/**
+ * The address for asking again after a short answer: a synchronous request cannot pass the cache in every browser
+ * (WebKit and Firefox may hand back the short body they kept), another address does. Servers ignore the addition.
+ */
+export const askAgain = url => url + (url.includes('?') ? '&' : '?') + 'retry=' + Date.now().toString(36);
+
 export function refuseBusy(url, status, retryAfter) {
   if (BUSY.has(status)) throw new Refused(url, status, '', retryAfter);
 }
