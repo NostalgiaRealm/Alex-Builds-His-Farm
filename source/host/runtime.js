@@ -7,6 +7,7 @@ import {installWindow} from './window.js';
 import {installCRT} from './crt.js';
 import {installCutscenes} from './cutscenes.js';
 import {installDirectX} from './directx.js';
+import {blockedTime} from './downloads.js';
 
 // GLI allocates one record per texture at 0x495a4b. Its reset at 0x495a80
 // clears owner+0x38 without freeing the record. Check ownership after the
@@ -57,7 +58,7 @@ export async function makeGame({meta,wasm,map,vfs,locale,canvas,width=640,height
   const trace={};
   const recent=[];
   const h={vfs,locale,canvas,width,height,keys:new Uint8Array(256),mouse:{dx:0,dy:0,wheel:0,buttons:0},
-    frameInterval:1000/60,nowMs:()=>performance.now()+1000,wallClockMs:Date.now,pollAsync:()=>{},
+    frameInterval:1000/60,nowMs:()=>performance.now()-blockedTime()+1000,wallClockMs:Date.now,pollAsync:()=>{},
     log:msg=>events.log?.(msg),onError:err=>events.error?.(err),audio:events.audio,clearAudio:events.clearAudio,
     onPresent:events.present,onFileOpen:events.fileOpen,trace
   };

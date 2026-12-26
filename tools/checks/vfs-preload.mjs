@@ -92,9 +92,21 @@ try{
   assert.equal(vfs.cacheBytes,cap-page+143);
   verifyCache();
 
-  // Unsupported, mismatched and truncated ranges all fall back to a normal
+  // A range that ends early is a refusal by the host. Ask for it again.
+  await vfs.close();
+  requests.length=demand.length=0;
+  let early=1;
+  respond=async request=>reply(request,{short:early});
+  const retried=vfs.preload([2,1]);
+  early=0;
+  await retried;
+  assert.equal(requests.length,2);
+  assert.deepEqual(vfs.readPage(2*page),bytes(2*page,page));
+  assert.deepEqual(demand,[]);
+
+  // Unsupported and mismatched ranges and lost connections fall back to a normal
   // read. Never publish an unverified response as a cached page.
-  for(const failure of [{status:200},{range:'bytes 0-131071/8388608'},{short:1},null]){
+  for(const failure of [{status:200},{range:'bytes 0-131071/8388608'},null]){
     await vfs.close();
     requests.length=demand.length=0;
     respond=async request=>{

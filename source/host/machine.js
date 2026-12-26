@@ -1,4 +1,5 @@
 import { makeAsyncify } from './asyncify.js';
+import { blockedTime } from './downloads.js';
 
 // Host ABI for the statically translated Alex engine and its audio DLLs.
 const MATH = {
@@ -45,7 +46,7 @@ export class Machine {
     const env = {
       ...MATH,
       rdtsc: () => {
-        if (this.calibrationTick === undefined) return performance.now() * 1_000_000;
+        if (this.calibrationTick === undefined) return (performance.now() - blockedTime()) * 1_000_000;
         const tick = this.calibrationTick;
         this.calibrationTick = undefined;
         return tick;

@@ -1,6 +1,7 @@
 import {makeGame} from '../host/runtime.js';
 import {scanCodes} from '../host/window.js';
 import {createVFS} from '../host/vfs.js';
+import {DownloadStopped,answerDownload,configureDownloads,fetchFile} from '../host/downloads.js';
 import {layoutHash,loadRanges} from '../host/load-ranges.js';
 import {installTravel} from '../host/travel.js';
 import {GameExit} from '../host/machine.js';
@@ -40,18 +41,20 @@ const send=(kind,data={},transfer=[])=>transport.postMessage({kind,...data},tran
 const error=err=>{
   if(stopped)return;
   stopped=true;
+  if(err instanceof DownloadStopped)return; // The page is closing this session.
   if(err instanceof GameExit && err.code===0)send('quit');
   else {
     const summary=String(err), stack=err?.stack;
     send('error',{message:stack && !stack.includes(summary) ? summary+'\n'+stack : stack || summary,calls:game?.recent});
   }
 };
+configureDownloads({notify:notice=>{if(!stopped)send('download',{notice});}});
 self.addEventListener('unhandledrejection',e=>{error(e.reason);});
 // This worker belongs to one language selection. Loading and compiling can
 // overlap the logo. The game loop and audio still wait for the real open.
 let warming, skipFrom='logo', lakeLoad;
-async function prepareFiles(locale,base){
-  const vfs=await createVFS(locale,{baseURL:new URL('assets/',base).href});
+async function prepareFiles(locale,base,askPlayer){
+  const vfs=await createVFS(locale,{baseURL:new URL('assets/',base).href,askPlayer});
   const ranges=loadRanges[locale];
   if(inWorker && ranges && self.crypto?.subtle && vfs.index.chunkBytes===8388608){
     // Pack names are content hashes. A repacked installation can always
@@ -67,12 +70,14 @@ async function prepareFiles(locale,base){
 }
 function loaders(data){
   const base=new URL(data.base);
-  const fetchOK=async path=>{const r=await fetch(new URL(path,base));if(!r.ok)throw Error(path+' '+r.status);return r;};
+  // While the logo plays, a failure only means that open() starts over.
+  const ask=data.kind!=='warm';
+  const load=(path,read)=>fetchFile(new URL(path,base),read,{ask});
   return [
-    ()=>fetchOK('game/alex.meta.json').then(r=>r.json()),
-    ()=>fetchOK('game/'+(!data.forceFallback && WebAssembly.Suspending && WebAssembly.promising ? 'alex.wasm':'alex.asyncify.wasm')).then(r=>WebAssembly.compileStreaming(r)),
-    ()=>fetchOK('game/alex.codemap.bin').then(r=>r.arrayBuffer()).then(b=>new Uint8Array(b)),
-    ()=>prepareFiles(data.locale,base)
+    ()=>load('game/alex.meta.json',r=>r.json()),
+    ()=>load('game/'+(!data.forceFallback && WebAssembly.Suspending && WebAssembly.promising ? 'alex.wasm':'alex.asyncify.wasm'),r=>WebAssembly.compileStreaming(r)),
+    ()=>load('game/alex.codemap.bin',r=>r.arrayBuffer()).then(b=>new Uint8Array(b)),
+    ()=>prepareFiles(data.locale,base,ask)
   ];
 }
 async function open(data){
@@ -222,6 +227,9 @@ function updatePad(){
 async function receive(e){
   const d=e.data;
   try{
+    if(d.signals)configureDownloads({signals:d.signals});
+    if(d.waitTexts)configureDownloads({texts:d.waitTexts});
+    if(d.kind==='downloadRetry'){answerDownload(d.id);return;}
     if(d.kind==='warm'){
       if(!game && !warming)warming=loaders(d).map(load=>load().catch(()=>null));
       return;

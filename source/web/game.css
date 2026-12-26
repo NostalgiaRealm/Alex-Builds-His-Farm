@@ -188,3 +188,9 @@
 .pad-focus,.language input.pad-focus+span{outline:3px solid #1291be;outline-offset:3px}
 #toolbar button.pad-focus{outline-color:#ffde81;background:#16492b}
 #activate{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:14px 28px}
+#download{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;
+  display:grid;gap:12px;justify-items:center;width:max-content;max-width:min(90vw,480px);padding:14px 20px;
+  background:#fffcef;color:#223a31;border-radius:9px;text-align:center;overflow-wrap:anywhere;
+}
+#download button{min-height:44px;padding:9px 22px}

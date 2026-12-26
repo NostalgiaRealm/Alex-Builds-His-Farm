@@ -43,4 +43,4 @@ The runnable site is in `dist/`. The build emits the native code address map and
 | `alex.wasm` | `abdf7e2b9e8ef4636afcf800905e54e401cef65196f88ed7ffeae4e7cf210ade` |
 | `alex.asyncify.wasm` | `a1bbd5699cdda90c1e55744a3ee37d7b77bc53e5b1c52cc177c8893292f5decb` |
 
-The game requests its edition index first, then reads the game data it needs from 8 MiB packs. A static host must serve byte-range requests and the `application/wasm` media type. [Native build details](recompiler.md) · [Game and language checks](focused-checks.md)
+The game requests its edition index first, then reads the game data it needs from 8 MiB packs. A static host must serve byte-range requests and the `application/wasm` media type. The game waits when a host refuses requests with HTTP 429 or 503. Reaching the lake takes about 340 requests, so a low limit makes it slow, and the few files before Play need to load without refusals. [Refused downloads](focused-checks.md#hosts-that-refuse-downloads) [Native build details](recompiler.md) · [Game and language checks](focused-checks.md)

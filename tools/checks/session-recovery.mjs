@@ -19,15 +19,19 @@ try {
   await page.goto(url.href);
   await page.locator('input[value="en"]').check({force:true});
   // Keep the module unavailable through both warm-up and normal launch.
-  // A subsequent launch should work once the request succeeds.
+  // The page waits, can be left, and starts by itself once a request succeeds.
   await page.route('**/src/web/worker.js', route=>route.abort());
   await launch(page);
-  await page.waitForFunction(()=>alexDiagnostics.errors.length>0);
+  await page.locator('#download').waitFor();
   await page.locator('#switch').click();
   await page.locator('#chooser').waitFor({state:'visible',timeout:3000});
-  await page.unroute('**/src/web/worker.js');
+  assert.ok(await page.locator('#download').isHidden());
   await launch(page);
+  await page.locator('#download').waitFor();
+  await page.unroute('**/src/web/worker.js');
   await waitForMenu(page);
+  assert.ok(await page.locator('#download').isHidden());
+  assert.deepEqual(await page.evaluate(()=>alexDiagnostics.errors),[]);
   console.log('Recovered from a failed engine download and reached the menu');
   const worker=page.workers()[0];
   const marker='gamedata/retry-check.sav';

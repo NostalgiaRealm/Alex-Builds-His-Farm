@@ -3,6 +3,7 @@ import {ControllerNavigation} from './controller-navigation.js';
 import {languages} from './locale.js';
 import {CutsceneSkipInput} from './skip-input.js';
 import {scanCodes} from '../host/window.js';
+import {DownloadNotice,Reload,createSignals} from './download-notice.js';
 const $=s=>document.getElementById(s);
 const pref='playmobil_alex.';
 const read=(key,d)=>{try{return JSON.parse(localStorage.getItem(pref+key))??d;}catch{return d;}};
@@ -88,6 +89,16 @@ function finishLoading(){
   if(loadingTimer!==undefined || $('status').classList.contains('loading'))status('');
 }
 function send(kind,data={}){worker?.postMessage({kind,...data});}
+const downloadNotice=new DownloadNotice($('player'),()=>languages[lang]);
+// The worker module and the logo load outside the worker's own downloads.
+const engineReload=new Reload(downloadNotice), logoReload=new Reload(downloadNotice,4);
+function showDownload(notice){
+  const target=worker;
+  downloadNotice.show(notice,()=>{
+    if(notice.signal!==undefined)target.signals.retry(notice.signal);
+    target.postMessage({kind:'downloadRetry',id:notice.id});
+  });
+}
 let rearmPad=false;
 const gameKeySources=new Map();
 const stick=$('stick');
@@ -196,6 +207,7 @@ function audio({bytes,rate,channels,bits}){
   sources.add(src);src.onended=()=>sources.delete(src);
 }
 function report(e){
+  downloadNotice.show(null);
   cancelWarmWorker();
   const message=e?languages[lang].failed+'\n'+e:languages[lang].failed;
   diagnostics.errors.push(String(e||message));status(message);console.error(e||message);
@@ -204,6 +216,7 @@ function got(d){
   switch(d.kind){
     case 'error':report(d.message);if(debug)console.error(d.calls);break;
     case 'quit':chooser();break;
+    case 'download':showDownload(d.notice);break;
     case 'closed':closeOK?.();break;
     case 'closeFailed':closeOK?.(d.message);break;
     case 'audio':audio(d);break;
@@ -233,6 +246,8 @@ function windowEngine(canvas){
   const channel=new MessageChannel(), target=channel.port1;
   target.terminate=()=>{target.close();channel.port2.close();frame.remove();};
   frame.onload=()=>{
+    // A refused frame or module leaves no function to call.
+    if(typeof frame.contentWindow.connectGameFrame!=='function'){target.onerror?.({});return;}
     try {frame.contentWindow.connectGameFrame(canvas,channel.port2);}
     catch(error){target.onerror?.(error);}
   };
@@ -240,7 +255,13 @@ function windowEngine(canvas){
   $('player').append(frame);
   return target;
 }
-function makeWorker(){return new Worker(new URL('./worker.js',import.meta.url),{type:'module'});}
+function makeWorker(){
+  const target=new Worker(new URL('./worker.js',import.meta.url),{type:'module'});
+  target.signals=createSignals();
+  const terminate=target.terminate.bind(target);
+  target.terminate=()=>{terminate();target.signals.close();};
+  return target;
+}
 function edition(){return {locale:lang,base:base.href,forceFallback:debug&&params.has('asyncify')};}
 function cancelWarmWorker(){
   warmWorker?.target.terminate();
@@ -255,6 +276,7 @@ function warmEngine(){
     warm.target.onmessage=({data})=>{
       if(warmWorker!==warm)return;
       if(data.kind==='ready')warm.ready=true;
+      if(data.kind==='download')warm.download=data.notice;
       if(data.kind==='error')cancelWarmWorker();
     };
     warm.target.onerror=event=>{
@@ -262,11 +284,12 @@ function warmEngine(){
       event.preventDefault();
       cancelWarmWorker();
     };
-    warm.target.postMessage({kind:'warm',...edition()});
+    warm.target.postMessage({kind:'warm',signals:warm.target.signals.urls,...edition()});
   }catch{cancelWarmWorker();} // Normal launch can retry when the logo ends.
 }
 function engine(id,requireWindow=false){
   if(id!==session||worker)return;
+  logoReload.cancel();
   const video=$('logo');video.onended=null;video.onerror=null;video.pause();video.hidden=true;showScene(null);
   beginLoading();$('player').classList.add('playing');
   const c=document.createElement('canvas');c.tabIndex=0;$('stage').replaceChildren(c);
@@ -277,13 +300,20 @@ function engine(id,requireWindow=false){
     warmWorker=null;
     const target=surface ? warm?.target || makeWorker() : windowEngine(c);
     worker=target;workerReady=false;
+    if(warm?.download)showDownload(warm.download);
     const open=()=>{
-      target.postMessage({kind:'open',...edition(),touchEnabled,gamepadSupported:touchEnabled || typeof navigator.getGamepads==='function' || navigator.maxTouchPoints>0,canvas:surface,debug,traceCalls:params.has('calls'),...size()},surface?[surface]:[]);
+      const {waiting,loadFailed,retry}=languages[lang];
+      target.postMessage({kind:'open',waitTexts:{waiting,loadFailed,retry},signals:target.signals?.urls,...edition(),touchEnabled,gamepadSupported:touchEnabled || typeof navigator.getGamepads==='function' || navigator.maxTouchPoints>0,canvas:surface,debug,traceCalls:params.has('calls'),...size()},surface?[surface]:[]);
       workerReady=true;
+      engineReload.reset();
     };
     target.onerror=e=>{
       if(worker!==target||session!==id)return;
-      if(!workerReady){target.terminate();worker=null;}
+      if(!workerReady){
+        target.terminate();worker=null;
+        // A script error has a message. A module that did not load has none.
+        if(!e.message){engineReload.again('worker.js',()=>engine(id,requireWindow));return;}
+      }
       if(closeOK)closeOK(e.message||languages[lang].failed);else report(e.message);
     };
     target.onmessage=({data})=>{
@@ -328,17 +358,27 @@ async function start(event){
     if(id!==session)return;
     $('activate').hidden=true;
     const video=$('logo');video.src=new URL('media/logo.mp4',base);video.hidden=false;showScene('logo');
-    video.onended=()=>engine(id);video.onerror=()=>report(video.error?.message||'Video');
+    video.onended=()=>engine(id);
+    video.onerror=()=>logoReload.again('logo.mp4',()=>{
+      if(id!==session||worker)return;
+      video.load();video.play().catch(()=>{});
+    },()=>engine(id));
+    video.onplaying=()=>logoReload.reset();
     warmEngine();
     await video.play();
-  }catch(e){if(id===session&&!worker)report(e.message);}
+  }catch(e){if(id===session&&!worker&&!$('logo').error)report(e.message);}
 }
 async function chooser(){
   if($('switch').disabled)return;
   $('switch').disabled=true;
   cancelWarmWorker();
+  engineReload.cancel();logoReload.cancel();
   finishLoading();
   release();stopSound();
+  // A game that waits for the server cannot hear the request to close and
+  // save. Take it out of its read first.
+  if(downloadNotice.visible)worker?.signals?.stop();
+  downloadNotice.show(null);
   if(worker && workerReady){
     const closeError=await new Promise(resolve=>{closeOK=resolve;worker.postMessage({kind:'close'});});
     closeOK=null;
@@ -406,7 +446,7 @@ function key(e,down){
     if(skipInput.update(e.code,true,active?scene:null,e.repeat)){e.preventDefault();return;}
   }
   const activatesButton=(e.code==='Enter'||e.code==='Space')&&
-    (e.target.closest?.('#toolbar button')||e.target===$('keyboard'));
+    (e.target.closest?.('#toolbar button,#download button')||e.target===$('keyboard'));
   if(!active||activatesButton||(scene&&e.code==='Tab'))return;
   if(!worker||!scanCodes[e.code])return;
   e.preventDefault();
@@ -556,7 +596,7 @@ function tick(){
     });
     rearmPad=false;
     const axes=controllerAxes(gamepad.axes,buttons,gamepad.mapping);
-    if(padNavigation.update(axes,buttons)){
+    if((!padNavigation.toolbar && !$('panel').open && downloadNotice.pad(buttons)) || padNavigation.update(axes,buttons)){
       axes.fill(0);
       buttons.fill(false);
     }else{

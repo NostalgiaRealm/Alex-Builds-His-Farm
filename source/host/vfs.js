@@ -1,3 +1,5 @@
+import {Refused,fetchFile,fullRange,refuseBusy,retryAsync,retrySync} from './downloads.js';
+
 // The translated engine performs synchronous Win32 and CRT I/O. Run the
 // browser instance in a worker when worker WebGL 2 is available. CD and
 // installed paths have separate roots.
@@ -37,7 +39,7 @@ function wildcard(pattern) {
   return new RegExp('^' + source + '$', 'i');
 }
 
-function browserRange(url, offset, length) {
+function requestRange(url, offset, length) {
   const request = new XMLHttpRequest();
   request.open('GET', url, false);
   const inWindow = typeof document !== 'undefined';
@@ -46,7 +48,9 @@ function browserRange(url, offset, length) {
   if (inWindow) request.overrideMimeType('text/plain; charset=x-user-defined');
   else request.responseType = 'arraybuffer';
   request.setRequestHeader('Range', 'bytes=' + offset + '-' + (offset + length - 1));
-  request.send();
+  try { request.send(); }
+  catch (error) { throw new Refused(url, 0, error.message); }
+  refuseBusy(url, request.status, request.getResponseHeader('Retry-After'));
   if (request.status !== 206 && request.status !== 200) {
     throw new Error('Cannot read ' + url + ' (HTTP ' + request.status + ')');
   }
@@ -56,7 +60,12 @@ function browserRange(url, offset, length) {
     data = new Uint8Array(text.length);
     for (let i=0; i<data.length; i++) data[i]=text.charCodeAt(i);
   } else data = new Uint8Array(request.response);
+  data = fullRange(url, request.status, data, length);
   return request.status === 206 ? data : data.slice(offset, offset + length);
+}
+
+function browserRange(...range) {
+  return retrySync(() => requestRange(...range));
 }
 
 export class GameVFS {
@@ -182,16 +191,19 @@ export class GameVFS {
     const read=async()=>{
       while(queue.length && !controller.signal.aborted){
         const {page,chunk,length}=queue.shift();
-        const start=page%chunkBytes, end=start+length-1;
-        const response=await fetch(new URL(chunks[chunk],this.baseURL),{
-          headers:{Range:'bytes='+start+'-'+end},signal:controller.signal
-        });
-        const size=Math.min(chunkBytes,packSize-chunk*chunkBytes);
-        if(response.status!==206 || response.headers.get('Content-Range')!=='bytes '+start+'-'+end+'/'+size)
-          throw Error('Unsupported asset range');
-        const data=new Uint8Array(await response.arrayBuffer());
-        if(data.length!==length)throw Error('Incomplete asset range');
-        if(!controller.signal.aborted)this.storePages(page,data);
+        await retryAsync(async()=>{
+          const start=page%chunkBytes, end=start+length-1;
+          const response=await fetch(new URL(chunks[chunk],this.baseURL),{
+            headers:{Range:'bytes='+start+'-'+end},signal:controller.signal
+          });
+          refuseBusy(chunks[chunk],response.status,response.headers.get('Retry-After'));
+          const size=Math.min(chunkBytes,packSize-chunk*chunkBytes);
+          if(response.status!==206 || response.headers.get('Content-Range')!=='bytes '+start+'-'+end+'/'+size)
+            throw Error('Unsupported asset range');
+          const data=fullRange(chunks[chunk],response.status,new Uint8Array(await response.arrayBuffer()),length);
+          if(data.length!==length)throw Error('Incomplete asset range');
+          if(!controller.signal.aborted)this.storePages(page,data);
+        },{signal:controller.signal,quiet:true});
       }
     };
     try {await Promise.all(Array.from({length:Math.min(6,queue.length)},read));}
@@ -365,11 +377,8 @@ async function browserStorage(locale) {
 
 export async function createVFS(locale, options = {}) {
   const baseURL = new URL(options.baseURL || 'assets/', globalThis.location?.href || 'file:///').href;
-  const index = options.index || await (async () => {
-    const res = await fetch(new URL('editions/'+encodeURIComponent(locale)+'.json',baseURL));
-    if (!res.ok) throw new Error('Edition manifest HTTP '+res.status);
-    return res.json();
-  })();
+  const index = options.index || await fetchFile(
+    new URL('editions/'+encodeURIComponent(locale)+'.json',baseURL),res=>res.json(),{ask:options.askPlayer});
   if (index.locale !== locale || index.version !== 1) throw new Error('Edition manifest mismatch for '+locale);
   const storage = options.storage === undefined ? await browserStorage(locale) : options.storage;
   const vfs = new GameVFS(index,{...options,baseURL,storage});

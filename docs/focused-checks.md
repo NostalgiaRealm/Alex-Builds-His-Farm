@@ -63,3 +63,35 @@ The physical keyboard check entered `alex` in the native notebook. In v1.0.3, th
 At 960 × 540 the intro previously displayed a 720 × 405 picture. The complete shot now occupies 960 × 540. At 1008 × 432 it occupies the centered 768 × 432 area, and at 432 × 720 it occupies 432 × 243. The title menu fills all three viewports around the original signs. At widths above 32:9 the menu centers the widest complete view of the farm. [Widescreen comparison](../evidence/browser/framing/widescreen.webp) · [Measured results](../evidence/browser/framing/v1.0.5.json)
 
 The browser check enters the original notebook, types a player name, opens the intro, resizes during playback and skips to the lake. It checks the native pointer mapping, sign and page positions, and Oscar’s voiced interaction. Separate runs played the English intro through to the lake at landscape and portrait sizes. All six editions displayed their menus and accepted name entry. [Run the framing check](../tools/checks/scene-framing.mjs)
+
+## Hosts that refuse downloads
+
+Corrected on 26 December 2026, not released. HTTP 429, HTTP 503, a lost connection and a 206 that ends early now make the game wait and ask again. Before, each of them ended the game. Chromium can produce such a short 206 when it joins a cached piece of a pack with a piece the host refuses. [The download gate](../source/host/downloads.js) follows Retry-After, else waits 1 to 30 seconds, shows a message and offers Try again after seven attempts. The game keeps its place and its clock leaves out the wait.
+
+Each run goes from the logo through the menu, a new player and the skipped intro to the lake, compares the game's cached pages with the packs by SHA-256, leaves, and compares the saved player byte for byte after a relaunch.
+
+| Case | Build | Browser | Result |
+|---|---|---|---|
+| Every fifth range answer ends halfway | c7ac235 | Chromium 145 | Failure reproduced: "The game could not start. Incomplete asset range" |
+| 12 or 40 requests per 5 s, HTTP 429 | c7ac235 | Chromium 145 | Failure reproduced: the engine module or the first pack read stops the game |
+| No limit | corrected | Chromium 145, WebKit 26 | Pass, 337 and 643 requests, no message shown |
+| Every fifth range answer ends halfway | corrected | Chromium 145 | Pass, 70 of 353 cut, all retried without the player |
+| 40 per 5 s, HTTP 429 | corrected | Chromium 145 | Pass, 112 of 457 refused |
+| 40 per 5 s, HTTP 503, Retry-After 2 | corrected | Chromium 145 | Pass, 83 of 437 refused |
+| 80 per 5 s, HTTP 429 | corrected | WebKit 26 | Pass, 60 of 700 refused |
+| Everything refused, then Try again | corrected | Chromium 145, Firefox 146, WebKit 26 | Pass, button after seven attempts, the same game goes on |
+| Leave for the language choice while waiting | corrected | Chromium 145, Firefox 146 | Pass, 0.2 to 0.3 s, saved player unchanged |
+
+The page's own files before Play (HTML, styles, its modules) load without this protection. In a browser without WebGL 2 in workers, such as WebKit on Linux, the game runs in the page and freezes it during a wait. Waits over three seconds and the last question use browser dialogs there. Under Playwright the accepted dialog reached the page late (31 s after the long wait), after which play resumed within a second. Not tested: Android, real Safari, a real limited host, an upgrade from the previous website release.
+
+The simulated host listens on 127.0.0.1 only. Never run refusal tests against a public server. The last check needs the local game server. Add `--browser firefox` or `webkit` for the others.
+
+```sh
+node tools/checks/download-retry.mjs
+node tools/checks/rate-limit.mjs --root dist --short 5
+node tools/checks/rate-limit.mjs --root dist --limit 40
+node tools/checks/rate-limit.mjs --root dist --limit 40 --status 503 --retry-after 2
+node tools/checks/rate-limit.mjs --root dist --once retry
+node tools/checks/rate-limit.mjs --root dist --once leave
+node tools/checks/download-notice.mjs
+```
