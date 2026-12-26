@@ -66,7 +66,7 @@ The browser check enters the original notebook, types a player name, opens the i
 
 ## Hosts that refuse downloads
 
-Corrected on 26 December 2026, not released. HTTP 429, HTTP 503, a lost connection and a 206 that ends early now make the game wait and ask again. Before, each of them ended the game. Chromium can produce such a short 206 when it joins a cached piece of a pack with a piece the host refuses. [The download gate](../source/host/downloads.js) follows Retry-After, else waits 1 to 30 seconds, shows a message and offers Try again after seven attempts. The game keeps its place and its clock leaves out the wait.
+Corrected on 26 December 2026 and released in v1.0.16. HTTP 429, HTTP 503, a lost connection and a 206 that ends early now make the game wait and ask again. Before, each of them ended the game. Chromium can produce such a short 206 when it joins a cached piece of a pack with a piece the host refuses. [The download gate](../source/host/downloads.js) follows Retry-After, else waits 1 to 30 seconds, shows a message and offers Try again after seven attempts. The game keeps its place and its clock leaves out the wait.
 
 Each run goes from the logo through the menu, a new player and the skipped intro to the lake, compares the game's cached pages with the packs by SHA-256, leaves, and compares the saved player byte for byte after a relaunch.
 
