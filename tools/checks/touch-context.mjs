@@ -6,7 +6,7 @@ function renderedControls() {
     .filter(el => el.checkVisibility())
     .map(el => {
       const {width,height} = el.getBoundingClientRect();
-      return {id:el.id, width, height, radius:getComputedStyle(el).borderTopLeftRadius};
+      return {id:el.id, width, height, dialogue:el.matches('#player:not(.cinematic) #skip'), radius:getComputedStyle(el).borderTopLeftRadius};
     });
 }
 
@@ -15,7 +15,9 @@ export async function expectTouchContext(page, label, expected) {
   let controls, actual;
   do {
     controls = await page.evaluate(renderedControls);
-    actual = controls.map(c => c.id).sort();
+    // Spoken reminders can start and finish independently of the game's
+    // controls. Still check their geometry and require Skip when requested.
+    actual = controls.filter(c => !c.dialogue || ids.includes('skip')).map(c => c.id).sort();
     if (JSON.stringify(actual) === JSON.stringify(ids)) break;
     await page.waitForTimeout(40);
   } while (Date.now() < until);

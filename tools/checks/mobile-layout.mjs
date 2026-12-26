@@ -80,6 +80,8 @@ try {
         sample.dataset.layoutSample='';
         for(const selector of ['#toolbar','#touch','#skip'])sample.append(player.querySelector(selector).cloneNode(true));
         for(const el of sample.querySelectorAll('#stick,#touch button'))el.hidden=el.id==='keyboard';
+        // Speech may be skipped alongside any of the ordinary controls.
+        sample.querySelector('#skip').hidden=false;
         document.body.append(sample);
       });
       try{

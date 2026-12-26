@@ -107,7 +107,7 @@ export function installThreads(m,h) {
   for(const [fn,set] of [['SetEvent',true],['ResetEvent',false],['PulseEvent',true]]) api(fn,1,id=>{const o=get(id);if(o?.type!=='event')return bad();o.set=set;signal();if(fn==='PulseEvent')o.set=false;return 1;});
   function can(o,tid){switch(o.type){case 'thread':return o.dead;case 'mutex':return !o.owner||o.owner===tid;case 'sem':return o.count>0;case 'event':return o.set;default:return false;}}
   function consume(o,tid){if(o.type==='mutex'){o.owner=tid;o.depth++;}if(o.type==='event'&&!o.manual)o.set=false;if(o.type==='sem')o.count--;}
-  let frameTasks, frameThread;
+  let frameTasks, frameThread, inFrameBoundary=false;
   const pendingFrames = [];
   function queueFrame(callback) {
     // A task boundary lets audio, input and other native threads run. A
@@ -152,10 +152,16 @@ export function installThreads(m,h) {
     // poll input and sound status without returning to EXEFRAMEEVT. Yield at
     // the frame thread's status lock, before acquisition, so other threads and
     // pointer releases can run. The native code still decides when to exit.
-    const bookPoll=active===frameThread && u32[m.esp>>>2]===0x4e6f7d &&
-      (u8[0x71c340]===0x2a || (u8[0x71c340]===0x29 && u8[0x5e17f0]));
-    if(frameWait || bookPoll){
-      h.frameBoundary?.();
+    // AffirmSound has its own blocking playback loop at 0x41991c. Match
+    // its two return addresses. A host stop/status callback at the frame
+    // boundary takes the same lock and must not yield recursively.
+    const soundPoll=!inFrameBoundary && active===frameThread && u32[m.esp>>>2]===0x4e6f7d &&
+      (u8[0x71c340]===0x2a || (u8[0x71c340]===0x29 && u8[0x5e17f0]) ||
+       (u32[(m.esp+0x10c)>>>2]===0x4e0758 && u32[(m.esp+0x114)>>>2]===0x419921));
+    if(frameWait || soundPoll){
+      inFrameBoundary=true;
+      try { h.frameBoundary?.(); }
+      finally { inFrameBoundary=false; }
       const elapsed=performance.now()-(h.frameTime||0), delay=h.frameInterval-elapsed;
       const thread=park();
       return new Promise(resolve=>scheduleFrame(()=>{

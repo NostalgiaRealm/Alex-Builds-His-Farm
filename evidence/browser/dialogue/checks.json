@@ -1,0 +1,237 @@
+{
+  "url": "https://games.nostalgiarealm.com/playmobil_alex/",
+  "browser": "159.0.8154.58",
+  "publicChecks": {
+    "nameEntry": [
+      {
+        "lang": "nl",
+        "caption": "Overslaan",
+        "typed": "e",
+        "musicBefore": 5,
+        "musicAfter": 5,
+        "skipped": "menu-9",
+        "pcmContinued": true
+      },
+      {
+        "lang": "en",
+        "caption": "Skip",
+        "typed": "e",
+        "musicBefore": 5,
+        "musicAfter": 5,
+        "skipped": "menu-8",
+        "pcmContinued": true
+      },
+      {
+        "lang": "fr",
+        "caption": "Passer",
+        "typed": "e",
+        "musicBefore": 5,
+        "musicAfter": 5,
+        "skipped": "menu-9",
+        "pcmContinued": true
+      },
+      {
+        "lang": "de",
+        "caption": "Überspringen",
+        "typed": "e",
+        "musicBefore": 5,
+        "musicAfter": 5,
+        "skipped": "menu-9",
+        "pcmContinued": true
+      },
+      {
+        "lang": "pt-BR",
+        "caption": "Pular",
+        "typed": "e",
+        "musicBefore": 5,
+        "musicAfter": 5,
+        "skipped": "menu-9",
+        "pcmContinued": true
+      },
+      {
+        "lang": "es",
+        "caption": "Saltar",
+        "typed": "e",
+        "musicBefore": 5,
+        "musicAfter": 5,
+        "skipped": "menu-9",
+        "pcmContinued": true
+      }
+    ],
+    "frenchTouchAndController": {
+      "skipped": [
+        "menu-12",
+        "book-1"
+      ],
+      "keyboardName": "nathalie#1",
+      "controls": {
+        "languageChooser": [],
+        "startupMovie": [
+          "skip"
+        ],
+        "title": [
+          "stick",
+          "use"
+        ],
+        "displaySettings": [],
+        "nameEntry": [
+          "escape",
+          "keyboard",
+          "skip",
+          "use"
+        ],
+        "afterNamePrompt": [
+          "escape",
+          "keyboard",
+          "use"
+        ],
+        "intro": [
+          "skip"
+        ],
+        "familyConversation": [
+          "skip"
+        ],
+        "chooseOscar": [
+          "select"
+        ],
+        "prompt143b8": [
+          "use"
+        ],
+        "prompt1561c": [
+          "select"
+        ],
+        "prompt15a74": [
+          "select"
+        ],
+        "prompt15f1c": [
+          "use"
+        ],
+        "guidedBook": [
+          "skip"
+        ],
+        "learnToWalk": [
+          "stick"
+        ]
+      }
+    },
+    "controllerBook": {
+      "language": "en",
+      "input": "Simulated standard Gamepad API controller",
+      "skips": [
+        "profile",
+        "first tour",
+        "closing",
+        "after closing",
+        "second tour",
+        "destination",
+        "travel prompt",
+        "arrival"
+      ],
+      "firstExplanationAllowedTravel": false,
+      "secondExplanationAllowedTravel": true,
+      "destinationAfterCancel": "labyrinth",
+      "arrival": "labyrinth",
+      "walkDistance": 2.3102705548100992
+    },
+    "phoneLayoutsAcrossSixLanguages": 36,
+    "errors": []
+  },
+  "localChecks": {
+    "asyncify": {
+      "language": "nl",
+      "input": "Simulated standard Gamepad API controller",
+      "skips": [
+        "profile",
+        "first tour",
+        "closing",
+        "after closing",
+        "second tour",
+        "destination",
+        "travel prompt",
+        "arrival"
+      ],
+      "firstExplanationAllowedTravel": false,
+      "secondExplanationAllowedTravel": true,
+      "destinationAfterCancel": "labyrinth",
+      "arrival": "labyrinth",
+      "walkDistance": 2.290901374196131
+    },
+    "touchRace": {
+      "skippedAtFrame": [
+        {
+          "label": "selector",
+          "frame": 974
+        },
+        {
+          "label": "start",
+          "frame": 1025
+        },
+        {
+          "label": "start",
+          "frame": 1031
+        },
+        {
+          "label": "start",
+          "frame": 1037
+        },
+        {
+          "label": "start",
+          "frame": 1043
+        },
+        {
+          "label": "start",
+          "frame": 1049
+        },
+        {
+          "label": "start",
+          "frame": 1055
+        },
+        {
+          "label": "start",
+          "frame": 1061
+        },
+        {
+          "label": "result",
+          "frame": 8551
+        },
+        {
+          "label": "result",
+          "frame": 8961
+        },
+        {
+          "label": "result",
+          "frame": 8998
+        },
+        {
+          "label": "result",
+          "frame": 9084
+        },
+        {
+          "label": "result",
+          "frame": 9436
+        }
+      ],
+      "riderWins": 2,
+      "opponentWins": 0,
+      "returnedToStables": true
+    },
+    "androidEmulator": {
+      "android": "16",
+      "chrome": "158.0.8127.125",
+      "abi": "x86_64",
+      "input": "Touch through Chrome DevTools Protocol",
+      "skippedRequests": [
+        "menu-10",
+        "book-1",
+        "book-2",
+        "voice-53",
+        "book-3",
+        "book-4",
+        "book-5",
+        "voice-98"
+      ],
+      "arrivedWithMovementEnabled": "labyrinth"
+    },
+    "errors": []
+  }
+}

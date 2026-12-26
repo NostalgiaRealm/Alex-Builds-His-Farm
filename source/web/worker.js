@@ -1,3 +1,4 @@
+import {createDialogue} from '../host/dialogue.js';
 import {makeGame} from '../host/runtime.js';
 import {scanCodes} from '../host/window.js';
 import {createVFS} from '../host/vfs.js';
@@ -13,7 +14,7 @@ let pendingPad=null, stickAxes=null;
 let reportedName=null, requestedName=null, nameKeyDown=0, nameCharacters;
 let pendingSize=null;
 let touchEnabled=false, touchMask=0, menuLabels=false, cinematic=null;
-let activity='';
+let activity='', dialogue=null, dialogueX=false;
 const buildSites=new Set(['env_etable','env_ecurie','env_poulailler']);
 // Keep the browser controls clear of the native score displays, including
 // when using a controller without the touch overlay.
@@ -127,6 +128,16 @@ async function open(data){
       game.h.travel?.frame(f);
       updateNotebook(f);
       updateTouchActions(f);
+      const token=game.h.dialogue.poll(f);
+      // X/Square is also Backspace in the name editor and Select on the
+      // farm and on travel pages. R3 always works, including in those cases.
+      const allowX=Boolean(token && !f.editing && (f.state!==9 || f.scene==='bkgd') &&
+        (f.state!==0x29 || !(touchActionsForFrame(game.m,f) & TouchAction.select)));
+      if(token!==dialogue || allowX!==dialogueX){
+        dialogue=token;
+        dialogueX=allowX;
+        send('dialogue',{token,allowX});
+      }
       const current=activityForFrame(f);
       if(current!==activity){activity=current;send('activity',{activity});}
       if(f.scene!==lastScene){
@@ -143,6 +154,7 @@ async function open(data){
     }
   };
   game=await makeGame({...data,wasm,map,meta,vfs,events});
+  game.h.dialogue=createDialogue(game.m,game.h);
   installTravel(game.m,game.h,loading=>send('travel',{loading}));
   // The retail notebook passes this character list to IPT_fn_cGetValidAsciiKey.
   nameCharacters=new Set(game.m.cstr(0x5b9630));
@@ -271,6 +283,7 @@ async function receive(e){
         }
         h.key(d.scan,d.down,d.letter);break;
       }
+      case 'dialogueSkip':h.dialogue.request(d.token);break;
       case 'skip':
         if(h.cutscenes.request(d.token)){
           skipFrom=h.lastFrame.state===0x17?'credits':h.lastFrame.scene;

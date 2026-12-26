@@ -9,6 +9,7 @@ import {expectTouchContext} from './touch-context.mjs';
 const mode = process.argv[2] || 'controller';
 assert.ok(['controller','touch'].includes(mode));
 const touch = mode === 'touch', finish = process.argv.includes('--finish');
+const skipDialogue = process.argv.includes('--skip-dialogue');
 const out = process.env.ALEX_CHECK_OUT || 'work/late-race/' + mode + (finish ? '-finish' : '-controls');
 await fs.mkdir(out, {recursive:true});
 
@@ -54,6 +55,8 @@ try {
   page.on('pageerror', e => report.errors.push(String(e)));
   const {worker,button,action,move,inScene} = await enterActivity(page,'Course',touch);
   const sample = () => worker.evaluate(readRace);
+  if(skipDialogue)report.skips=[];
+  const speech=page.locator('#player:not(.cinematic) #skip');
   async function until(label,condition,timeout=60000) {
     const end = Date.now()+timeout;
     for (;;) {
@@ -64,6 +67,10 @@ try {
         return s;
       }
       assert.ok(Date.now()<end, label+' timed out '+JSON.stringify(s));
+      if(skipDialogue && await speech.isVisible()){
+        await action('skip',11);
+        report.skips.push({label,frame:s.frame});
+      }
       await page.waitForTimeout(55);
     }
   }
@@ -88,6 +95,10 @@ try {
   assert.equal(intro.difficulty,finish ? 1 : 2);
   if (touch) await expectTouchContext(page,'countdown',['escape']);
   const start = await until('start',racing,90000);
+  if(skipDialogue){
+    assert.equal(report.skips.filter(r=>r.label==='selector').length,1);
+    assert.equal(report.skips.filter(r=>r.label==='start').length,7);
+  }
   if (touch) await expectTouchContext(page,'racing',['stick','escape']);
   await page.locator('#player[data-activity="race"]').waitFor();
   const toolbar = await page.locator('#toolbar').boundingBox();

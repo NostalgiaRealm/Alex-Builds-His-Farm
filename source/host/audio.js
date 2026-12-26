@@ -26,6 +26,8 @@ export function installAudio(m,h) {
     m.writeCStr(p+8,'Browser PCM',32);m.u32[(p+40)>>>2]=0xffff;m.u16[(p+44)>>>1]=2;return 0;
   });
   api('mixerGetNumDevs',0,()=>0);
+  // WAVMWBVR closes its null mixer handle even with no Windows mixer.
+  api('mixerClose',1,id=>id?5:0);
   api('waveOutOpen',6,(out,id,fmt,callback,user,flags)=>{
     const channels=m.u16[(fmt+2)>>>1],rate=m.u32[(fmt+4)>>>2],bits=m.u16[(fmt+14)>>>1];
     if(m.u16[fmt>>>1]!==1||![8,16].includes(bits)||![1,2].includes(channels)||!rate)return 32;

@@ -32,7 +32,7 @@ export class CutsceneSkipInput {
     // Key and pointer releases can go to another window. The pad is polled,
     // so its actual release remains observable when the game regains focus.
     for (const source of this.held.keys()) {
-      if (source !== 'pad') this.held.delete(source);
+      if (source !== 'pad' && source !== 'padR3') this.held.delete(source);
     }
   }
 }

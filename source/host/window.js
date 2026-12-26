@@ -40,7 +40,9 @@ export function installWindow(m,h) {
     m.view.setUint16(out,c,true);return 1;
   });
   api('TranslateMessage',1,()=>1);
-  api('DefWindowProcA',4,()=>0);
+  // The Quit confirmation delegates WM_CLOSE to Windows. Deliver
+  // WM_DESTROY so the native window procedure can post its quit message.
+  api('DefWindowProcA',4,(w,msg)=>msg===0x10 && w===hwnd && wndproc ? m.call(wndproc,[w,2,0,0]) : 0);
   api('DispatchMessageA',1,p=>u32[p>>>2] && wndproc ? m.call(wndproc,Array.from(u32.subarray(p>>>2,(p>>>2)+4))) : 0);
   api('SendMessageA',4,(w,msg,wp,lp)=>wndproc && w===hwnd ? m.call(wndproc,[w,msg,wp,lp]) : 0);
   api('PostMessageA',4,(w,msg,wp,lp)=>h.postMessage(1,w,msg,wp,lp));

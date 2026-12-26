@@ -13,8 +13,9 @@ let lang=read('language',preferred);if(!languages[lang])lang=preferred;
 let settings=read('display',{resolution:'auto',scale:100,msaa:0});
 let worker=null,context=null,nextAudio=0,sources=new Set(),session=0,scene='',closeOK=null;
 let workerReady=false,warmWorker=null;
+let dialogue=null, dialogueX=false;
 const skipInput=new CutsceneSkipInput(token=>{
-  if(token==='logo')engine(session);else send('skip',{token});
+  if(token==='logo')engine(session);else send(token===dialogue?'dialogueSkip':'skip',{token});
 });
 const base=new URL('./',document.baseURI);
 const params=new URLSearchParams(location.search);
@@ -156,8 +157,17 @@ touchMedia.addEventListener('change',()=>enableTouch(touchMedia.matches));
 document.addEventListener('pointerdown',e=>{
   if(!touchEnabled && e.pointerType==='touch')enableTouch(true);
 },true);
+// Ordinary speech leaves the stick, choice buttons and notebook active.
+function updateSkip(){
+  const button=$('skip');
+  button.hidden=!(scene || dialogue);
+  button.setAttribute('aria-keyshortcuts',!scene && nativeName!==null?'F2':'E');
+}
 function showScene(token){
-  scene=token||'';$('skip').hidden=!scene;$('player').classList.toggle('cinematic',Boolean(scene));
+  scene=token||'';
+  if(scene){dialogue=null;dialogueX=false;}
+  updateSkip();
+  $('player').classList.toggle('cinematic',Boolean(scene));
   if(scene){
     releaseStick();
     for(const source of gameKeySources.keys())
@@ -226,10 +236,14 @@ function got(d){
     case 'skipFinished':finishLoading();break;
     case 'present':diagnostics.frames=d.frames;diagnostics.intervals.push(...d.intervals);if(diagnostics.intervals.length>18000)diagnostics.intervals.splice(0,9000);break;
     case 'scene':releaseStick();diagnostics.scene=d.scene;break;
-    case 'activity':$('player').dataset.activity=d.activity;break;
+    case 'activity':
+      if(d.activity)$('player').dataset.activity=d.activity;
+      else delete $('player').dataset.activity;
+      break;
     case 'notebook':notebook(d);break;
     case 'touchActions':showTouchActions(d.actions,d.menu);break;
     case 'cinematic':showScene(d.token);break;
+    case 'dialogue':dialogue=d.token;dialogueX=d.allowX;updateSkip();break;
     case 'graphics':
       diagnostics.graphics=d.dimensions;
       if($('panel').open)updateDisplayPanel();
@@ -390,6 +404,7 @@ async function chooser(){
   }
   ++session;worker?.terminate();worker=null;workerReady=false;
   $('activate').hidden=true;
+  dialogue=null;dialogueX=false;
   notebook({name:null});
   delete $('player').dataset.activity;
   showTouchActions();
@@ -442,8 +457,11 @@ function key(e,down){
   }
   const active=!$('player').hidden&&!$('panel').open&&e.target!==$('typing');
   const buttonKey=e.target===$('skip')&&(e.code==='Enter'||e.code==='Space');
-  if(e.code==='KeyE'||buttonKey||skipInput.owns(e.code)){
-    if(skipInput.update(e.code,true,active?scene:null,e.repeat)){e.preventDefault();return;}
+  // E is a valid letter in a save name, even with focus on the canvas.
+  const editing=!scene && nativeName!==null;
+  if(e.code===(editing?'F2':'KeyE')||buttonKey||skipInput.owns(e.code)){
+    const enabled=active || (editing && e.code==='F2' && !$('panel').open);
+    if(skipInput.update(e.code,true,enabled?scene || dialogue:null,e.repeat)){e.preventDefault();return;}
   }
   const activatesButton=(e.code==='Enter'||e.code==='Space')&&
     (e.target.closest?.('#toolbar button,#download button')||e.target===$('keyboard'));
@@ -511,13 +529,13 @@ const skipButton=$('skip');
 skipButton.onpointerdown=e=>{
   if(e.button!==0||(!e.isPrimary&&e.pointerType!=='touch'))return;
   e.preventDefault();skipButton.setPointerCapture(e.pointerId);
-  skipInput.update('pointer'+e.pointerId,true,scene);
+  skipInput.update('pointer'+e.pointerId,true,scene || dialogue);
 };
 for(const type of ['pointerup','pointercancel']){
   document.addEventListener(type,e=>skipInput.update('pointer'+e.pointerId,false,null),true);
 }
 // Assistive technology can activate a button without any pointer or key event.
-skipButton.onclick=e=>{if(e.detail===0)skipInput.click(scene);};
+skipButton.onclick=e=>{if(e.detail===0)skipInput.click(scene || dialogue);};
 const stage=$('stage');
 function mouse(e){
   if(!worker||$('panel').open)return;
@@ -541,6 +559,7 @@ const padKeyboard=new ControllerKeyboard($('player'),typing,setName);
 const padNavigation=new ControllerNavigation();
 function notebook({name,id,characters}){
   nativeName=name;
+  updateSkip();
   $('keyboard').disabled=name===null;
   if(name===null){
     pendingNameId=null;composing=false;typing.blur();typing.value='';
@@ -586,13 +605,16 @@ function tick(){
   const active=!document.hidden && document.hasFocus();
   const inPlayer=!$('player').hidden;
   const navigating=padNavigation.toolbar || $('panel').open || padNavigation.waitForRelease;
+  const canSkip=active && inPlayer && !navigating && !rearmPad;
   const ownsPad=skipInput.update('pad',Boolean(gamepad?.buttons[2]?.pressed),
-    active && inPlayer && !navigating && !rearmPad ? scene : null);
+    canSkip ? scene || (dialogueX && dialogue) : null);
+  const ownsR3=skipInput.update('padR3',Boolean(gamepad?.buttons[11]?.pressed),
+    canSkip ? scene || dialogue : null);
   if(active && gamepad){
     const buttons=gamepad.buttons.map((b,i)=>{
       if(!b.pressed)blockedPadButtons.delete(i);
       else if(rearmPad)blockedPadButtons.add(i);
-      return Boolean(b.pressed && !blockedPadButtons.has(i) && !(i===2 && (scene||ownsPad)));
+      return Boolean(b.pressed && !blockedPadButtons.has(i) && !(i===2 && (scene||ownsPad)) && !(i===11 && ownsR3));
     });
     rearmPad=false;
     const axes=controllerAxes(gamepad.axes,buttons,gamepad.mapping);
@@ -611,7 +633,10 @@ function tick(){
     blockedPadButtons.clear();
     if(active)rearmPad=false;
   }
-  tick.connected=Boolean(gamepad);
+  if(tick.connected!==Boolean(gamepad)){
+    tick.connected=Boolean(gamepad);
+    $('skip').classList.toggle('gamepad',tick.connected);
+  }
   if(worker && (!active||!gamepad) && tick.lastPad!=null){tick.lastPad=null;send('gamepad',{axes:[],buttons:[]});}
   requestAnimationFrame(tick);
 }

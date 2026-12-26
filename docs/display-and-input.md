@@ -49,7 +49,9 @@ A single finger owns the stick until it lifts or loses capture. A second finger 
 
 ## Contextual mobile buttons in v1.0.9
 
-The title screen offers the stick and OK. The notebook adds Back, shows the keyboard during name entry and hides the stick while naming the first profile. The pause menu restores navigation and OK. The toolbar remains reachable independently. During a skippable scene, Skip is the only game action.
+**Skip** appears during a spoken line alongside the current actions. Tap it, press E, or click the right stick (R3). F2 takes over for E while typing a name. X/Square also skips cinematics, menu speech outside name entry and farm-book explanations when Select is unavailable. X/Square still deletes a letter during name entry and selects destinations on travel pages. Release the control before skipping another line. A travel question remains open after its voice stops.
+
+The title screen offers the stick and OK. The notebook adds Back, shows the keyboard during name entry and hides the stick while naming the first profile. The pause menu restores navigation and OK. The toolbar remains reachable independently. During a cinematic, Skip is the only game action.
 
 The browser reads the current native menu state and observes the original script interpreter's button tests. Input names identify the same actions across editions even when the record offsets differ. The six guided Oscar prompts each show one control. The farm book checks its page links, its running script and the enabled inputs before revealing controls. A touch that loses its action releases its held key or stick, and queued taps for that action expire.
 
@@ -61,7 +63,7 @@ Run the checks against a served build with `node tools/checks/mobile-layout.mjs`
 
 The book checked Close before Select, and both actions used A/Cross. On entering the book, the host checks the live `InventorySelect` binding and changes its controller button to X/Square, the same button used for Space during play. A/Cross still opens and closes the book. The keyboard bindings and the game's travel restrictions stay in place.
 
-At the early lake checkpoint, the first book tutorial allows browsing. Close the book, wait for movement to resume and open it again. Once the second explanation finishes, turn to a destination with the left stick and press X/Square. Move left to choose Yes and press Y/Triangle or RB/R1 to travel.
+At the early lake checkpoint, the first book tutorial allows browsing. Close the book, wait for movement to resume and open it again. After listening to or skipping the second explanation, turn to a destination with the left stick and press X/Square. Move left to choose Yes and press Y/Triangle or RB/R1 to travel.
 
 Run `node tools/checks/controller-book.mjs` against a served build. Use `ALEX_LOCALE=nl` to repeat the English check in Dutch. The check loads the lake save in an isolated browser profile, then uses a simulated standard controller to test both tutorials, cancel a trip, travel to the Labyrinth and walk after arrival. [Controller results](../evidence/browser/bugfixes/v1.0.10.json)
 

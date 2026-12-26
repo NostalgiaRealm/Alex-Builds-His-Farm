@@ -52,8 +52,10 @@ try {
       });
     window.inputEvents = [];
     window.skipRequests = [];
+    window.dialogueRequests = [];
     const post = Worker.prototype.postMessage;
     Worker.prototype.postMessage = function(message, ...rest) {
+      if (message.kind === "dialogueSkip") window.dialogueRequests.push(message.token);
       if (message.kind === "skip")
         window.skipRequests.push({token:message.token, at:performance.now()});
       return post.call(this, message, ...rest);
@@ -260,7 +262,12 @@ try {
   await page.locator("#cancel").tap();
   await touchUse();
   await wait(() => alexDiagnostics.traces.at(-1)?.editing === true, 12000);
-  await context("nameEntry", ["keyboard","use","escape"]);
+  await context("nameEntry", ["keyboard","use","escape","skip"]);
+  const dialogue = page.locator("#player:not(.cinematic) #skip");
+  expect(await dialogue.getAttribute("aria-keyshortcuts")==="F2","The notebook must reserve E for typing");
+  await page.keyboard.press("F2");
+  await dialogue.waitFor({state:"hidden",timeout:2000});
+  await context("afterNamePrompt", ["keyboard","use","escape"]);
   await page.keyboard.down("ArrowLeft");
   await page.locator("#keyboard").tap();
   await page.keyboard.up("ArrowLeft");
@@ -377,8 +384,11 @@ try {
   // automatically. The remaining dialogue ends at the movement prompt.
   await page.locator("#skip").tap({timeout:15000});
   await wait(() => alexDiagnostics.traces.at(-1)?.state === 41, 25000);
-  await context("guidedBook", []);
-  await page.locator("#skip").tap({timeout:100000});
+  await context("guidedBook", ["skip"]);
+  await dialogue.tap({timeout:3000});
+  await page.locator("#player.cinematic #skip").tap({timeout:10000});
+  result.dialogueRequests = await page.evaluate(() => window.dialogueRequests);
+  expect(result.dialogueRequests.some(t=>t.startsWith("book-")), "Missing guided book skip");
   await waitForPrompt(0x17b38);
   await context("learnToWalk", ["stick"]);
   result.skipRequests = await page.evaluate(() => window.skipRequests);

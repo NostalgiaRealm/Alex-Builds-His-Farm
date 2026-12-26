@@ -4,8 +4,9 @@ import {chromium} from 'playwright';
 
 const url = new URL(process.env.ALEX_URL || 'http://127.0.0.1:4197/playmobil_alex/');
 url.searchParams.set('debug', '');
+const skipDialogue = process.argv.includes('--skip-dialogue');
 const locale = process.env.ALEX_LOCALE || 'en';
-const out = process.env.ALEX_CHECK_OUT || 'evidence/browser/controller-book';
+const out = process.env.ALEX_CHECK_OUT || (skipDialogue ? 'work/dialogue/book' : 'evidence/browser/controller-book');
 await fs.mkdir(out, {recursive:true});
 const browser = await chromium.launch({
   executablePath:process.env.CHROME || '/usr/bin/google-chrome',
@@ -47,6 +48,25 @@ try {
   await page.waitForFunction(()=>alexDiagnostics.traces.some(f=>
     f.scene==='bkgd' && f.state===9 && f.native?.[4846080]>30),null,{timeout:90000});
   const worker=page.workers()[0];
+  if(skipDialogue){
+    report.skips=[];
+    // Observe the actual request and subsequent frame, without changing
+    // a native sound handle, game action or script cursor.
+    await worker.evaluate(()=>{
+      const {dialogue}=alex.h, {request,poll}=dialogue;
+      self.accepted=[];
+      dialogue.request=token=>{
+        const ok=request(token);
+        if(ok)accepted.push({token,time:performance.now()});
+        return ok;
+      };
+      dialogue.poll=frame=>{
+        const token=poll(frame),last=accepted.at(-1);
+        if(last && last.ms===undefined && token!==last.token)last.ms=performance.now()-last.time;
+        return token;
+      };
+    });
+  }
   const sample=()=>worker.evaluate(()=>{
     const {m,h}=alex, word=p=>m.u32[p>>>2], page=word(0x5e1854);
     const state=m.u8[0x71c340], book=state===0x29, prompt=book && Boolean(m.u8[0x5e17f0]);
@@ -84,30 +104,54 @@ try {
     await page.evaluate(input=>window.movePad(input,0),input);
     await page.waitForTimeout(220);
   }
-  // Use the keyboard to load the save. All book interactions and movement
-  // below go through the browser's standard controller API.
+  async function skip(label,kind,input){
+    if(!skipDialogue)return;
+    const target=page.locator('#player:not(.cinematic) #skip');
+    await target.waitFor({timeout:15000});
+    if(typeof input==='number')await press(input,1,350);
+    else await page.keyboard.press(input);
+    await worker.evaluate(async count=>{
+      const end=performance.now()+2000;
+      while(!accepted[count]?.ms && performance.now()<end)await new Promise(r=>setTimeout(r,25));
+    },report.skips.length);
+    const entries=await worker.evaluate(()=>accepted);
+    assert.equal(entries.length,report.skips.length+1,label+' must accept exactly one press');
+    const {token,ms}=entries.at(-1);
+    assert.ok(token.startsWith(kind+'-') && ms<2000,label+' did not finish '+JSON.stringify(entries));
+    report.skips.push({label,token,input,ms:Math.round(ms)});
+  }
+  // The keyboard loads the save. Controller inputs include X/Square for
+  // both guided explanations and Select, and R3 for speech during play.
   const book=0, select=2, confirm=3, rightBumper=5;
   for(const key of ['Enter','ArrowDown','Enter']){
     await page.keyboard.press(key,{delay:130});
     await page.waitForTimeout(600);
+    if(skipDialogue && key==='Enter' && (await sample()).state===20)await skip('profile','menu',11);
   }
   await until('lake',s=>s.scene==='envir_maison_lac' && s.free,45000);
   await page.waitForTimeout(900);
   await press(book);
+  await skip('first tour','book',select);
   await until('firstBook',s=>s.ready && s.canClose,90000);
   assert.equal(report.firstBook.enabled,false);
   await press(select);
   assert.equal((await sample()).choice,null,'Early travel was unlocked by a controller press');
   await press(book);
+  await skip('closing','book','e');
+  await skip('after closing','voice',11);
   await until('closed',s=>s.free && s.scene==='envir_maison_lac',60000);
   await page.waitForTimeout(1000);
   await press(book);
+  await skip('second tour','book',select);
   await until('secondBook',s=>s.ready && s.enabled,90000);
   await press('horizontal');
   await until('pageTurn',s=>s.ready && s.destination==='labyrinth');
+  await skip('destination','book',11);
   await press(select,1,650);
   await until('select',s=>Boolean(s.choice));
   assert.equal(report.select.space,0);
+  await skip('travel prompt','book','e');
+  assert.equal((await sample()).choice,report.select.choice,'A skip answered the travel prompt');
   await press(rightBumper);
   await until('cancel',s=>s.ready && !s.choice && s.destination==='labyrinth');
   await press(select);
@@ -117,6 +161,7 @@ try {
   await press(confirm);
   await until('arrived',s=>s.scene==='labyrinth' && s.free,45000);
   await page.waitForTimeout(1000);
+  await skip('arrival','voice',11);
   const start=(await sample()).position;
   await press('vertical',-1,1000);
   const end=(await sample()).position;
