@@ -207,14 +207,28 @@ export async function retryAsync(attempt, {signal, quiet = false, ask = !quiet} 
   }
 }
 
-/** Fetches a whole file and hands the response to read. */
-export function fetchFile(url, read, options) {
+// Not response.json(). WebKit reports broken JSON with another kind of error.
+const readJSON = async response => JSON.parse(await response.text());
+
+/**
+ * Fetches a whole file and hands the response to read. A body that ends early
+ * breaks off, does not parse or does not compile. It waits like a refusal and
+ * is asked again past the browser's cache, which may have kept it. Without
+ * read the file is JSON.
+ */
+export function fetchFile(url, read = readJSON, options) {
+  let again = false;
   return retryAsync(async () => {
     let response;
-    try { response = await fetch(url); }
+    try { response = await fetch(url, again ? {cache:'reload'} : {}); }
     catch (error) { throw new Refused(url, 0, error.message); }
     refuseBusy(url, response.status, response.headers.get('Retry-After'));
     if (!response.ok) throw new Error('Cannot read ' + url + ' (HTTP ' + response.status + ')');
-    return read(response);
+    try { return await read(response); }
+    catch (error) {
+      if (!(error instanceof TypeError || error instanceof SyntaxError || error instanceof WebAssembly.CompileError)) throw error;
+      again = true;
+      throw new Refused(url, response.status, 'Incomplete download');
+    }
   }, options);
 }

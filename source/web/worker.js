@@ -69,15 +69,23 @@ async function prepareFiles(locale,base,askPlayer){
   }
   return vfs;
 }
+let metaLoad;
 function loaders(data){
   const base=new URL(data.base);
   // While the logo plays, a failure only means that open() starts over.
   const ask=data.kind!=='warm';
   const load=(path,read)=>fetchFile(new URL(path,base),read,{ask});
   return [
-    ()=>load('game/alex.meta.json',r=>r.json()),
-    ()=>load('game/'+(!data.forceFallback && WebAssembly.Suspending && WebAssembly.promising ? 'alex.wasm':'alex.asyncify.wasm'),r=>WebAssembly.compileStreaming(r)),
-    ()=>load('game/alex.codemap.bin',r=>r.arrayBuffer()).then(b=>new Uint8Array(b)),
+    ()=>metaLoad=load('game/alex.meta.json'),
+    ()=>load('game/'+(!data.forceFallback && WebAssembly.Suspending && WebAssembly.promising ? 'alex.wasm':'alex.asyncify.wasm'),
+      // Firefox never settles compileStreaming when the program ends early.
+      r=>r.arrayBuffer().then(b=>WebAssembly.compile(b))),
+    ()=>load('game/alex.codemap.bin',async r=>{
+      const b=new Uint8Array(await r.arrayBuffer());
+      // Only its size shows that a code map ended early.
+      if(b.length<(await metaLoad)?.codeMapBytes)throw new TypeError('Incomplete download');
+      return b;
+    }),
     ()=>prepareFiles(data.locale,base,ask)
   ];
 }

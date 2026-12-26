@@ -383,7 +383,7 @@ async function browserStorage(locale) {
 export async function createVFS(locale, options = {}) {
   const baseURL = new URL(options.baseURL || 'assets/', globalThis.location?.href || 'file:///').href;
   const index = options.index || await fetchFile(
-    new URL('editions/'+encodeURIComponent(locale)+'.json',baseURL),res=>res.json(),{ask:options.askPlayer});
+    new URL('editions/'+encodeURIComponent(locale)+'.json',baseURL),undefined,{ask:options.askPlayer});
   if (index.locale !== locale || index.version !== 1) throw new Error('Edition manifest mismatch for '+locale);
   const storage = options.storage === undefined ? await browserStorage(locale) : options.storage;
   const vfs = new GameVFS(index,{...options,baseURL,storage});
