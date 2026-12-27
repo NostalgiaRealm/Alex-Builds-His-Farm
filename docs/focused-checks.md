@@ -82,6 +82,13 @@ Each run goes from the logo through the menu, a new player and the skipped intro
 | Everything refused, then Try again | corrected | Chromium 145, Firefox 146, WebKit 26 | Pass, button after seven attempts, the same game goes on |
 | Leave for the language choice while waiting | corrected | Chromium 145, Firefox 146 | Pass, 0.2 to 0.3 s, saved player unchanged |
 
+### Release v1.0.17, 27 December 2026
+
+- The update package on top of v1.0.8 gives exactly the files built from the tag.
+- Start to the lake, save and relaunch without refusals, local server: passed in Chromium. Firefox first failed in an environment without WebGL 2 and passed on a computer that has it. Firefox showed one short waiting message although nothing was refused. The previous website build does the same.
+- Live website: four files changed and none were deleted. All four match the release over the public address. The launch check in installed Chrome 159 passed at the public address: the language choice, French from a new player to the lake and Oscar, then the Dutch menu, without page errors or failed requests.
+- Not tested: a website update with a returning player or an open tab, neither locally nor live.
+
 The page's own files before Play (HTML, styles, its modules) load without this protection. In a browser without WebGL 2 in workers, such as WebKit on Linux, the game runs in the page and freezes it during a wait. Waits over three seconds and the last question use browser dialogs there. Under Playwright the accepted dialog reached the page late (31 s after the long wait), after which play resumed within a second. Not tested: Android, real Safari, a real limited host, an upgrade from the previous website release.
 
 The simulated host listens on 127.0.0.1 only. Never run refusal tests against a public server. The last check needs the local game server. Add `--browser firefox` or `webkit` for the others.
